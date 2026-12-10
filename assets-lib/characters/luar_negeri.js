@@ -71,10 +71,15 @@ export const CHARACTERS_LUAR = {
   kolektor_topeng:    { region: 'luar_negeri', pack: 'thriller', name: 'Kolektor Topeng Retak', body: 'robe', color: '#141418', outfit: ['suit'], noHead: true, front: ['crackedMask'], idle: 'peek', signature: 'twitch', holdR: 'knife' },
   operator_911:       { region: 'luar_negeri', pack: 'thriller', name: 'Operator Darurat', body: 'capsule', color: '#3949AB', outfit: ['tie'], front: ['brownHair', 'headset'], idle: 'talk', signature: 'scared', holdR: 'clipboard' },
   petualang_kabin:    { region: 'luar_negeri', pack: 'thriller', name: 'Survivor Kabin', body: 'capsule', color: '#B74128', outfit: ['flannel'], front: ['bedHair'], idle: 'flashlightScan', signature: 'scared', holdR: 'flashlight' },
+  // +4 Karakter Mode Bahasa Inggris (US/UK)
+  park_ranger:        { region: 'luar_negeri', pack: 'thriller', name: 'Park Ranger', body: 'capsule', color: '#4E6B48', outfit: ['sheriffVest', 'belt'], front: ['cowboyHat'], idle: 'flashlightScan', signature: 'point', holdR: 'walkie', holdL: 'flashlight' },
+  paramedic:          { region: 'luar_negeri', pack: 'umum', name: 'Paramedic', body: 'capsule', color: '#1E88E5', outfit: ['badge', 'belt'], front: ['guardCap', 'surgMask'], idle: 'walk', signature: 'talk', holdR: 'flashlight' },
+  motel_clerk:        { region: 'luar_negeri', pack: 'thriller', name: 'Motel Clerk', body: 'capsule', color: '#6D4C41', outfit: ['tie', 'buttons'], front: ['brownHair'], idle: 'idle', signature: 'scared', holdR: 'clipboard' },
+  shadow_man:         { region: 'luar_negeri', pack: 'horor_luar', name: 'Shadow Man', body: 'robe', color: '#0A0A0D', outfit: ['suit'], front: ['cowboyHat', 'hoodShadow'], face: 'none', scale: 1.15, idle: 'menace', signature: 'peek' },
 };
 
 export const PACKS_LUAR = {
-  umum: 'Umum & Profesi Internasional (16)',
-  horor_luar: 'Horor Luar Negeri (26)',
-  thriller: 'Thriller Menyeramkan Luar Negeri (22)',
+  umum: 'Umum & Profesi Internasional (17)',
+  horor_luar: 'Horor Luar Negeri (27)',
+  thriller: 'Thriller Menyeramkan Luar Negeri (24)',
 };

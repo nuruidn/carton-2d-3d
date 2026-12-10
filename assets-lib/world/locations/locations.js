@@ -6,6 +6,7 @@ import {
   texMetal, texAsphalt, texPlaster, texCautionStripe, texMonitor, texNeon, texSign,
 } from '../textures.js';
 import { createProp, makeLowPolyTree } from '../props/props.js';
+import { worldText } from '../../tools/i18n.js';
 
 function shadow(obj, cast = true, recv = true) {
   obj.traverse((c) => {
@@ -173,6 +174,9 @@ export const LOCATION_DEFS = {
   stadion_olahraga: { pack: 'umum', region: 'luar_negeri', name: 'Stadion Olahraga', defaultMood: 'siang' },
   dermaga_pancing:  { pack: 'umum', region: 'luar_negeri', name: 'Dermaga Danau & Perahu', defaultMood: 'siang' },
   teluk_yacht:      { pack: 'umum', region: 'luar_negeri', name: 'Pantai Tropis & Perahu Motor', defaultMood: 'siang' },
+  // +2 LOKASI MODE BAHASA INGGRIS (US/EN)
+  ranger_tower:     { pack: 'horor', region: 'luar_negeri', name: 'Forest Ranger Lookout Tower', defaultMood: 'horor' },
+  campground_night: { pack: 'horor', region: 'luar_negeri', name: 'Midnight Pine Campground', defaultMood: 'malam' },
 };
 
 const BUILDERS = {
@@ -2164,15 +2168,103 @@ const BUILDERS = {
     anims.push((t) => { sea.position.y = 0.04 + Math.sin(t * 2.2) * 0.05; });
     return { group: g, anims, camera: { pos: [0.4, 2.6, 7.3], target: [0.2, 1.2, -5.8] } };
   },
+
+  ranger_tower({ lang = 'en' } = {}) {
+    const g = new THREE.Group();
+    const anims = [];
+    g.add(makeGround(70, 60, matStd(0xffffff, { map: texGrass(281, '#1A261E', '#111A14'), roughness: 0.96 })));
+    // Menara pengawas kayu + dek tinggi + pagar + radio desk
+    const wood = matStd(0xffffff, { map: texWood(282, '#5C3D28', '#3B2516', 5), roughness: 0.85 });
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.25, 4.8), wood);
+    deck.position.set(0, 0.12, -1.8); g.add(shadow(deck));
+    for (const [rx, rz] of [[-2.6, -4.0], [2.6, -4.0], [-2.6, 0.4], [2.6, 0.4]]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.6, 0.18), wood);
+      post.position.set(rx, 1.4, rz); g.add(shadow(post));
+    }
+    const backRail = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.12, 0.14), wood);
+    backRail.position.set(0, 1.15, -4.0); g.add(shadow(backRail));
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(4.2, 1.35, 4), matStd(0x2D3138, { flatShading: true }));
+    roof.rotation.y = Math.PI / 4; roof.position.set(0, 3.35, -1.8); g.add(shadow(roof));
+    const sign = createProp('papan_nama', { position: [2.1, 0.2, -0.4], rotationY: -0.45, scale: 0.9, text: worldText('rangerPost', lang), bg: '#E8DFC5', fg: '#2C3E50' });
+    const mon = createProp('monitor', { position: [-1.8, 0.2, -3.1], rotationY: 0.3, scale: 0.85, title: 'FOREST RADAR', status: 'SIGNAL LOST', accent: '#FF4444' });
+    g.add(sign, mon);
+    for (const [px, pz, sc] of [[-5.5, -6.5, 1.3], [5.8, -7.2, 1.4], [-7.5, -10.5, 1.5], [7.2, -11.5, 1.45]]) {
+      const tr = makeLowPolyTree(sc, 0x1E3D28, 0x3D2A1D); tr.position.set(px, 0, pz); g.add(tr);
+    }
+    const lamp = new THREE.PointLight(0xFFD57A, 1.5, 11); lamp.position.set(0, 2.55, -1.8); g.add(lamp);
+    anims.push((t) => { lamp.intensity = Math.sin(t * 21) > 0.86 ? 0.25 : 1.5; });
+    return { group: g, anims, camera: { pos: [0, 1.7, 2.6], target: [0, 1.3, -2.0] } };
+  },
+
+  campground_night({ lang = 'en' } = {}) {
+    const g = new THREE.Group();
+    const anims = [];
+    g.add(makeGround(75, 65, matStd(0xffffff, { map: texGrass(283, '#17231A', '#0E1710'), roughness: 0.96 })));
+    // Tenda segitiga + api unggun + papan kemah
+    const tentMat = matStd(0xC05A2B, { flatShading: true, roughness: 0.85 });
+    const tent = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 1.45, 2.4, 3), tentMat);
+    tent.rotation.z = Math.PI / 2; tent.rotation.y = 0.35; tent.position.set(-2.2, 0.72, -3.2); g.add(shadow(tent));
+    const fire = createProp('api_unggun', { position: [0.3, 0, -2.1], scale: 1.05 });
+    const sign = createProp('papan_nama', { position: [2.3, 0, -2.9], rotationY: -0.35, scale: 0.95, text: worldText('campSign', lang), bg: '#F2E7CA', fg: '#7B1E1E' });
+    g.add(fire, sign);
+    if (fire.userData.animate) anims.push(fire.userData.animate);
+    for (const [px, pz, sc] of [[-5.2, -6.0, 1.35], [5.0, -6.5, 1.4], [-3.8, -9.5, 1.5], [3.6, -10.2, 1.55], [0.2, -11.5, 1.6]]) {
+      const tr = makeLowPolyTree(sc, 0x1E3D28, 0x3D2A1D); tr.position.set(px, 0, pz); g.add(tr);
+    }
+    return { group: g, anims, camera: { pos: [0, 1.65, 2.4], target: [0, 1.15, -2.4] } };
+  },
+};
+
+export const LOCATION_ALIASES_EN = {
+  control_room: 'ruang_kontrol',
+  outer_space: 'luar_angkasa',
+  castle: 'kastil',
+  city: 'kota',
+  kitchen: 'dapur',
+  science_lab: 'lab_sains',
+  theater_stage: 'panggung_teater',
+  gothic_mansion: 'mansion_gotik',
+  forest_cabin: 'hutan_kabin',
+  neon_alley: 'gang_neon',
+  interrogation_room: 'ruang_interogasi',
+  subway_station: 'stasiun_bawah',
+  night_motel: 'motel_malam',
+  dark_attic: 'loteng_gelap',
+  cornfield: 'ladang_jagung',
+  storm_lighthouse: 'mercusuar_badai',
+  underground_lab: 'lab_bawah_tanah',
+  haunted_circus: 'sirkus_angker',
+  desert_gas_station: 'pom_bensin_gurun',
+  ghost_ship: 'kapal_hantu',
+  old_church: 'gereja_tua',
+  snow_forest_wendigo: 'hutan_salju_wendigo',
+  isolation_cell: 'ruang_isolasi',
+  cult_hall: 'ruang_sekte',
+  elevator: 'dalam_lift',
+  train_car: 'gerbong_kereta',
+  night_office: 'ruang_kantor_malam',
+  police_precinct: 'ruang_kantor_malam',
+  dracula_castle: 'kastil_drakula',
+  foggy_forest_road: 'jalanan_hutan_malam',
+  american_diner: 'diner_amerika',
+  library: 'perpustakaan',
+  airport_gate: 'bandara_gate',
+  amusement_park: 'taman_hiburan',
+  factory: 'pabrik_mesin',
+  museum: 'museum_sejarah',
+  stadium: 'stadion_olahraga',
+  fishing_pier: 'dermaga_pancing',
+  yacht_bay: 'teluk_yacht',
 };
 
 export function createLocation(id, opts = {}) {
-  const def = LOCATION_DEFS[id];
-  const fn = BUILDERS[id];
+  const resolvedId = LOCATION_ALIASES_EN[id] || id;
+  const def = LOCATION_DEFS[resolvedId];
+  const fn = BUILDERS[resolvedId];
   if (!def || !fn) throw new Error(`Lokasi tidak dikenal: ${id}`);
   const built = fn(opts);
   return {
-    id,
+    id: resolvedId,
     name: def.name,
     pack: def.pack,
     mood: opts.mood || def.defaultMood,

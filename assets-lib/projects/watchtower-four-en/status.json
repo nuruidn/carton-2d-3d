@@ -1,0 +1,24 @@
+{
+  "state": "done",
+  "mode": "storyboard",
+  "percent": 100,
+  "frame": 7,
+  "total": 7,
+  "startedAt": 1796891969246,
+  "finishedAt": 1796891986743,
+  "error": null,
+  "message": "Storyboard selesai",
+  "pid": null,
+  "history": [
+    {
+      "mode": "storyboard",
+      "at": 1796891939427,
+      "seconds": 16
+    },
+    {
+      "mode": "storyboard",
+      "at": 1796891986743,
+      "seconds": 17
+    }
+  ]
+}

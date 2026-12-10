@@ -16,14 +16,16 @@ Pustaka aset **berdiri sendiri** (tidak terhubung dengan skill lain) dan **terpi
 
 ## 🌍 Paket LUAR NEGERI
 
-- **Karakter Luar Negeri (`characters/luar_negeri.js` — 64 tokoh):**
-  - **Umum & Profesi Internasional (16):** `tukang`, `saingan`, `astronot`, `prajurit`, `ilmuwan`, `raja`, `warga`, `bos`, `koki`, `dokter`, `pilot`, `bajak_laut`, `ninja`, `robot`, `guru`, `pemadam`
-  - **Horor Luar Negeri (26):** `vampir`, `zombie`, `mumi`, `serigala`, `penyihir`, `badut`, `hantu_sprei`, `boneka`, `reaper`, `pastor`, `frankenstein`, `drakula_putri`, `biarawati_gelap`, `dokter_wabah`, `orang_sawah`, `slender`, `wendigo`, `mimic_gelap`, `gargoyle_hidup`, `boneka_ventriloquist`, `hantu_pelaut`, `sosok_senyum`, `krampus`, `poltergeist`, `zombie_dokter`, `hantu_pengantin_barat`
-  - **Thriller Menyeramkan (22):** `detektif`, `polisi`, `pembunuh_topeng`, `agen`, `dokter_gila`, `jurnalis`, `saksi`, `sosok_hoodie`, `hacker`, `penjaga_malam`, `ilmuwan_hazmat`, `sheriff`, `tahanan`, `supir_taksi`, `pembunuh_gergaji`, `pemimpin_sekte`, `penjaga_mercusuar`, `peneliti_anomali`, `pasien_kamar_gelap`, `kolektor_topeng`, `operator_911`, `petualang_kabin`
-- **Lokasi TKP Luar Negeri (`LOCATION_IDS_LUAR` — 40 lokasi):**
+- **Karakter Luar Negeri (`characters/luar_negeri.js` — 68 tokoh + alias EN):**
+  - **Umum & Profesi Internasional (17):** `tukang`, `saingan`, `astronot`, `prajurit`, `ilmuwan`, `raja`, `warga`, `bos`, `koki`, `dokter`, `pilot`, `bajak_laut`, `ninja`, `robot`, `guru`, `pemadam`, `paramedic`
+  - **Horor Luar Negeri (27):** `vampir`, `zombie`, `mumi`, `serigala`, `penyihir`, `badut`, `hantu_sprei`, `boneka`, `reaper`, `pastor`, `frankenstein`, `drakula_putri`, `biarawati_gelap`, `dokter_wabah`, `orang_sawah`, `slender`, `wendigo`, `mimic_gelap`, `gargoyle_hidup`, `boneka_ventriloquist`, `hantu_pelaut`, `sosok_senyum`, `krampus`, `poltergeist`, `zombie_dokter`, `hantu_pengantin_barat`, `shadow_man`
+  - **Thriller Menyeramkan (24):** `detektif`, `polisi`, `pembunuh_topeng`, `agen`, `dokter_gila`, `jurnalis`, `saksi`, `sosok_hoodie`, `hacker`, `penjaga_malam`, `ilmuwan_hazmat`, `sheriff`, `tahanan`, `supir_taksi`, `pembunuh_gergaji`, `pemimpin_sekte`, `penjaga_mercusuar`, `peneliti_anomali`, `pasien_kamar_gelap`, `kolektor_topeng`, `operator_911`, `petualang_kabin`, `park_ranger`, `motel_clerk`
+  - **Alias ID Bahasa Inggris (`CHARACTER_ALIASES_EN`):** mendukung langsung ID Inggris seperti `detective`, `cop`, `agent`, `fbi_agent`, `witness`, `journalist`, `night_guard`, `hazmat_scientist`, `inmate`, `taxi_driver`, `cult_leader`, `lighthouse_keeper`, `anomaly_researcher`, `masked_killer`, `mad_doctor`, `hooded_figure`, `cabin_survivor`, `astronaut`, `scientist`, `soldier`, `king`, `chef`, `doctor`, `pirate`, `teacher`, `firefighter`, `vampire`, `werewolf`, `mummy`, `witch`, `clown`, `doll`, `priest`, `dark_nun`, `plague_doctor`, `scarecrow`, `ghost_sailor`, `smiling_entity`, `ghost_bride`, `man`, `woman`, `ghost`.
+- **Lokasi TKP Luar Negeri (`LOCATION_IDS_LUAR` — 42 lokasi + alias EN):**
   - *Umum & Profesi:* `ruang_kontrol`, `luar_angkasa`, `kastil`, `kota`, `dapur`, `lab_sains`, `panggung_teater`, `ruang_kantor_malam`, `diner_amerika`, `supermarket`, `bandara_gate`, `perpustakaan`, `taman_hiburan`, `pabrik_mesin`, `museum_sejarah`, `stadion_olahraga`, `dermaga_pancing`, `teluk_yacht`
-  - *Horor & Thriller Luar Menyeramkan:* `mansion_gotik`, `hutan_kabin`, `gang_neon`, `ruang_interogasi`, `stasiun_bawah`, `motel_malam`, `loteng_gelap`, `ladang_jagung`, `mercusuar_badai`, `lab_bawah_tanah`, `backrooms`, `sirkus_angker`, `pom_bensin_gurun`, `kapal_hantu`, `gereja_tua`, `hutan_salju_wendigo`, `ruang_isolasi`, `ruang_sekte`, `dalam_lift`, `gerbong_kereta`, `kastil_drakula`, `jalanan_hutan_malam`
-- **Properti TKP Luar Negeri (`PROP_IDS_LUAR` — 52 properti):** termasuk `perahu_dayung`, `perahu_motor`, `pompa_bensin`, `kotak_telepon`, `kapsul_anomali`, `papan_ouija`, `balon_merah`, `jeruji_penjara`, `mesin_arcade_rusak`, `tanda_bahaya_bio`, dan 42 properti lainnya.
+  - *Horor & Thriller Luar Menyeramkan:* `mansion_gotik`, `hutan_kabin`, `gang_neon`, `ruang_interogasi`, `stasiun_bawah`, `motel_malam`, `loteng_gelap`, `ladang_jagung`, `mercusuar_badai`, `lab_bawah_tanah`, `backrooms`, `sirkus_angker`, `pom_bensin_gurun`, `kapal_hantu`, `gereja_tua`, `hutan_salju_wendigo`, `ruang_isolasi`, `ruang_sekte`, `dalam_lift`, `gerbong_kereta`, `kastil_drakula`, `jalanan_hutan_malam`, `ranger_tower`, `campground_night`
+  - **Alias Lokasi Bahasa Inggris (`LOCATION_ALIASES_EN`):** `forest_cabin`, `night_motel`, `desert_gas_station`, `subway_station`, `interrogation_room`, `dark_attic`, `cornfield`, `storm_lighthouse`, `underground_lab`, `haunted_circus`, `ghost_ship`, `old_church`, `elevator`, `train_car`, `american_diner`, `night_office`, `police_precinct`, `library`, `airport_gate`, `outer_space`, `control_room`, `gothic_mansion`, dll.
+- **Properti TKP Luar Negeri (`PROP_IDS_LUAR` — 54 properti + alias EN):** termasuk `missing_poster`, `neon_motel_sign`, `perahu_dayung`, `perahu_motor`, `pompa_bensin`, `kotak_telepon`, `kapsul_anomali`, `papan_ouija`, `balon_merah`, `jeruji_penjara`, `mesin_arcade_rusak`, `tanda_bahaya_bio`, dan 42 properti lainnya (mendukung alias EN seperti `police_tape`, `evidence_board`, `warning_sign`, `gas_pump`, `phone_booth`, `ouija_board`, `red_balloon`, `campfire`, `tombstone`, `coffin`, dll.).
 - **Audio Luar Negeri & Umum:** 29 SFX horor/thriller luar (termasuk Backrooms hum, sirine anomali, balon meletus, tawa badut, gergaji, lonceng kapal hantu, 911 putus, banyak bisikan) + 26 SFX umum + 10 loop musik (`horor_anomali_luar`, `horor_barat`, `thriller`, `misteri_detektif`, `tegang_kejar`, `lucu`, `petualangan`, `dramatis`, `sci_fi`, `sedih_haru`).
 
 ## 🎬 Dashboard & Mesin Render (tanpa AI / tanpa token)
@@ -34,9 +36,9 @@ Pustaka aset **berdiri sendiri** (tidak terhubung dengan skill lain) dan **terpi
 - Catatan kecepatan: mode default (software GL) ≈ 70 detik render per 1 detik video; dengan GPU jauh lebih cepat.
 
 ## Total Koleksi
-- **110 Tokoh** (`46` Indonesia + `64` Luar Negeri) + **26 Klip Rig Natural** + **10 Ekspresi** + **6 Viseme**
-- **76 Lokasi 3D** (`36` Indonesia + `40` Luar Negeri)
-- **90 Properti 3D** (`38` Indonesia + `52` Luar Negeri)
+- **114 Tokoh** (`46` Indonesia + `68` Luar Negeri + alias EN) + **26 Klip Rig Natural** + **10 Ekspresi** + **6 Viseme**
+- **78 Lokasi 3D** (`36` Indonesia + `42` Luar Negeri + alias EN)
+- **92 Properti 3D** (`38` Indonesia + `54` Luar Negeri + alias EN)
 - **15 VFX 3D Deterministik**
 - **84 SFX + 14 Loop Musik Stereo WAV** (bebas lisensi, bebas clipping)
 

@@ -24,6 +24,20 @@ const VOICE_PROFILES = {
   pocong:     { voice: 'Fenrir', ghost: true,  prompt: 'Ucapkan dengan suara parau, berat, dingin, lambat dan mengerikan:' },
   hantu:      { voice: 'Fenrir', ghost: true,  prompt: 'Ucapkan dengan suara hantu parau yang dalam dan menyeramkan:' },
   bisikan:    { voice: 'Aoede',  ghost: true,  prompt: 'Bisikkan kalimat ini dengan pelan, dingin, dan sangat menyeramkan:' },
+  // English Mode Profiles
+  man:          { voice: 'Puck',   ghost: false, prompt: 'Speak this male character line naturally and expressively:' },
+  detective:    { voice: 'Orus',   ghost: false, prompt: 'Speak as a gritty, suspicious detective:' },
+  sheriff:      { voice: 'Orus',   ghost: false, prompt: 'Speak as a stern small-town sheriff:' },
+  ranger:       { voice: 'Orus',   ghost: false, prompt: 'Speak as a cautious forest park ranger on night watch:' },
+  park_ranger:  { voice: 'Orus',   ghost: false, prompt: 'Speak as a cautious forest park ranger on night watch:' },
+  motel_clerk:  { voice: 'Puck',   ghost: false, prompt: 'Speak as a nervous night-shift motel clerk:' },
+  woman:        { voice: 'Zephyr', ghost: false, prompt: 'Speak this female character line naturally and expressively:' },
+  witness:      { voice: 'Kore',   ghost: false, prompt: 'Speak as a trembling, terrified female witness:' },
+  operator_911: { voice: 'Zephyr', ghost: false, prompt: 'Speak as a calm yet urgent 911 emergency dispatcher:' },
+  ghost_woman:  { voice: 'Aoede',  ghost: true,  prompt: 'Whisper as a cold, eerie female ghost:' },
+  ghost_man:    { voice: 'Fenrir', ghost: true,  prompt: 'Speak slowly in a deep, raspy, terrifying male ghost voice:' },
+  shadow_man:   { voice: 'Fenrir', ghost: true,  prompt: 'Speak slowly in a hollow, threatening shadow entity voice:' },
+  whisper:      { voice: 'Aoede',  ghost: true,  prompt: 'Whisper this chilling line softly:' },
 };
 
 function getProfile(speaker, defaultVoice, customMap = {}, genderHints = {}, usedVoices = {}) {

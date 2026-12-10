@@ -36,6 +36,11 @@ export const WORLD_TEXT = {
     workshopSign: 'BENGKEL\nMOTOR',
     mountainPost: 'POS 3\n2400M',
     dangerAnomaly: 'AWAS\nANOMALI',
+    missingTitle: 'HILANG',
+    missingSub: 'TERAKHIR 02:17 WIB',
+    motelSign: 'MOTEL\nTERSEDIA',
+    rangerPost: 'MENARA\nPENGAWAS 4',
+    campSign: 'AREA KEMAH\nIKUTI JALUR',
     evidence: ['TKP #1', 'TERSANGKA?', '02:17 WIB', 'ALIBI X', 'SIDIK JARI', 'PETA'],
   },
   en: {
@@ -48,6 +53,11 @@ export const WORLD_TEXT = {
     workshopSign: 'AUTO\nREPAIR',
     mountainPost: 'TRAIL 3\n8000 FT',
     dangerAnomaly: 'DANGER\nANOMALY',
+    missingTitle: 'MISSING',
+    missingSub: 'LAST SEEN 02:17 AM',
+    motelSign: 'MOTEL\nVACANCY',
+    rangerPost: 'WATCH\nTOWER 4',
+    campSign: 'CAMPGROUND\nSTAY ON TRAIL',
     evidence: ['CASE #1', 'SUSPECT?', '02:17 AM', 'ALIBI X', 'PRINTS', 'MAP'],
   },
 };

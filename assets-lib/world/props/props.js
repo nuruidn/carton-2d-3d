@@ -5,6 +5,7 @@ import {
   texWood, texMetal, texBrick, texChecker, texCautionStripe, texMonitor,
   texSign, texPoliceTape, texEvidenceBoard, texChalkboard, texTvStatic,
 } from '../textures.js';
+import { worldText } from '../../tools/i18n.js';
 
 function shadow(obj, cast = true, recv = true) {
   obj.traverse((c) => {
@@ -162,6 +163,9 @@ export const PROP_DEFS = {
   tanda_bahaya_bio:   { pack: 'horor', region: 'luar_negeri', name: 'Papan Karantina + Sirine' },
   perahu_dayung:      { pack: 'umum',  region: 'luar_negeri', name: 'Perahu Dayung Kayu' },
   perahu_motor:       { pack: 'umum',  region: 'luar_negeri', name: 'Perahu Motor / Mini Yacht' },
+  // +2 Properti Mode Bahasa Inggris (US/EN)
+  missing_poster:     { pack: 'horor', region: 'luar_negeri', name: 'Missing Person Poster' },
+  neon_motel_sign:    { pack: 'horor', region: 'luar_negeri', name: 'Neon Motel Vacancy Sign' },
 };
 
 const BUILDERS = {
@@ -1640,13 +1644,77 @@ const BUILDERS = {
     g.userData.animate = (t) => { boat.position.y = Math.sin(t * 2.3) * 0.045; boat.rotation.z = Math.sin(t * 1.9) * 0.03; };
     return shadow(g);
   },
+
+  missing_poster(opts = {}) {
+    const lang = opts.lang || 'en';
+    const g = new THREE.Group();
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 2.2, 8), matStd(0x4E342E));
+    post.position.y = 1.1; g.add(post);
+    const title = opts.title || worldText('missingTitle', lang);
+    const sub = opts.text || worldText('missingSub', lang);
+    const posterMap = texSign(`${title}\n\n[ ? ]\n\n${sub}`, { bg: '#F4EFE0', fg: '#9B111E', border: '#222222', fontSize: 40 });
+    const board = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.15, 0.08), matStd(0xffffff, {
+      map: posterMap,
+      emissive: 0xffffff,
+      emissiveMap: posterMap,
+      emissiveIntensity: 0.45,
+    }));
+    board.position.set(0, 1.55, 0.05); g.add(board);
+    return shadow(g);
+  },
+
+  neon_motel_sign(opts = {}) {
+    const lang = opts.lang || 'en';
+    const g = new THREE.Group();
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 3.2, 8), matStd(0x37474F, { metalness: 0.5 }));
+    pole.position.y = 1.6; g.add(pole);
+    const label = opts.text || worldText('motelSign', lang);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.95, 0.18), matStd(0xffffff, {
+      map: texSign(label, { bg: '#150B24', fg: '#FF3D7F', border: '#00E5FF', fontSize: 46 }),
+      emissive: 0x330822,
+      emissiveIntensity: 0.7,
+    }));
+    box.position.set(0, 2.65, 0); g.add(box);
+    g.userData.animate = (t) => {
+      box.material.emissiveIntensity = Math.sin(t * 16) > 0.7 ? 0.2 : 0.9;
+    };
+    return shadow(g);
+  },
+};
+
+export const PROP_ALIASES_EN = {
+  big_button: 'tombol_besar',
+  lever: 'tuas',
+  gear: 'roda_gigi',
+  rocket: 'roket',
+  hammer: 'palu',
+  wooden_sign: 'papan_nama',
+  megaphone: 'megafon',
+  spotlight: 'lampu_sorot',
+  police_tape: 'pita_polisi',
+  evidence_board: 'papan_bukti',
+  warning_sign: 'rambu_bahaya',
+  gas_pump: 'pompa_bensin',
+  phone_booth: 'kotak_telepon',
+  ouija_board: 'papan_ouija',
+  red_balloon: 'balon_merah',
+  prison_bars: 'jeruji_penjara',
+  arcade_machine: 'mesin_arcade_rusak',
+  biohazard_sign: 'tanda_bahaya_bio',
+  campfire: 'api_unggun',
+  tombstone: 'nisan',
+  coffin: 'keranda',
+  creaky_door: 'pintu_berderit',
+  rowboat: 'perahu_dayung',
+  speedboat: 'perahu_motor',
 };
 
 export function createProp(id, opts = {}) {
-  const fn = BUILDERS[id];
+  const resolvedId = PROP_ALIASES_EN[id] || id;
+  const fn = BUILDERS[resolvedId];
   if (!fn) throw new Error(`Properti tidak dikenal: ${id}`);
   const obj = fn(opts);
-  obj.name = `prop_${id}`;
+  obj.name = `prop_${resolvedId}`;
   if (opts.scale) obj.scale.setScalar(opts.scale);
   if (opts.position) obj.position.set(...opts.position);
   if (opts.rotationY) obj.rotation.y = opts.rotationY;
