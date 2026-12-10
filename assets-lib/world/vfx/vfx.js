@@ -421,11 +421,13 @@ const BUILDERS = {
 };
 
 export function createVFX(id, opts = {}) {
-  const fn = BUILDERS[id];
+  const aliasMap = { sparks: 'percikan', gold_sparkle: 'glitter' };
+  const resolved = aliasMap[id] || id;
+  const fn = BUILDERS[resolved];
   if (!fn) throw new Error(`VFX tidak dikenal: ${id}`);
   const fx = fn(opts);
-  fx.id = id;
-  fx.group.name = `vfx_${id}`;
+  fx.id = resolved;
+  fx.group.name = `vfx_${resolved}`;
   if (opts.position) fx.group.position.set(...opts.position);
   if (opts.scale) fx.group.scale.setScalar(opts.scale);
   return fx;

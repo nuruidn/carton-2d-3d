@@ -97,6 +97,12 @@ SPEAKER_STYLE = {
         "night_nurse":  ("en-US-AvaMultilingualNeural", "+2%", "+2Hz", False),
         "nurse":        ("en-US-AvaMultilingualNeural", "+2%", "+2Hz", False),
         "mothman":      ("en-GB-RyanNeural", "-15%", "-16Hz", True),
+        "samurai":      ("en-GB-RyanNeural", "+2%", "-2Hz", False),
+        "warlord":      ("en-GB-RyanNeural", "-6%", "-9Hz", False),
+        "shogun":       ("en-GB-RyanNeural", "-6%", "-9Hz", False),
+        "miner":        ("en-US-AndrewMultilingualNeural", "+3%", "+2Hz", False),
+        "tycoon":       ("en-US-BrianMultilingualNeural", "-2%", "-4Hz", False),
+        "prospector":   ("en-US-AndrewMultilingualNeural", "-4%", "-6Hz", False),
     },
 }
 

@@ -166,6 +166,10 @@ export const PROP_DEFS = {
   // +2 Properti Mode Bahasa Inggris (US/EN)
   missing_poster:     { pack: 'horor', region: 'luar_negeri', name: 'Missing Person Poster' },
   neon_motel_sign:    { pack: 'horor', region: 'luar_negeri', name: 'Neon Motel Vacancy Sign' },
+  // +3 Properti Sejarah & Western (Gaya Storytelling Edukasi)
+  iron_bomb:          { pack: 'umum', region: 'luar_negeri', name: 'Iron Bomb & Glowing Fuse' },
+  gold_pan:           { pack: 'umum', region: 'luar_negeri', name: 'Gold Panning Dish' },
+  newspaper_prop:     { pack: 'umum', region: 'luar_negeri', name: 'Printed Newspaper Headline' },
 };
 
 const BUILDERS = {
@@ -1678,6 +1682,46 @@ const BUILDERS = {
     g.userData.animate = (t) => {
       box.material.emissiveIntensity = Math.sin(t * 16) > 0.7 ? 0.2 : 0.9;
     };
+    return shadow(g);
+  },
+
+  iron_bomb() {
+    const g = new THREE.Group();
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 16), matStd(0x1C2026, { metalness: 0.65, roughness: 0.25 }));
+    ball.position.y = 0.45; g.add(ball);
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.16, 12), matStd(0x37474F, { metalness: 0.7 }));
+    neck.position.y = 0.9; g.add(neck);
+    const fuse = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.35, 8), matStd(0xD7CCC8));
+    fuse.position.set(0.06, 1.08, 0); fuse.rotation.z = -0.35; g.add(fuse);
+    const spark = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), matStd(0xFFAB00, { emissive: 0xFF6D00, emissiveIntensity: 2.0 }));
+    spark.position.set(0.14, 1.24, 0); g.add(spark);
+    g.userData.animate = (t) => { spark.scale.setScalar(0.75 + Math.abs(Math.sin(t * 24)) * 0.65); };
+    return shadow(g);
+  },
+
+  gold_pan() {
+    const g = new THREE.Group();
+    const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.34, 0.16, 20), matStd(0x455A64, { metalness: 0.75, roughness: 0.28 }));
+    dish.position.y = 0.08; g.add(dish);
+    const goldMat = matStd(0xFFD54F, { emissive: 0xFFB300, emissiveIntensity: 0.55, metalness: 0.85, roughness: 0.2 });
+    for (const [gx, gz, r] of [[0, 0, 0.1], [-0.14, 0.1, 0.06], [0.16, -0.08, 0.07], [0.06, 0.18, 0.05]]) {
+      const nug = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), goldMat);
+      nug.position.set(gx, 0.16, gz); g.add(nug);
+    }
+    return shadow(g);
+  },
+
+  newspaper_prop(opts = {}) {
+    const g = new THREE.Group();
+    const headline = opts.text || 'THE DAILY HERALD\nMILLIONAIRE\nDUE TO-MORROW!';
+    const paperMap = texSign(headline, { bg: '#EFE8D4', fg: '#1A1A1A', border: '#333333', fontSize: 34 });
+    const page = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.45, 0.04), matStd(0xffffff, {
+      map: paperMap,
+      emissive: 0xffffff,
+      emissiveMap: paperMap,
+      emissiveIntensity: 0.3,
+    }));
+    page.position.y = 1.2; g.add(page);
     return shadow(g);
   },
 };

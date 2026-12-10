@@ -100,15 +100,19 @@ Tampilkan naskah tersebut dan **minta persetujuan user** sebelum masuk ke **Taha
 ### 3. Kamera, Shot & Transisi (Kunci Gaya `aturan-kos-bu-romlah`)
 - **Kamera selalu bergerak (`from` → `to`):** setiap shot wajib menganimasikan `pos` dan `target` (`camera.from` → `camera.to`) — gunakan *push-in/dolly-in* perlahan untuk membangun tegang, *sweep/pan* dari properti ke karakter, atau *pull-back* untuk melepas ketegangan/aksi lari.
 - **Camera Shake terarah:** tambahkan `camera.shake` (`{ at, amp, decay }`, mis. `amp: 0.14–0.20`, `decay: 5–6`) tepat pada momen kaget, kemunculan entitas, atau adegan kejaran.
-- **Ganti shot & transisi cepat:** shot baru mengikuti segmen narasi/dialog. Kombinasikan `fade` (pembuka/penutup/lompatan waktu), `cut` (dialog cepat), dan **`whip`** (perpindahan lokasi cepat atau momen kejar-kejaran/tegang).
-- **Sudut dramatis & mood:** gunakan variasi `mood` (`malam` ↔ `horor`) antar shot, *low angle* untuk tokoh dominan/hantu, serta *establishing* papan aturan/objek ikonik di 0–2 detik pertama (*hook*).
+- **Ganti shot & transisi cepat:** shot baru mengikuti segmen narasi/dialog (ideal **1,5–3 detik per shot** untuk gaya edukasi sejarah/fakta unik). Kombinasikan `fade` (pembuka/penutup/lompatan waktu), `cut` (dialog cepat), dan **`whip`** (perpindahan lokasi cepat atau momen kejar-kejaran/tegang).
+- **Sudut dramatis, macro & depth layering:**
+  - **0–2 detik Hook Aksi/Objek:** buka langsung dengan *macro/close-up* objek ikonik (`iron_bomb`, `gold_pan`, `newspaper_prop`, `papan_nama`) atau aksi dramatis.
+  - **Kontras skala & kedalaman:** letakkan tokoh dominan/marah di *foreground* (lebih besar/dekat kamera) sementara tokoh yang tertekan berada di *midground/background*, untuk memunculkan komposisi sinematik 3D yang kuat.
+  - **Pencahayaan kontras hangat-dingin:** padukan cahaya hangat (api unggun, lentera tambang, obor) dengan latar malam biru tua atau ruang tertutup (`war_camp_night`, `gold_mine`).
 
 ### 4. VFX & Detail Aksi (Kunci Gaya `aturan-kos-bu-romlah`)
 - **VFX 3D terarah & tidak menutupi wajah:**
   - `ikon` (`opts: { kind: "question" | "exclaim" }`, opsional `until`) di atas kepala karakter saat bingung, curiga, atau kaget/marah.
   - `kabut_tanah` (`pos: [0, 0.05, -2]`) untuk atmosfer malam/angker.
   - `asap` & `aura_gelap` saat kemunculan hantu/entitas — **posisikan agak ke samping atau di belakang karakter** (`scale: ~0.65–1.0`) agar wajah dan ekspresi karakter tetap terlihat jelas.
-- Efek partikel tambahan untuk momen aksi: **ledakan bola api**, debu, percikan, kilau/*glitter*, serpihan terbang, salju/hujan, jejak cahaya (*light trail*).
+- Efek partikel tambahan untuk momen aksi: **ledakan bola api** (`ledakan`), percikan api (`sparks` / `percikan`), kilau emas/*glitter* (`gold_sparkle` / `glitter`), debu (`debu`), serpihan terbang, salju/hujan, jejak cahaya (*light trail*).
+- **Properti In-World Storytelling:** gunakan `newspaper_prop` (koran headline), `iron_bomb`, `gold_pan`, `papan_nama`, `papan_bukti`, dan `missing_poster` agar seluruh informasi cerita tampil di dalam dunia 3D.
 - Objek mekanis wajib bergerak (roda berputar, tuas ditarik, layar UI menyala "GO/NO GO", angka berjalan).
 - UI di dalam dunia (layar monitor, papan nama, spanduk, pita polisi, papan bukti, papan tulis) dibuat sebagai tekstur kanvas di permukaan 3D — **bukan** kartu yang menempel di layar — dan otomatis mengikuti bahasa video (`lang: "id"` atau `lang: "en"`).
 - **Tanpa judul besar menempel di layar, tanpa kartu UI overlay, tanpa progress bar.** Semua informasi visual ada *di dalam* dunia 3D.

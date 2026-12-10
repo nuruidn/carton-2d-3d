@@ -17,6 +17,12 @@ export const CHARACTERS_LUAR = {
   robot:      { region: 'luar_negeri', pack: 'umum', name: 'Robot Kartun', headShape: 'robotRound', skin: '#CFD8DC', eyeColor: '#00E5FF', body: 'capsule', color: '#78909C', outfit: ['robotPanel'], front: ['robotAntenna'], limbColor: '#455A64', shoe: '#37474F', idle: 'idle', signature: 'press' },
   guru:       { region: 'luar_negeri', pack: 'umum', name: 'Guru / Profesor', body: 'capsule', color: '#5D6D7E', outfit: ['vest', 'bowtie'], color2: '#34495E', front: ['greyHairSide', 'squareGlasses'], idle: 'talk', signature: 'point', holdR: 'ruler' },
   pemadam:    { region: 'luar_negeri', pack: 'umum', name: 'Pemadam Kebakaran', body: 'capsule', color: '#C62828', outfit: ['fireJacket'], front: ['fireHelmet'], shoe: '#212121', idle: 'idle', signature: 'slash', holdR: 'fireAxe' },
+  // +5 Karakter Sejarah & Western (Gaya Storytelling Edukasi)
+  samurai:    { region: 'luar_negeri', pack: 'umum', name: 'Samurai', body: 'capsule', color: '#B74128', outfit: ['armorDots', 'belt'], front: ['ninjaMask', 'plumeHelmet'], faceOnTop: true, shoe: '#3E2723', idle: 'idle', signature: 'slash', holdR: 'cutlass' },
+  warlord:    { region: 'luar_negeri', pack: 'umum', name: 'Shogun / Warlord', body: 'robe', color: '#8E1B3A', outfit: ['royal', 'belt'], front: ['mustache', 'crown'], scale: 1.15, idle: 'handsHips', signature: 'point', holdR: 'cutlass' },
+  miner:      { region: 'luar_negeri', pack: 'umum', name: 'Gold Miner', body: 'capsule', color: '#1E6B7B', outfit: ['overall'], color2: '#5D4037', front: ['helmetBuild'], shoe: '#4E342E', idle: 'idle', signature: 'hammer', holdR: 'fireAxe' },
+  tycoon:     { region: 'luar_negeri', pack: 'umum', name: 'White-Suit Tycoon', body: 'capsule', color: '#F5F5F0', outfit: ['suit', 'bowtie'], front: ['mustache', 'slick'], scale: 1.12, idle: 'handsHips', signature: 'laugh', holdR: 'plagueCane' },
+  prospector: { region: 'luar_negeri', pack: 'umum', name: 'Western Prospector', body: 'capsule', color: '#8D5524', outfit: ['sheriffVest', 'belt'], front: ['cowboyHat', 'beardGrey'], idle: 'idle', signature: 'talk', holdR: 'lantern' },
 
   // ===== HOROR LUAR NEGERI (26) =====
   vampir:                { region: 'luar_negeri', pack: 'horor_luar', name: 'Vampir', body: 'robe', color: '#141414', outfit: ['suit'], skin: '#EDE7F0', fangs: true, front: ['vampHair', 'vampCollar'], idle: 'menace', signature: 'float' },
@@ -83,7 +89,7 @@ export const CHARACTERS_LUAR = {
 };
 
 export const PACKS_LUAR = {
-  umum: 'Umum & Profesi Internasional (17)',
+  umum: 'Umum & Profesi Internasional (22)',
   horor_luar: 'Horor Luar Negeri (28)',
   thriller: 'Thriller Menyeramkan Luar Negeri (27)',
 };

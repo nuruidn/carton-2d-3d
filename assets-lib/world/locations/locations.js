@@ -177,6 +177,9 @@ export const LOCATION_DEFS = {
   // +2 LOKASI MODE BAHASA INGGRIS (US/EN)
   ranger_tower:     { pack: 'horor', region: 'luar_negeri', name: 'Forest Ranger Lookout Tower', defaultMood: 'horor' },
   campground_night: { pack: 'horor', region: 'luar_negeri', name: 'Midnight Pine Campground', defaultMood: 'malam' },
+  // +2 LOKASI SEJARAH & WESTERN (Gaya Storytelling Edukasi)
+  war_camp_night:   { pack: 'umum', region: 'luar_negeri', name: 'Samurai Night War Camp', defaultMood: 'malam' },
+  gold_mine:        { pack: 'umum', region: 'luar_negeri', name: 'Gold Mine Tunnel', defaultMood: 'ruang' },
 };
 
 const BUILDERS = {
@@ -2212,6 +2215,55 @@ const BUILDERS = {
       const tr = makeLowPolyTree(sc, 0x1E3D28, 0x3D2A1D); tr.position.set(px, 0, pz); g.add(tr);
     }
     return { group: g, anims, camera: { pos: [0, 1.65, 2.4], target: [0, 1.15, -2.4] } };
+  },
+
+  war_camp_night() {
+    const g = new THREE.Group();
+    const anims = [];
+    g.add(makeGround(80, 70, matStd(0xffffff, { map: texDirt(285, '#3E3325', '#2A2218', [10, 10]), roughness: 0.95 })));
+    // Bulan purnama besar + tenda perang + api unggun hangat + bendera kamp
+    const moon = new THREE.Mesh(new THREE.SphereGeometry(2.2, 20, 16), matStd(0xFFF6D6, { emissive: 0xFFE8A3, emissiveIntensity: 1.4 }));
+    moon.position.set(4.5, 9.5, -28); g.add(moon);
+    const tentMat = matStd(0xD8CCB4, { flatShading: true, roughness: 0.85 });
+    for (const [tx, tz] of [[-3.6, -5.2], [3.8, -6.0]]) {
+      const tent = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 1.7, 2.8, 4), tentMat);
+      tent.rotation.y = Math.PI / 4; tent.position.set(tx, 1.35, tz); g.add(shadow(tent));
+    }
+    const fire = createProp('api_unggun', { position: [0.8, 0, -2.6], scale: 1.1 });
+    g.add(fire);
+    if (fire.userData.animate) anims.push(fire.userData.animate);
+    for (const bx of [-2.4, 2.6]) {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 3.6, 6), matStd(0x4E342E));
+      pole.position.set(bx, 1.8, -4.2);
+      const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.6), matStd(0xB71C1C, { side: THREE.DoubleSide }));
+      flag.position.set(bx + 0.3, 2.7, -4.2);
+      g.add(shadow(pole), flag);
+    }
+    return { group: g, anims, camera: { pos: [0, 1.75, 2.8], target: [0, 1.15, -2.5] } };
+  },
+
+  gold_mine({ lang = 'en' } = {}) {
+    const g = new THREE.Group();
+    const anims = [];
+    g.add(makeGround(50, 60, matStd(0xffffff, { map: texDirt(286, '#5D4834', '#3D2E20', [8, 12]), roughness: 0.94 })));
+    // Dinding batu tambang hangat + balok penyangga kayu + rel + lentera kuning + papan tambang
+    const rockMat = matStd(0xffffff, { map: texDirt(287, '#9E7348', '#6D4B2B', [6, 6]), roughness: 0.9 });
+    const wallL = new THREE.Mesh(new THREE.BoxGeometry(1.4, 5.2, 24), rockMat); wallL.position.set(-3.1, 2.6, -7);
+    const wallR = new THREE.Mesh(new THREE.BoxGeometry(1.4, 5.2, 24), rockMat); wallR.position.set(3.1, 2.6, -7);
+    const ceil = new THREE.Mesh(new THREE.BoxGeometry(7.6, 1.2, 24), rockMat); ceil.position.set(0, 5.0, -7);
+    g.add(shadow(wallL), shadow(wallR), shadow(ceil));
+    const wood = matStd(0xffffff, { map: texWood(288, '#6D4C41', '#4E342E', 4), roughness: 0.85 });
+    for (let z = -1; z >= -13; z -= 3.2) {
+      const pL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 4.4, 0.24), wood); pL.position.set(-2.2, 2.2, z);
+      const pR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 4.4, 0.24), wood); pR.position.set(2.2, 2.2, z);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.26, 0.26), wood); top.position.set(0, 4.3, z);
+      g.add(shadow(pL), shadow(pR), shadow(top));
+    }
+    const sign = createProp('papan_nama', { position: [0, 0, -4.6], scale: 0.9, text: lang === 'en' ? 'SURE THING MINE\nEST. 1889' : 'TAMBANG EMAS\nTAHUN 1889', bg: '#4E342E', fg: '#FFE082' });
+    g.add(sign);
+    const warmL = new THREE.PointLight(0xFFB74D, 2.2, 14); warmL.position.set(0, 3.2, -2.5); g.add(warmL);
+    anims.push((t) => { warmL.intensity = 2.0 + Math.sin(t * 9) * 0.2; });
+    return { group: g, anims, camera: { pos: [0, 1.6, 2.4], target: [0, 1.2, -3.0] } };
   },
 };
 
