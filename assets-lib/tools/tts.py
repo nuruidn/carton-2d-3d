@@ -34,16 +34,33 @@ PRESETS = {
 SPEAKER_STYLE = {
     "id": {
         "narrator":     ("id-ID-ArdiNeural", "-2%", "-3Hz", False),
+        "narator":      ("id-ID-ArdiNeural", "-2%", "-3Hz", False),
         "raka":         ("id-ID-ArdiNeural", "+6%", "+6Hz", False),
-        "ojol":         ("id-ID-ArdiNeural", "+6%", "+5Hz", False),
-        "pria":         ("id-ID-ArdiNeural", "+4%", "+5Hz", False),
+        "andi":         ("id-ID-ArdiNeural", "+5%", "+5Hz", False),
+        "ojol":         ("id-ID-ArdiNeural", "+6%", "+4Hz", False),
+        "pria":         ("id-ID-ArdiNeural", "+4%", "+3Hz", False),
         "satpam":       ("id-ID-ArdiNeural", "-4%", "-9Hz", False),
+        "hansip":       ("id-ID-ArdiNeural", "-3%", "-8Hz", False),
+        "pak_rt":       ("id-ID-ArdiNeural", "-5%", "-10Hz", False),
         "tukang_bakso": ("id-ID-ArdiNeural", "-2%", "-6Hz", False),
         "mbah":         ("id-ID-ArdiNeural", "-6%", "-11Hz", False),
+        "dukun":        ("id-ID-ArdiNeural", "-7%", "-12Hz", False),
         "detektif":     ("id-ID-ArdiNeural", "-3%", "-6Hz", False),
         "wanita":       ("id-ID-GadisNeural", "+2%", "+2Hz", False),
+        "cewek":        ("id-ID-GadisNeural", "+4%", "+4Hz", False),
+        "ibu":          ("id-ID-GadisNeural", "-3%", "-3Hz", False),
+        "mbak":         ("id-ID-GadisNeural", "+3%", "+3Hz", False),
         "kuntilanak":   ("id-ID-GadisNeural", "-10%", "+3Hz", True),
+        "suster":       ("id-ID-GadisNeural", "-9%", "+2Hz", True),
+        "wewe_gombel":  ("id-ID-GadisNeural", "-11%", "-2Hz", True),
+        "sundel_bolong":("id-ID-GadisNeural", "-10%", "+1Hz", True),
+        "nenek_gayung": ("id-ID-GadisNeural", "-12%", "-4Hz", True),
+        "hantu_nenek":  ("id-ID-GadisNeural", "-12%", "-4Hz", True),
+        "hantu_cewek":  ("id-ID-GadisNeural", "-10%", "+2Hz", True),
+        "hantu_wanita": ("id-ID-GadisNeural", "-10%", "+2Hz", True),
+        "biarawati":    ("id-ID-GadisNeural", "-9%", "-1Hz", True),
         "pocong":       ("id-ID-ArdiNeural", "-12%", "-14Hz", True),
+        "genderuwo":    ("id-ID-ArdiNeural", "-14%", "-16Hz", True),
         "hantu":        ("id-ID-ArdiNeural", "-12%", "-12Hz", True),
     },
     "en": {
@@ -51,16 +68,73 @@ SPEAKER_STYLE = {
         "man":        ("en-US-AndrewMultilingualNeural", "+4%", "+3Hz", False),
         "detective":  ("en-GB-RyanNeural", "-3%", "-4Hz", False),
         "woman":      ("en-US-AvaMultilingualNeural", "+2%", "+1Hz", False),
+        "girl":       ("en-US-EmmaMultilingualNeural", "+4%", "+3Hz", False),
         "ghost":      ("en-US-EmmaMultilingualNeural", "-10%", "-4Hz", True),
+        "ghost_man":  ("en-GB-RyanNeural", "-12%", "-10Hz", True),
     },
 }
+
+FEMALE_KEYWORDS = (
+    "kunti", "cewek", "wanita", "perempuan", "ibu", "bu_", "mbak", "tante", "nenek",
+    "suster", "wewe", "sundel", "nyai", "nyi", "ratu", "biarawati", "penyihir",
+    "pengantin", "gadis", "putri", "drakula_putri", "woman", "girl", "female",
+    "lady", "mom", "mother", "sister", "nun", "witch", "bride", "queen", "ava", "emma",
+)
+GHOST_KEYWORDS = (
+    "kunti", "pocong", "hantu", "ghost", "bisik", "setan", "iblis", "arwah",
+    "genderuwo", "tuyul", "wewe", "suster", "sundel", "leak", "banaspati",
+    "kuyang", "buto", "palasik", "jenglot", "nenek_gayung", "pengantin_gaib",
+    "vampir", "zombie", "slender", "wendigo", "reaper", "biarawati", "drakula",
+    "poltergeist", "anomali", "monster",
+)
+
+
+def resolve_speaker_style(spk, lang, base_voice, base_rate, base_pitch, gender_hints, used_profiles):
+    """Resolve distinct (voice, rate, pitch, is_ghost) per speaker without mixing up male/female."""
+    sp_map = SPEAKER_STYLE[lang]
+    hint = gender_hints.get(spk)
+    is_ghost = any(k in spk for k in GHOST_KEYWORDS)
+    is_female = (hint == "female") or (hint != "male" and any(k in spk for k in FEMALE_KEYWORDS))
+
+    if spk in sp_map and hint is None:
+        v, r, pt, g = sp_map[spk]
+        return (v, r, pt, g or is_ghost)
+
+    if lang == "id":
+        v = "id-ID-GadisNeural" if is_female else "id-ID-ArdiNeural"
+    else:
+        if is_female:
+            v = "en-US-EmmaMultilingualNeural" if is_ghost else "en-US-AvaMultilingualNeural"
+        else:
+            v = "en-GB-RyanNeural" if is_ghost else "en-US-AndrewMultilingualNeural"
+
+    if is_ghost:
+        slots = [("-10%", "+3Hz"), ("-12%", "-3Hz"), ("-8%", "+5Hz"), ("-14%", "-6Hz")] if is_female else [
+            ("-12%", "-12Hz"), ("-14%", "-16Hz"), ("-10%", "-9Hz"), ("-15%", "-18Hz")
+        ]
+    else:
+        slots = [("+2%", "+2Hz"), ("+5%", "+5Hz"), ("-3%", "-2Hz"), ("+0%", "+4Hz")] if is_female else [
+            ("+4%", "+4Hz"), ("-4%", "-8Hz"), ("+6%", "+7Hz"), ("-6%", "-11Hz")
+        ]
+
+    idx = sum(1 for pv in used_profiles.values() if pv[0] == v) % len(slots)
+    r, pt = slots[idx]
+    return (v, r, pt, is_ghost)
 
 
 def parse_dialogue(raw):
     turns = []
+    gender_hints = {}
     for ln in raw.splitlines():
         s = ln.strip()
-        if not s or s.startswith("#"):
+        if not s:
+            continue
+        gm = re.match(r"^#\s*gender\s*:\s*([a-zA-Z0-9_-]+)\s*=\s*(male|female|pria|wanita|laki|perempuan)\s*$", s, re.I)
+        if gm:
+            gval = gm.group(2).lower()
+            gender_hints[gm.group(1).lower()] = "female" if gval in ("female", "wanita", "perempuan") else "male"
+            continue
+        if s.startswith("#"):
             continue
         m = re.match(r"^\[([a-zA-Z0-9_-]+)\]\s*(.+)$", s)
         spk = m.group(1).lower() if m else "narrator"
@@ -71,7 +145,7 @@ def parse_dialogue(raw):
             turns[-1]["text"] += " " + txt
         else:
             turns.append({"speaker": spk, "text": txt})
-    return turns
+    return turns, gender_hints
 
 
 async def synth(text, voice, rate, pitch, out_mp3):
@@ -181,7 +255,7 @@ def main():
     out_wav = os.path.join(args.out, "vo.wav")
     out_json = os.path.join(args.out, "timeline.json")
 
-    turns = parse_dialogue(text)
+    turns, gender_hints = parse_dialogue(text)
     is_multi = len(turns) > 1 or (turns and turns[0]["speaker"] != "narrator") or re.search(r"^\[[a-zA-Z0-9_-]+\]", text, re.M)
 
     if not is_multi:
@@ -210,16 +284,16 @@ def main():
         gap_wav = os.path.join(tmp, "gap.wav")
         subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(gap_s), gap_wav],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        sp_map = SPEAKER_STYLE[args.lang]
+        speaker_profiles = {}
         all_words, segments, concat_files = [], [], []
         cursor = 0.0
         for idx, t in enumerate(turns):
             spk = t["speaker"]
-            v, r, pt, ghost = sp_map.get(spk, (
-                "id-ID-GadisNeural" if args.lang == "id" and any(k in spk for k in ("kunti", "cewek", "wanita", "ibu", "nenek")) else voice,
-                rate, pitch,
-                any(k in spk for k in ("kunti", "pocong", "hantu", "ghost", "bisik", "setan")),
-            ))
+            if spk not in speaker_profiles:
+                speaker_profiles[spk] = resolve_speaker_style(
+                    spk, args.lang, voice, rate, pitch, gender_hints, speaker_profiles
+                )
+            v, r, pt, ghost = speaker_profiles[spk]
             mp3_i = os.path.join(tmp, f"s_{idx}.mp3")
             wav_i = os.path.join(tmp, f"s_{idx}.wav")
             # Edge-TTS kadang gagal sesaat (jaringan): coba ulang sampai 3x

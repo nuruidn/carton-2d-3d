@@ -26,17 +26,28 @@ const VOICE_PROFILES = {
   bisikan:    { voice: 'Aoede',  ghost: true,  prompt: 'Bisikkan kalimat ini dengan pelan, dingin, dan sangat menyeramkan:' },
 };
 
-function getProfile(speaker, defaultVoice, customMap = {}) {
+function getProfile(speaker, defaultVoice, customMap = {}, genderHints = {}, usedVoices = {}) {
   const key = speaker.toLowerCase();
-  const base = VOICE_PROFILES[key] || {
-    voice: /kunti|cewek|wanita|ibu|mbak|suster|biarawati|nenek|ava|emma|female/.test(key) ? 'Aoede'
-      : /pocong|hantu|setan|iblis|genderuwo|monster|slender/.test(key) ? 'Fenrir' : (defaultVoice || 'Puck'),
-    ghost: /kunti|pocong|hantu|setan|arwah|bisikan|genderuwo|suster|slender|wendigo|ghost/.test(key),
-    prompt: speaker === 'narrator'
-      ? 'Bacakan dengan gaya narator cerita horor yang tegang dan jelas:'
-      : `Ucapkan dialog tokoh "${speaker}" secara ekspresif dan natural sesuai emosi ceritanya:`,
-  };
-  return { ...base, voice: customMap[key] || base.voice };
+  const hint = genderHints[key];
+  const isFemale = hint === 'female' || (hint !== 'male' && /kunti|cewek|wanita|perempuan|ibu|bu_|mbak|tante|suster|wewe|sundel|nyai|nyi|ratu|biarawati|penyihir|pengantin|gadis|putri|nenek|ava|emma|woman|girl|female|lady|mom|mother|sister|nun|witch|bride|queen/.test(key));
+  const isGhost = /kunti|pocong|hantu|setan|iblis|arwah|bisik|genderuwo|tuyul|wewe|suster|sundel|leak|banaspati|kuyang|palasik|jenglot|nenek_gayung|pengantin_gaib|vampir|zombie|slender|wendigo|reaper|biarawati|drakula|poltergeist|anomali|monster|ghost/.test(key);
+  let base = VOICE_PROFILES[key];
+  if (!base || hint) {
+    const pick = (pool) => pool[Object.values(usedVoices).filter((v) => pool.includes(v)).length % pool.length];
+    const v = isGhost
+      ? (isFemale ? 'Aoede' : 'Fenrir')
+      : (isFemale ? pick(['Zephyr', 'Kore', 'Leda']) : (key === 'narrator' || key === 'narator' ? 'Charon' : pick(['Puck', 'Orus'])));
+    base = {
+      voice: v || defaultVoice || 'Puck',
+      ghost: isGhost,
+      prompt: (key === 'narrator' || key === 'narator')
+        ? 'Bacakan dengan gaya narator cerita horor yang tegang dan jelas:'
+        : `Ucapkan dialog tokoh "${speaker}" (${isFemale ? 'suara perempuan' : 'suara laki-laki'}${isGhost ? ', sosok hantu menyeramkan' : ''}) secara ekspresif dan natural:`,
+    };
+  }
+  const chosenVoice = customMap[key] || base.voice;
+  usedVoices[key] = chosenVoice;
+  return { ...base, voice: chosenVoice };
 }
 
 function loadEnv(envPath) {
@@ -51,6 +62,7 @@ function loadEnv(envPath) {
 
 function parseDialogue(raw) {
   const customVoices = {};
+  const genderHints = {};
   const lines = raw.split(/\r?\n/);
   const turns = [];
   for (const rawLine of lines) {
@@ -58,6 +70,8 @@ function parseDialogue(raw) {
     if (!line) continue;
     const vm = line.match(/^#\s*voice:\s*([a-zA-Z0-9_-]+)\s*=\s*([a-zA-Z0-9_-]+)/i);
     if (vm) { customVoices[vm[1].toLowerCase()] = vm[2]; continue; }
+    const gm = line.match(/^#\s*gender:\s*([a-zA-Z0-9_-]+)\s*=\s*(male|female|pria|wanita|laki|perempuan)/i);
+    if (gm) { genderHints[gm[1].toLowerCase()] = /female|wanita|perempuan/i.test(gm[2]) ? 'female' : 'male'; continue; }
     if (line.startsWith('#')) continue;
     const m = line.match(/^\[([a-zA-Z0-9_-]+)\]\s*(.+)$/);
     const speaker = m ? m[1].toLowerCase() : 'narrator';
@@ -69,7 +83,7 @@ function parseDialogue(raw) {
       turns.push({ speaker, text });
     }
   }
-  return { turns, customVoices };
+  return { turns, customVoices, genderHints };
 }
 
 function readWavMonoSamples(wavPath) {
@@ -266,7 +280,7 @@ const REALIGN = process.argv.includes('--realign');
 const TIGHTEN = process.argv.includes('--tighten');
 const env = { ...process.env, ...loadEnv(path.join(PDIR, '.env')) };
 const rawScript = fs.readFileSync(path.join(PDIR, 'script.txt'), 'utf8').trim();
-const { turns, customVoices } = parseDialogue(rawScript);
+const { turns, customVoices, genderHints } = parseDialogue(rawScript);
 const defaultVoice = (process.argv[3] && !process.argv[3].startsWith('--') ? process.argv[3] : '') || env.GEMINI_TTS_VOICE || 'Charon';
 const voPath = path.join(PDIR, 'vo.wav');
 
@@ -336,9 +350,10 @@ execFileSync('ffmpeg', ['-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
 console.log(`Menyintesis ${turns.length} segmen dialog via gemini-2.5-flash-preview-tts...`);
 const concatList = [];
 let rawWords = [];
+const usedVoices = {};
 for (let i = 0; i < turns.length; i++) {
   const turn = turns[i];
-  const prof = getProfile(turn.speaker, defaultVoice, customVoices);
+  const prof = getProfile(turn.speaker, defaultVoice, customVoices, genderHints, usedVoices);
   const segWav = path.join(tmpDir, `seg_${String(i).padStart(3, '0')}.wav`);
   console.log(`  [${i + 1}/${turns.length}] [${turn.speaker}] (${prof.voice}${prof.ghost ? '+hantu' : ''}): ${turn.text.slice(0, 48)}...`);
   await synthTurn(key, turn, prof, segWav, tmpDir, i);
