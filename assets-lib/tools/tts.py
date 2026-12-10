@@ -1,0 +1,304 @@
+# tools/tts.py — Generator Voice Over dwibahasa (id / en) mandiri via edge_tts + WordBoundary + RMS 30fps
+import argparse
+import asyncio
+import json
+import math
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import wave
+import edge_tts
+
+PRESETS = {
+    "id": {
+        "story":    ("id-ID-ArdiNeural", "+0%", "+0Hz"),
+        "comedy":   ("id-ID-ArdiNeural", "+6%", "+2Hz"),
+        "horror":   ("id-ID-ArdiNeural", "-6%", "-4Hz"),
+        "thriller": ("id-ID-ArdiNeural", "-4%", "-2Hz"),
+        "female":   ("id-ID-GadisNeural", "+0%", "+0Hz"),
+    },
+    "en": {
+        "story":    ("en-US-BrianMultilingualNeural", "+0%", "+0Hz"),
+        "comedy":   ("en-US-AndrewMultilingualNeural", "+6%", "+1Hz"),
+        "horror":   ("en-US-BrianMultilingualNeural", "-8%", "-4Hz"),
+        "thriller": ("en-US-BrianMultilingualNeural", "-4%", "-2Hz"),
+        "gothic":   ("en-GB-RyanNeural", "-6%", "-3Hz"),
+        "female":   ("en-US-AvaMultilingualNeural", "+0%", "+0Hz"),
+        "whisper":  ("en-US-EmmaMultilingualNeural", "-10%", "-2Hz"),
+    },
+}
+
+SPEAKER_STYLE = {
+    "id": {
+        "narrator":     ("id-ID-ArdiNeural", "-2%", "-3Hz", False),
+        "raka":         ("id-ID-ArdiNeural", "+6%", "+6Hz", False),
+        "ojol":         ("id-ID-ArdiNeural", "+6%", "+5Hz", False),
+        "pria":         ("id-ID-ArdiNeural", "+4%", "+5Hz", False),
+        "satpam":       ("id-ID-ArdiNeural", "-4%", "-9Hz", False),
+        "tukang_bakso": ("id-ID-ArdiNeural", "-2%", "-6Hz", False),
+        "mbah":         ("id-ID-ArdiNeural", "-6%", "-11Hz", False),
+        "detektif":     ("id-ID-ArdiNeural", "-3%", "-6Hz", False),
+        "wanita":       ("id-ID-GadisNeural", "+2%", "+2Hz", False),
+        "kuntilanak":   ("id-ID-GadisNeural", "-10%", "+3Hz", True),
+        "pocong":       ("id-ID-ArdiNeural", "-12%", "-14Hz", True),
+        "hantu":        ("id-ID-ArdiNeural", "-12%", "-12Hz", True),
+    },
+    "en": {
+        "narrator":   ("en-US-BrianMultilingualNeural", "-2%", "-2Hz", False),
+        "man":        ("en-US-AndrewMultilingualNeural", "+4%", "+3Hz", False),
+        "detective":  ("en-GB-RyanNeural", "-3%", "-4Hz", False),
+        "woman":      ("en-US-AvaMultilingualNeural", "+2%", "+1Hz", False),
+        "ghost":      ("en-US-EmmaMultilingualNeural", "-10%", "-4Hz", True),
+    },
+}
+
+
+def parse_dialogue(raw):
+    turns = []
+    for ln in raw.splitlines():
+        s = ln.strip()
+        if not s or s.startswith("#"):
+            continue
+        m = re.match(r"^\[([a-zA-Z0-9_-]+)\]\s*(.+)$", s)
+        spk = m.group(1).lower() if m else "narrator"
+        txt = (m.group(2) if m else s).strip()
+        if not txt:
+            continue
+        if turns and turns[-1]["speaker"] == spk:
+            turns[-1]["text"] += " " + txt
+        else:
+            turns.append({"speaker": spk, "text": txt})
+    return turns
+
+
+async def synth(text, voice, rate, pitch, out_mp3):
+    for attempt in range(1, 5):
+        try:
+            comm = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+            words = []
+            with open(out_mp3, "wb") as f:
+                async for chunk in comm.stream():
+                    t = chunk.get("type")
+                    if t == "audio":
+                        f.write(chunk["data"])
+                    elif t == "WordBoundary":
+                        start = chunk["offset"] / 10_000_000.0
+                        dur = chunk["duration"] / 10_000_000.0
+                        words.append({"word": chunk["text"], "start": round(start, 3), "end": round(start + dur, 3)})
+            if words:
+                return words
+        except Exception as e:
+            if attempt == 4:
+                raise
+            await asyncio.sleep(1.5 * attempt)
+    return []
+
+
+def compute_rms_30fps(wav_path, fps=30):
+    with wave.open(wav_path, "rb") as w:
+        sr = w.getframerate()
+        nch = w.getnchannels()
+        nframes = w.getnframes()
+        raw = w.readframes(nframes)
+    samples = struct.unpack(f"<{nframes * nch}h", raw)
+    if nch > 1:
+        samples = samples[::nch]
+    dur = nframes / float(sr)
+    step = sr / float(fps)
+    total_f = int(math.ceil(dur * fps))
+    rms = []
+    peak = 1e-6
+    for i in range(total_f):
+        s0 = int(i * step)
+        s1 = min(len(samples), int((i + 1) * step))
+        if s1 <= s0:
+            rms.append(0.0)
+            continue
+        acc = sum((samples[k] / 32768.0) ** 2 for k in range(s0, s1))
+        val = math.sqrt(acc / (s1 - s0))
+        rms.append(val)
+        if val > peak:
+            peak = val
+    # normalisasi RMS ke 0..1 untuk visemeFromRms
+    norm = [round(min(1.0, (v / peak) * 0.95), 3) for v in rms]
+    return dur, norm
+
+
+def chunk_captions(words, max_words=2, max_chars=15):
+    cues, buf = [], []
+    def flush():
+        if not buf:
+            return
+        cues.append({
+            "start": round(buf[0]["start"], 3),
+            "end": round(buf[-1]["end"], 3),
+            "text": " ".join(x["word"] for x in buf),
+        })
+        buf.clear()
+    for w in words:
+        nxt = " ".join(x["word"] for x in buf + [w])
+        end_punc = any(w["word"].endswith(ch) for ch in (".", "!", "?", "…"))
+        short_triple = len(buf) == 2 and len(nxt) <= 12 and len(w["word"]) <= 3
+        spk_change = buf and buf[-1].get("speaker") != w.get("speaker")
+        if buf and (spk_change or (len(buf) >= max_words and not short_triple) or len(nxt) > max_chars):
+            flush()
+        buf.append(w)
+        if end_punc:
+            flush()
+    flush()
+    return cues
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lang", default="id", choices=["id", "en"])
+    ap.add_argument("--preset", default="story")
+    ap.add_argument("--voice", default="")
+    ap.add_argument("--rate", default="")
+    ap.add_argument("--pitch", default="")
+    ap.add_argument("--tempo", type=float, default=1.0)
+    ap.add_argument("--text", default="")
+    ap.add_argument("--script", default="")
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+
+    text = args.text.strip()
+    if args.script:
+        with open(args.script, "r", encoding="utf-8") as f:
+            text = f.read().strip()
+    if not text:
+        sys.exit("Teks narasi kosong (--text atau --script wajib diisi).")
+
+    p_voice, p_rate, p_pitch = PRESETS[args.lang].get(args.preset, PRESETS[args.lang]["story"])
+    voice = args.voice or p_voice
+    rate = args.rate or p_rate
+    pitch = args.pitch or p_pitch
+
+    os.makedirs(args.out, exist_ok=True)
+    out_wav = os.path.join(args.out, "vo.wav")
+    out_json = os.path.join(args.out, "timeline.json")
+
+    turns = parse_dialogue(text)
+    is_multi = len(turns) > 1 or (turns and turns[0]["speaker"] != "narrator") or re.search(r"^\[[a-zA-Z0-9_-]+\]", text, re.M)
+
+    if not is_multi:
+        raw_mp3 = os.path.join(args.out, "vo_raw.mp3")
+        plain = turns[0]["text"] if turns else text
+        words = asyncio.run(synth(plain, voice, rate, pitch, raw_mp3))
+        for w in words:
+            w["speaker"] = "narrator"
+        af = []
+        if abs(args.tempo - 1.0) > 0.01:
+            af.append(f"atempo={args.tempo:.3f}")
+            for w in words:
+                w["start"] = round(w["start"] / args.tempo, 3)
+                w["end"] = round(w["end"] / args.tempo, 3)
+        af.append("loudnorm=I=-14:TP=-1.5:LRA=11")
+        subprocess.run(["ffmpeg", "-y", "-i", raw_mp3, "-af", ",".join(af), "-ar", "44100", "-ac", "1", out_wav],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        dur, rms = compute_rms_30fps(out_wav, fps=30)
+        segments = [{"speaker": "narrator", "voice": voice, "start": 0.0, "end": round(dur, 3)}]
+        ratio = {"narratorPct": 100, "characterPct": 0}
+    else:
+        tmp = os.path.join(args.out, "_edge_tmp")
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp, exist_ok=True)
+        gap_s = 0.14
+        gap_wav = os.path.join(tmp, "gap.wav")
+        subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(gap_s), gap_wav],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sp_map = SPEAKER_STYLE[args.lang]
+        all_words, segments, concat_files = [], [], []
+        cursor = 0.0
+        for idx, t in enumerate(turns):
+            spk = t["speaker"]
+            v, r, pt, ghost = sp_map.get(spk, (
+                "id-ID-GadisNeural" if args.lang == "id" and any(k in spk for k in ("kunti", "cewek", "wanita", "ibu", "nenek")) else voice,
+                rate, pitch,
+                any(k in spk for k in ("kunti", "pocong", "hantu", "ghost", "bisik", "setan")),
+            ))
+            mp3_i = os.path.join(tmp, f"s_{idx}.mp3")
+            wav_i = os.path.join(tmp, f"s_{idx}.wav")
+            # Edge-TTS kadang gagal sesaat (jaringan): coba ulang sampai 3x
+            for attempt in range(3):
+                try:
+                    wds = asyncio.run(synth(t["text"], v, r, pt, mp3_i))
+                    break
+                except edge_tts.exceptions.NoAudioReceived:
+                    if attempt == 2:
+                        raise
+                    import time; time.sleep(1.5 * (attempt + 1))
+            # Potong hening di awal DAN akhir tiap kalimat (edge-tts menyisakan ekor hening ±0,5 dtk)
+            af_i = ["silenceremove=start_periods=1:start_silence=0.02:start_threshold=-42dB",
+                    "areverse", "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-42dB", "areverse"]
+            if ghost:
+                af_i.append("aecho=0.72:0.65:45|95:0.35|0.22")
+            af_i.append("loudnorm=I=-15:TP=-1.8:LRA=9")
+            subprocess.run(["ffmpeg", "-y", "-i", mp3_i, "-af", ",".join(af_i), "-ar", "44100", "-ac", "1", wav_i],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            with wave.open(wav_i, "rb") as w:
+                seg_d = w.getnframes() / float(w.getframerate())
+            for w in wds:
+                all_words.append({"word": w["word"], "speaker": spk, "start": round(cursor + w["start"], 3), "end": round(cursor + w["end"], 3)})
+            segments.append({"speaker": spk, "voice": v, "start": round(cursor, 3), "end": round(cursor + seg_d, 3)})
+            concat_files.append(wav_i)
+            cursor += seg_d
+            if idx < len(turns) - 1:
+                concat_files.append(gap_wav)
+                cursor += gap_s
+        lst = os.path.join(tmp, "list.txt")
+        with open(lst, "w", encoding="utf-8") as f:
+            for p in concat_files:
+                f.write("file '" + os.path.abspath(p).replace("\\", "/").replace("'", "'\\''") + "'\n")
+        merged = os.path.join(tmp, "merged.wav")
+        subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", merged],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        af = []
+        words = all_words
+        if abs(args.tempo - 1.0) > 0.01:
+            af.append(f"atempo={args.tempo:.3f}")
+            for w in words:
+                w["start"] = round(w["start"] / args.tempo, 3)
+                w["end"] = round(w["end"] / args.tempo, 3)
+            for s in segments:
+                s["start"] = round(s["start"] / args.tempo, 3)
+                s["end"] = round(s["end"] / args.tempo, 3)
+        af.append("loudnorm=I=-14:TP=-1.5:LRA=11")
+        subprocess.run(["ffmpeg", "-y", "-i", merged, "-af", ",".join(af), "-ar", "44100", "-ac", "1", out_wav],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        shutil.rmtree(tmp, ignore_errors=True)
+        dur, rms = compute_rms_30fps(out_wav, fps=30)
+        nd = sum(s["end"] - s["start"] for s in segments if s["speaker"] in ("narrator", "narator"))
+        cd = sum(s["end"] - s["start"] for s in segments if s["speaker"] not in ("narrator", "narator"))
+        tot = (nd + cd) or 1.0
+        ratio = {"narratorPct": round(nd * 100 / tot), "characterPct": round(cd * 100 / tot)}
+
+    captions = chunk_captions(words)
+    timeline = {
+        "lang": args.lang,
+        "preset": args.preset,
+        "voice": voice,
+        "rate": rate,
+        "pitch": pitch,
+        "tempo": args.tempo,
+        "duration": round(dur, 3),
+        "fps": 30,
+        "speakerRatio": ratio,
+        "segments": segments,
+        "wordCount": len(words),
+        "captionCount": len(captions),
+        "words": words,
+        "captions": captions,
+        "rms": rms,
+    }
+    with open(out_json, "w", encoding="utf-8") as f:
+        json.dump(timeline, f, ensure_ascii=False, indent=2)
+
+    print(f"VO OK [{args.lang}/{args.preset}] voice={voice} dur={dur:.2f}s words={len(words)} captions={len(captions)} -> {out_wav}")
+
+
+if __name__ == "__main__":
+    main()

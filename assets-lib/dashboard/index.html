@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Video Studio</title>
+<style>
+:root{--bg:#0f131a;--card:#171d27;--card2:#1e2633;--line:#2a3445;--tx:#e6edf7;--mut:#8b9ab0;--ok:#35d07f;--warn:#ffb020;--err:#ff5d5d;--acc:#5ab2ff;--yt:#ff3d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,Segoe UI,sans-serif;display:flex;height:100vh}
+aside{width:290px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column}
+aside h1{font-size:16px;margin:0;padding:16px;border-bottom:1px solid var(--line)}
+.nav{display:flex;flex-direction:column;gap:6px;padding:10px;border-bottom:1px solid var(--line)}
+.nav button{text-align:left}.nav button.on{border-color:var(--acc);background:#14283d}
+#list{flex:1;overflow:auto;padding:8px}
+.item{padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:6px;border:1px solid transparent}
+.item:hover{background:var(--card2)}.item.sel{background:var(--card2);border-color:var(--acc)}
+.item b{display:block}.item small{color:var(--mut)}
+.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-left:6px;white-space:nowrap}
+.s-done{background:#12392a;color:var(--ok)}.s-rendering,.s-uploading,.s-queued{background:#3a2d0c;color:var(--warn)}.s-error,.s-stopped{background:#3d1717;color:var(--err)}.s-idle{background:#232c3b;color:var(--mut)}
+main{flex:1;overflow:auto;padding:20px 26px}
+button{background:var(--card2);color:var(--tx);border:1px solid var(--line);padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--acc)}button.pri{background:var(--acc);color:#04121f;border-color:var(--acc)}button.yt{background:var(--yt);border-color:var(--yt);color:#fff}button.dng{color:var(--err)}button:disabled{opacity:.45;cursor:not-allowed}
+a.btn{display:inline-block;text-decoration:none}
+.bar{height:14px;background:var(--card2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}.bar>div{height:100%;background:linear-gradient(90deg,#3aa0ff,#35d07f);width:0;transition:width .3s}
+.bar.sm{height:8px}.bar.yt>div{background:linear-gradient(90deg,#ff7a3d,#ff3d3d)}
+.grid{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:20px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+video{width:100%;border-radius:10px;background:#000;max-height:70vh}
+img.sb{width:100%;border-radius:10px;border:1px solid var(--line)}
+pre{background:#0a0d12;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:240px;overflow:auto;font-size:12px;white-space:pre-wrap;margin:0}
+textarea{width:100%;background:#0a0d12;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.5 Consolas,monospace}
+textarea.prose{font:13px/1.5 system-ui,Segoe UI,sans-serif}
+select,input{background:#0a0d12;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px}
+input[type=text],input[type=password],input[type=datetime-local]{width:100%}
+.tabs{display:flex;gap:6px;margin:16px 0 0}.tab{padding:8px 16px;border-radius:9px 9px 0 0;cursor:pointer;color:var(--mut);border:1px solid transparent}.tab.on{background:var(--card);color:var(--tx);border-color:var(--line);border-bottom-color:var(--card)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}.kv span:nth-child(odd){color:var(--mut)}
+.thumbs{display:flex;gap:8px;overflow:auto;padding-bottom:6px}.thumbs img{height:150px;border-radius:8px;border:2px solid var(--line);cursor:pointer}.thumbs img.on{border-color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mut{color:var(--mut)}h2{margin:0 0 4px}h3{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.sheet{width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:14px}
+label.f{display:block;margin:12px 0 4px;color:var(--mut);font-size:12px;font-weight:600}
+.cnt{float:right;font-weight:400}.cnt.over{color:var(--err)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mut);font-size:12px;font-weight:600}
+tr.click{cursor:pointer}tr.click:hover{background:var(--card2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{font-size:22px;display:block}
+.chan{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.chan img{width:36px;height:36px;border-radius:50%}
+.chk{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+ol.steps li{margin-bottom:6px}code{background:#0a0d12;padding:1px 5px;border-radius:5px}
+canvas#thumbcv{width:100%;max-width:300px;border-radius:10px;border:1px solid var(--line);display:block}
+/* ---------- Filter ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:14px 0}
+.filters select,.filters input{font-size:13px;padding:7px 9px}.filters input[type=search]{width:220px}
+.filters .lbl{color:var(--mut);font-size:12px;font-weight:600}
+.fcount{margin-left:auto;color:var(--mut);font-size:12px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:12px;font-weight:600;color:var(--mut)}.pill.on{background:#14283d;border-color:var(--acc);color:var(--tx)}
+/* ---------- Galeri ---------- */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}
+.vc:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.45);border-color:#3b4a62}
+.vc .media{position:relative;aspect-ratio:9/16;background:#06080c;overflow:hidden}.vc.wide .media{aspect-ratio:16/9}
+.vc .media img,.vc .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;max-height:none}
+.vc .media video{opacity:0;transition:opacity .25s}.vc:hover .media video.ready{opacity:1}
+.vc .media .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center;padding:20px}
+.vc .shade{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none}
+.vc .tl{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}.vc .tr{position:absolute;top:10px;right:10px}
+.bdg{padding:3px 8px;border-radius:7px;font-size:11px;font-weight:800;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);color:#fff;letter-spacing:.2px}
+.bdg.short{background:#ff0033}.bdg.g-horor{background:#7a1020}.bdg.g-thriller{background:#3c2a6b}.bdg.g-misteri{background:#1f4b6b}.bdg.g-komedi{background:#9a6a00}.bdg.g-drama{background:#6b2f5a}.bdg.g-edukasi{background:#0f6b4a}.bdg.g-petualangan{background:#2b6b1f}.bdg.g-lainnya{background:#3a4456}
+.vc .dur{position:absolute;bottom:10px;right:10px}.vc .play{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;opacity:0;transition:opacity .2s;text-shadow:0 4px 20px #000}.vc:hover .play{opacity:.9}
+.vc .info{padding:11px 12px 13px}.vc .info b{display:block;font-size:14px;line-height:1.3;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vc .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--mut)}
+.avs{display:flex}.avs img,.avs span{width:20px;height:20px;border-radius:50%;border:2px solid var(--card);margin-left:-5px;background:#333;display:grid;place-items:center;font-size:10px}.avs :first-child{margin-left:0}
+.ps{font-weight:700}.ps-posted{color:var(--ok)}.ps-scheduled{color:#7cc4ff}.ps-uploading{color:var(--warn)}.ps-failed{color:var(--err)}.ps-none{color:var(--mut)}
+.empty{padding:60px 20px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+/* ---------- Lightbox ---------- */
+.modal{position:fixed;inset:0;background:rgba(4,6,10,.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:50;padding:30px}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;gap:22px;padding:18px;max-height:92vh;max-width:1100px;width:100%}
+.modal video{width:auto;max-width:56vw;height:86vh;max-height:86vh;border-radius:12px;object-fit:contain}.modal .wide video{height:auto;width:62vw}
+.modal .side{flex:1;min-width:260px;overflow:auto}.modal .x{position:absolute;top:18px;right:24px;font-size:26px;cursor:pointer;color:var(--mut)}
+.yt-preview{background:#0a0d12;border:1px solid var(--line);border-radius:10px;padding:12px}
+.yt-preview .t{font-size:15px;font-weight:700;margin-bottom:6px}.yt-preview .d{white-space:pre-wrap;font-size:12px;color:#c9d4e3;max-height:160px;overflow:auto}.yt-preview .h{color:#6fb6ff}
+</style>
+</head>
+<body>
+<aside>
+  <h1>🎬 Video Studio</h1>
+  <div class="nav">
+    <button id="nav-gallery" onclick="go('gallery')">🎞 Galeri Video</button>
+    <button id="nav-monitor" onclick="go('monitor')">📊 Monitoring</button>
+    <button id="nav-channels" onclick="go('channels')">📺 Channel YouTube</button>
+    <button id="nav-data" onclick="go('data')">🗄 Data & Backup</button>
+    <button class="pri" onclick="newProject()">+ Proyek Baru</button>
+  </div>
+  <div id="list"></div>
+  <div class="mut" style="padding:10px 14px;font-size:12px;border-top:1px solid var(--line)">Render & upload berjalan lokal di komputer Anda, tanpa AI dan tanpa token.</div>
+</aside>
+<main id="main"><p class="mut">Pilih proyek di kiri.</p></main>
+
+<script>
+let view = 'project', sel = null, tab = 'hasil', data = null, editing = false, projects = [], ytcfg = null, pub = null, thumbSrc = null;
+const $ = (s) => document.querySelector(s);
+const api = (u, o) => fetch(u, o).then((r) => r.json());
+const post = (u, b) => api(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) });
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtT = (s) => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + 'm ' + (s % 60) + 'd'; };
+const chip = (st) => { const s = st?.state || 'idle'; const t = { done: 'Selesai', rendering: 'Merender', error: 'Error', stopped: 'Dihentikan', idle: 'Belum render' }[s] || s; return `<span class="chip s-${s}">${t}</span>`; };
+const upChip = (j) => { const t = { queued: 'Antre', uploading: `Upload ${j.percent || 0}%`, done: 'Terupload', error: 'Gagal' }[j.state] || j.state; return `<span class="chip s-${j.state}" title="${esc(j.error || '')}">${esc(j.channelTitle)}: ${t}</span>`; };
+
+// ================= NAVIGASI =================
+function go(v) { view = v; editing = false; if (v !== 'project') sel = null; location.hash = v === 'project' ? '' : v; navOn(); drawList(); render(); }
+function navOn() { for (const k of ['gallery', 'monitor', 'channels', 'data']) $('#nav-' + k).classList.toggle('on', view === k); }
+async function loadList() { projects = await api('/api/projects'); if (!ytcfg) ytcfg = await api('/api/yt/config'); drawList(); }
+
+// ================= FILTER (dipakai Galeri, Monitoring & daftar samping) =================
+const F = Object.assign({ q: '', channel: '', post: '', genre: '', cat: '', format: '', render: '', sort: 'new' }, JSON.parse(localStorage.filters || '{}'));
+const POST_LABEL = { posted: 'Sudah diposting', scheduled: 'Terjadwal', uploading: 'Sedang upload', failed: 'Upload gagal', none: 'Belum diposting' };
+function postState(p) {
+  const jobs = Object.values(p.upload?.jobs || {});
+  if (jobs.some((j) => j.state === 'uploading' || j.state === 'queued')) return 'uploading';
+  if (jobs.some((j) => j.state === 'done')) return p.publish?.publishAt && new Date(p.publish.publishAt) > new Date() ? 'scheduled' : 'posted';
+  if (jobs.some((j) => j.state === 'error')) return 'failed';
+  return 'none';
+}
+const chanIds = (p) => [...new Set([...Object.keys(p.upload?.jobs || {}), ...(p.publish?.channels || [])])];
+const renderState = (p) => (p.status?.state === 'rendering' ? 'rendering' : p.status?.state === 'error' ? 'error' : p.video ? 'ready' : 'none');
+function filtered() {
+  const q = F.q.trim().toLowerCase();
+  const out = projects.filter((p) => {
+    if (q && !(p.title + ' ' + (p.publish?.title || '') + ' ' + (p.publish?.hashtags || []).join(' ')).toLowerCase().includes(q)) return false;
+    if (F.channel === '_none' && chanIds(p).length) return false;
+    if (F.channel && F.channel !== '_none' && !chanIds(p).includes(F.channel)) return false;
+    if (F.post && postState(p) !== F.post) return false;
+    if (F.genre && p.genre !== F.genre) return false;
+    if (F.cat && p.publish?.categoryId !== F.cat) return false;
+    if (F.format === 'short' && p.ratio !== '9:16') return false;
+    if (F.format === 'long' && p.ratio === '9:16') return false;
+    if (F.render && renderState(p) !== F.render) return false;
+    return true;
+  });
+  const by = { new: (a, b) => (b.video || b.updated || 0) - (a.video || a.updated || 0), title: (a, b) => a.title.localeCompare(b.title), dur: (a, b) => b.duration - a.duration };
+  return out.sort(by[F.sort] || by.new);
+}
+function setF(k, v) {
+  F[k] = v; localStorage.filters = JSON.stringify(F); drawList();
+  // Bar filter digambar ulang (tombol Reset & pil ikut berubah), kecuali saat mengetik pencarian agar fokus tidak hilang
+  if (k !== 'q') { const fb = document.querySelector('.filters'); if (fb) fb.outerHTML = filterBar(); const pl = document.querySelector('.pills'); if (pl) pl.outerHTML = postPills(); }
+  updateResults(true);
+}
+function resetF() { Object.assign(F, { q: '', channel: '', post: '', genre: '', cat: '', format: '', render: '' }); localStorage.filters = JSON.stringify(F); render(); drawList(); }
+function filterBar() {
+  const opt = (k, v, label) => `<option value="${v}" ${F[k] === v ? 'selected' : ''}>${esc(label)}</option>`;
+  const sel_ = (k, title, all, items) => `<select title="${title}" onchange="setF('${k}',this.value)">${opt(k, '', all)}${items.map(([v, l]) => opt(k, v, l)).join('')}</select>`;
+  const chans = (ytcfg?.channels || []).map((c) => [c.id, '📺 ' + c.title]).concat([['_none', 'Belum ke channel mana pun']]);
+  const genres = Object.entries(ytcfg?.genres || {}), cats = Object.entries(ytcfg?.categories || {});
+  const active = ['channel', 'post', 'genre', 'cat', 'format', 'render', 'q'].filter((k) => F[k]).length;
+  return `<div class="filters">
+    <input type="search" placeholder="🔎 Cari judul / hashtag..." value="${esc(F.q)}" oninput="setF('q',this.value)">
+    ${sel_('channel', 'Channel YouTube', 'Semua channel', chans)}
+    ${sel_('post', 'Status posting', 'Semua status posting', Object.entries(POST_LABEL))}
+    ${sel_('genre', 'Tipe cerita', 'Semua tipe cerita', genres)}
+    ${sel_('cat', 'Kategori YouTube', 'Semua kategori YouTube', cats)}
+    ${sel_('format', 'Format', 'Semua format', [['short', 'Shorts 9:16'], ['long', 'Video panjang 16:9']])}
+    ${sel_('render', 'Status render', 'Semua status render', [['ready', 'Video siap'], ['rendering', 'Sedang render'], ['none', 'Belum render'], ['error', 'Error']])}
+    <select title="Urutkan" onchange="setF('sort',this.value)">${[['new', 'Terbaru'], ['title', 'Judul A–Z'], ['dur', 'Durasi terpanjang']].map(([v, l]) => `<option value="${v}" ${F.sort === v ? 'selected' : ''}>↕ ${l}</option>`).join('')}</select>
+    ${active ? `<button onclick="resetF()">✕ Reset (${active})</button>` : ''}
+    <span class="fcount" id="fcount"></span></div>`;
+}
+function postPills() {
+  const n = (s) => projects.filter((p) => postState(p) === s).length;
+  return `<div class="pills">${[['', 'Semua', projects.length], ['posted', '✅ Diposting', n('posted')], ['scheduled', '🕒 Terjadwal', n('scheduled')], ['none', '📝 Belum diposting', n('none')], ['failed', '⚠ Gagal', n('failed')]].map(([v, l, c]) => `<span class="pill ${F.post === v ? 'on' : ''}" onclick="setF('post','${v}')">${l} · ${c}</span>`).join('')}</div>`;
+}
+let lastRes = '';
+function updateResults(force) {
+  const box = $('#results'); if (!box) return;
+  const list = filtered();
+  const sig = JSON.stringify([view, list.map((p) => [p.slug, p.status, p.video, p.poster, p.upload, p.publish, p.genre])]);
+  if (!force && sig === lastRes) return;
+  lastRes = sig;
+  const c = $('#fcount'); if (c) c.textContent = `${list.length} dari ${projects.length} video`;
+  box.innerHTML = view === 'gallery' ? galleryHTML(list) : monitorHTML(list);
+}
+function drawList() {
+  const list = filtered();
+  $('#list').innerHTML = (list.length < projects.length ? `<div class="mut" style="font-size:12px;padding:2px 6px 8px">Filter aktif: ${list.length}/${projects.length} proyek</div>` : '') + list.map((p) => `<div class="item ${p.slug === sel && view === 'project' ? 'sel' : ''}" onclick="pick('${p.slug}')"><b>${esc(p.title)} ${chip(p.status)}</b><small>${p.shots} shot · ${p.duration.toFixed(1)}s · ${p.lang.toUpperCase()} ${p.ratio}${p.hasVO ? ' · 🎙VO' : ''}${Object.values(p.upload?.jobs || {}).some((j) => j.state === 'done') ? ' · ▶ YT' : ''}</small></div>`).join('') || '<p class="mut" style="padding:8px">Belum ada proyek.</p>';
+}
+function pick(s) { closeModal(); view = 'project'; sel = s; editing = tab === 'editor' || tab === 'publikasi'; pub = null; navOn(); location.hash = ''; drawList(); refresh(true); }
+function render() {
+  if (view === 'data') return drawData();
+  if (view === 'gallery') drawGallery(); else if (view === 'monitor') drawMonitor(); else if (view === 'channels') drawChannels(); else refresh(true);
+}
+
+// ================= GALERI VIDEO =================
+function drawGallery() {
+  $('#main').innerHTML = `<div class="row" style="justify-content:space-between"><div><h2>🎞 Galeri Video</h2><span class="mut">Arahkan kursor untuk pratinjau, klik untuk memutar.</span></div>${postPills()}</div>
+  ${filterBar()}<div id="results"></div>`;
+  lastRes = ''; updateResults(true);
+}
+const chanMap = () => Object.fromEntries((ytcfg?.channels || []).map((c) => [c.id, c]));
+function galleryHTML(list) {
+  if (!list.length) return `<div class="empty">Tidak ada video yang cocok dengan filter.<br><br><button onclick="resetF()">Reset filter</button></div>`;
+  const cm = chanMap(), G = ytcfg?.genres || {};
+  return `<div class="gal">${list.map((p) => {
+    const ps = postState(p), short = p.ratio === '9:16', v = p.video ? `/files/${p.slug}/out/video.mp4?v=${Math.round(p.video)}` : '';
+    const ch = chanIds(p).map((id) => cm[id] ? (cm[id].thumb ? `<img src="${esc(cm[id].thumb)}" title="${esc(cm[id].title)}">` : `<span title="${esc(cm[id].title)}">📺</span>`) : '').join('');
+    return `<div class="vc ${short ? '' : 'wide'}" onclick="openModal('${p.slug}')" onmouseenter="hoverPlay(this,'${v}')" onmouseleave="hoverStop(this)">
+      <div class="media">${p.poster ? `<img loading="lazy" src="${p.poster}">` : `<div class="ph">${p.status?.state === 'rendering' ? '⏳ Sedang render ' + (p.status.percent || 0) + '%' : '🎬 Belum ada video'}</div>`}
+        ${v ? '<video muted loop playsinline preload="none"></video>' : ''}<div class="shade"></div>
+        <div class="tl">${short ? '<span class="bdg short">SHORTS</span>' : ''}<span class="bdg g-${p.genre}">${esc(G[p.genre] || p.genre)}</span></div>
+        ${p.status?.state === 'rendering' ? `<div class="tr"><span class="bdg" style="background:#7a5200">⏳ ${p.status.percent || 0}%</span></div>` : ''}
+        ${v ? '<div class="play">▶</div>' : ''}<span class="bdg dur">${fmtDur(p.duration)}</span></div>
+      <div class="info"><b>${esc(p.publish?.title || p.title)}</b>
+        <div class="meta"><span class="ps ps-${ps === 'posted' ? 'posted' : ps}">${{ posted: '● Diposting', scheduled: '● Terjadwal', uploading: '● Upload…', failed: '● Gagal', none: '○ Draf' }[ps]}</span>${ch ? `<span class="avs">${ch}</span>` : ''}<span style="margin-left:auto">${p.video ? new Date(p.video).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : ''}</span></div></div></div>`;
+  }).join('')}</div>`;
+}
+const fmtDur = (s) => { s = Math.round(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function hoverPlay(card, src) { const vd = card.querySelector('video'); if (!vd || !src) return; if (!vd.src) { vd.src = src; vd.oncanplay = () => vd.classList.add('ready'); } vd.currentTime = 0; vd.play().catch(() => {}); }
+function hoverStop(card) { const vd = card.querySelector('video'); if (vd) { vd.pause(); vd.classList.remove('ready'); vd.removeAttribute('src'); vd.load(); } }
+let modalOpen = false;
+function openModal(slug) {
+  const p = projects.find((x) => x.slug === slug); if (!p) return;
+  const cm = chanMap(), G = ytcfg?.genres || {}, C = ytcfg?.categories || {}, ps = postState(p), pb = p.publish;
+  const jobs = Object.entries(p.upload?.jobs || {});
+  const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal';
+  m.onclick = (e) => { if (e.target === m) closeModal(); };
+  m.innerHTML = `<span class="x" onclick="closeModal()">✕</span><div class="box ${p.ratio === '9:16' ? '' : 'wide'}">
+    ${p.video ? `<video controls autoplay src="/files/${p.slug}/out/video.mp4?v=${Math.round(p.video)}"></video>` : `<div class="empty" style="min-width:300px">Video belum di-render.</div>`}
+    <div class="side"><h2 style="margin-bottom:8px">${esc(pb?.title || p.title)}</h2>
+      <div class="row" style="margin-bottom:12px">${p.ratio === '9:16' ? '<span class="bdg short">SHORTS</span>' : ''}<span class="bdg g-${p.genre}">${esc(G[p.genre] || p.genre)}</span><span class="bdg">${fmtDur(p.duration)}</span>${pb?.categoryId ? `<span class="bdg">${esc(C[pb.categoryId] || '')}</span>` : ''}</div>
+      <div class="kv"><span>Status</span><span class="ps ps-${ps}">${POST_LABEL[ps]}</span>${pb?.publishAt ? `<span>Jadwal</span><span>${new Date(pb.publishAt).toLocaleString('id-ID')}</span>` : ''}<span>Privasi</span><span>${pb ? { private: 'Privat', unlisted: 'Tidak publik', public: 'Publik' }[pb.privacy] || pb.privacy : '-'}</span>
+        ${p.status?.probe ? `<span>File</span><span>${p.status.probe.width}×${p.status.probe.height} · ${p.status.probe.sizeMB} MB</span>` : ''}</div>
+      ${pb?.hashtags?.length ? `<p style="color:#6fb6ff;font-size:13px">${esc(pb.hashtags.join(' '))}</p>` : ''}
+      <h3 style="margin-top:14px">Channel</h3>
+      ${jobs.length ? jobs.map(([id, j]) => `<div class="chan">${cm[id]?.thumb ? `<img src="${esc(cm[id].thumb)}">` : '📺'}<div style="flex:1"><b>${esc(j.channelTitle)}</b><br>${upChip(j)}</div>${j.url ? `<a href="${esc(j.url)}" target="_blank"><button class="yt">▶ Buka</button></a>` : ''}</div>`).join('') : '<p class="mut">Belum di-upload ke channel mana pun.</p>'}
+      <div class="row" style="margin-top:16px"><button class="pri" onclick="tab='publikasi';pick('${p.slug}')">▶ Publikasi YouTube</button><button onclick="tab='hasil';pick('${p.slug}')">Buka proyek</button>
+        ${p.video ? `<a href="/files/${p.slug}/out/video.mp4" download="${p.slug}.mp4"><button>⬇ Unduh</button></a>` : ''}</div></div></div>`;
+  document.body.appendChild(m); modalOpen = true;
+}
+function closeModal() { const m = $('#modal'); if (m) { m.querySelector('video')?.pause(); m.remove(); } modalOpen = false; }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+// ================= MONITORING (semua proyek) =================
+function drawMonitor() {
+  $('#main').innerHTML = `<h2>📊 Monitoring Render & Upload</h2><span class="mut">Diperbarui otomatis tiap 1,5 detik.</span>${filterBar()}<div id="results"></div>`;
+  lastRes = ''; updateResults(true);
+}
+function monitorHTML(ps) {
+  const rendering = ps.filter((p) => p.status?.state === 'rendering').length;
+  const done = ps.filter((p) => p.video).length;
+  const ups = ps.flatMap((p) => Object.values(p.upload?.jobs || {}));
+  const upActive = ups.filter((j) => j.state === 'uploading' || j.state === 'queued').length;
+  const upDone = ups.filter((j) => j.state === 'done').length;
+  return `<div class="stats" style="margin-top:0"><div class="stat"><b>${ps.length}</b><span class="mut">Proyek (terfilter)</span></div><div class="stat"><b style="color:var(--warn)">${rendering}</b><span class="mut">Sedang render</span></div><div class="stat"><b style="color:var(--ok)">${done}</b><span class="mut">Video siap</span></div><div class="stat"><b style="color:var(--yt)">${upActive} / ${upDone}</b><span class="mut">Upload aktif / selesai</span></div></div>
+  <div class="card"><table><tr><th>Proyek</th><th>Status render</th><th style="width:28%">Progres</th><th>Video</th><th>YouTube</th></tr>
+  ${ps.map((p) => { const st = p.status || {}, busy = st.state === 'rendering', pr = st.probe; const jobs = Object.values(p.upload?.jobs || {});
+    return `<tr class="click" onclick="pick('${p.slug}')"><td><b>${esc(p.title)}</b> <span class="bdg g-${p.genre}">${esc(ytcfg?.genres?.[p.genre] || p.genre)}</span><br><small class="mut">${p.shots} shot · ${p.duration.toFixed(1)} dtk · ${p.ratio} · ${POST_LABEL[postState(p)]}</small></td>
+    <td>${chip(st)}<br><small class="mut">${esc(st.message || '')}</small></td>
+    <td><div class="bar sm"><div style="width:${st.percent || 0}%"></div></div><small class="mut">${busy ? `${st.frame || 0}/${st.total || 0} frame${st.etaSeconds ? ' · sisa ±' + fmtT(st.etaSeconds) : ''}` : (st.finishedAt ? new Date(st.finishedAt).toLocaleString('id-ID') : '-')}</small></td>
+    <td>${pr ? `${pr.width}×${pr.height}<br><small class="mut">${pr.sizeMB} MB · ${pr.duration.toFixed(1)}s</small>` : '<span class="mut">-</span>'}</td>
+    <td>${jobs.length ? jobs.map((j) => j.state === 'done' && j.url ? `<a href="${esc(j.url)}" target="_blank" onclick="event.stopPropagation()">${upChip(j)}</a>` : upChip(j)).join('<br>') : '<span class="mut">Belum</span>'}</td></tr>`; }).join('')}
+  </table></div>`;
+}
+
+// ================= CHANNEL YOUTUBE =================
+async function drawChannels() {
+  ytcfg = await api('/api/yt/config');
+  const c = ytcfg;
+  $('#main').innerHTML = `<h2>📺 Channel YouTube</h2><span class="mut">Hubungkan satu atau beberapa channel. Upload memakai YouTube Data API v3 resmi.</span>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card"><h3>1. Kredensial OAuth (sekali saja)</h3>
+      <p class="mut" style="margin-top:0">YouTube <b>tidak mengizinkan upload hanya dengan API key</b>. API key cuma untuk membaca data publik, jadi upload wajib memakai OAuth Client ID.</p>
+      <ol class="steps mut">
+        <li>Buka <a style="color:var(--acc)" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank">Google Cloud Console</a>, buat proyek, lalu <b>Enable "YouTube Data API v3"</b>.</li>
+        <li>Buka <b>OAuth consent screen</b>, pilih tipe <i>External</i>, lalu tambahkan email Google Anda di <b>Test users</b>.</li>
+        <li>Buka <b>Credentials</b>, pilih <b>Create credentials</b>, lalu <b>OAuth client ID</b> dengan tipe <b>Desktop app</b>.</li>
+        <li>Salin Client ID & Client Secret ke sini, atau tempel isi file JSON yang diunduh.</li>
+      </ol>
+      <div class="row"><span class="chip ${c.hasClient ? 's-done' : 's-idle'}">${c.hasClient ? 'Tersimpan: ' + esc(c.clientIdHint) : 'Belum diisi'}</span></div>
+      <label class="f">Client ID</label><input type="text" id="cid" placeholder="xxxx.apps.googleusercontent.com">
+      <label class="f">Client Secret</label><input type="password" id="csec" placeholder="GOCSPX-...">
+      <label class="f">…atau tempel isi client_secret_xxx.json</label><textarea id="cjson" rows="3" placeholder='{"installed":{"client_id":"...","client_secret":"..."}}'></textarea>
+      <div class="row" style="margin-top:10px"><button class="pri" onclick="saveClient()">💾 Simpan Kredensial</button><span id="cmsg" class="mut"></span></div>
+      <p class="mut" style="font-size:12px">Disimpan lokal di <code>dashboard/data/youtube.json</code>. Jangan bagikan file ini. Dashboard hanya bisa dibuka dari komputer ini.</p>
+    </div>
+    <div class="card"><h3>2. Channel terhubung (${c.channels.length})</h3>
+      ${c.channels.map((ch) => `<div class="chan">${ch.thumb ? `<img src="${esc(ch.thumb)}">` : '📺'}<div style="flex:1"><b>${esc(ch.title)}</b><br><small class="mut">${esc(ch.handle || ch.id)}</small></div><button class="dng" onclick="removeChannel('${ch.id}')">Lepas</button></div>`).join('') || '<p class="mut">Belum ada channel.</p>'}
+      <a class="btn" href="${c.hasClient ? '/api/yt/connect' : '#'}"><button class="yt" ${c.hasClient ? '' : 'disabled'}>+ Hubungkan Channel</button></a>
+      <p class="mut" style="font-size:12px">Login dengan akun Google pemilik channel, lalu izinkan akses. Untuk menambah channel lain (termasuk Brand Account), klik tombol ini lagi dan pilih akun/channel lainnya.<br>Redirect URI: <code>${esc(c.redirectUri)}</code></p>
+      <p class="mut" style="font-size:12px">⚠ Selama aplikasi OAuth masih berstatus <i>Testing</i>, video dari proyek API yang belum diaudit Google akan terkunci <b>Private</b>, dan izin login kedaluwarsa tiap 7 hari. Ajukan audit API YouTube agar bisa upload Public.</p>
+    </div></div>`;
+}
+async function saveClient() {
+  const json = $('#cjson').value.trim();
+  const r = await post('/api/yt/client', json ? { json } : { client_id: $('#cid').value, client_secret: $('#csec').value });
+  $('#cmsg').textContent = r.ok ? '✓ Tersimpan' : '✗ ' + r.error; if (r.ok) drawChannels();
+}
+async function removeChannel(id) { if (!confirm('Lepas channel ini dari dashboard?')) return; await fetch('/api/yt/channels/' + id, { method: 'DELETE' }); drawChannels(); }
+
+// ================= PROYEK =================
+let lastSig = '';
+async function refresh(force) {
+  if (view !== 'project' || !sel) return;
+  const nd = await api('/api/projects/' + sel);
+  if (nd.error) { $('#main').innerHTML = '<p class="mut">' + esc(nd.error) + '</p>'; return; }
+  data = nd;
+  if (editing && !force) { updateLive(); return; }
+  const sig = JSON.stringify([nd.status, nd.video, nd.storyboard, nd.hasVO, nd.log, nd.vlog, nd.thumbs.length, nd.title, nd.upload]);
+  if (!force && sig === lastSig) return;
+  lastSig = sig;
+  draw();
+}
+// Bagian yang diperbarui tanpa menimpa formulir yang sedang diedit
+function updateLive() {
+  const st = data.status || {};
+  const h = $('#livebar'); if (h) h.innerHTML = liveBar(st);
+  const u = $('#upstatus'); if (u) u.innerHTML = upStatus();
+}
+function liveBar(st) {
+  const busy = st.state === 'rendering';
+  return `<div class="row" style="justify-content:space-between"><b>${esc(st.message || 'Siap')}</b><span class="mut">${busy ? `${st.frame || 0}/${st.total || 0} frame${st.etaSeconds ? ' · sisa ±' + fmtT(st.etaSeconds) : ''}` : (st.finishedAt ? 'terakhir: ' + new Date(st.finishedAt).toLocaleString('id-ID') : '')}</span></div>
+    <div class="bar" style="margin-top:8px"><div style="width:${st.percent || 0}%"></div></div>${st.error ? `<p style="color:var(--err);margin:8px 0 0">${esc(st.error)}</p>` : ''}`;
+}
+function draw() {
+  const d = data, st = d.status || {}, busy = st.state === 'rendering';
+  $('#main').innerHTML = `
+  <div class="row" style="justify-content:space-between"><div><h2>${esc(d.title)} ${chip(st)}</h2><span class="mut">${d.shots} shot · ${d.duration.toFixed(1)} dtk · ${d.lang.toUpperCase()} · ${d.ratio} · VO: ${d.hasVO ? 'ada' : 'belum'}</span></div>
+    <div class="row">
+      <label class="mut" title="Jauh lebih cepat jika PC punya GPU"><input type="checkbox" id="gpu" ${localStorage.gpu === '1' ? 'checked' : ''} onchange="localStorage.gpu=this.checked?'1':'0'"> Pakai GPU</label>
+      <button class="pri" ${busy ? 'disabled' : ''} onclick="doRender('video')">▶ Render Video</button>
+      <button ${busy ? 'disabled' : ''} onclick="doRender('storyboard')">🖼 Storyboard</button>
+      <button class="dng" ${busy ? '' : 'disabled'} onclick="stopJob()">■ Stop</button>
+      <button class="dng" ${busy ? 'disabled' : ''} onclick="delProject()">🗑</button></div></div>
+  <div class="card" style="margin-top:14px" id="livebar">${liveBar(st)}</div>
+  <div class="tabs">${['hasil', 'editor', 'publikasi', 'katalog'].map((t) => `<div class="tab ${tab === t ? 'on' : ''}" onclick="setTab('${t}')">${{ hasil: 'Hasil & Monitoring', editor: 'Editor & Voice Over', publikasi: '▶ Publikasi YouTube', katalog: 'Katalog Aset' }[t]}</div>`).join('')}</div>
+  <div id="tabbody"></div>`;
+  tabBody();
+}
+function setTab(t) { tab = t; editing = t === 'editor' || t === 'publikasi'; draw(); }
+async function tabBody() {
+  const d = data, st = d.status || {}, v = d.video ? '?v=' + Math.round(d.video) : '', sb = d.storyboard ? '?v=' + Math.round(d.storyboard) : '', pr = st.probe;
+  const el = $('#tabbody');
+  if (tab === 'hasil') {
+    const hist = (st.history || []).slice().reverse().map((h) => `<div class="mut">${new Date(h.at).toLocaleString('id-ID')} — ${h.mode} — ${h.seconds}d${h.sizeMB ? ' — ' + h.sizeMB + ' MB' : ''}</div>`).join('') || '<span class="mut">Belum ada.</span>';
+    el.innerHTML = `<div class="grid">
+      <div class="card"><h3>Video</h3>${d.video ? `<video controls src="/files/${d.slug}/out/video.mp4${v}"></video><p><a style="color:var(--acc)" href="/files/${d.slug}/out/video.mp4${v}" download="${d.slug}.mp4">⬇ Unduh MP4</a></p>` : '<p class="mut">Belum ada video. Klik ▶ Render Video.</p>'}
+        ${pr ? `<div class="kv"><span>Resolusi</span><span>${pr.width}×${pr.height}</span><span>FPS</span><span>${pr.fps}</span><span>Durasi</span><span>${pr.duration.toFixed(1)} dtk</span><span>Ukuran</span><span>${pr.sizeMB} MB</span><span>Codec</span><span>${pr.vcodec} / ${pr.acodec || '-'}</span><span>Audio</span><span>${pr.hasAudio ? 'ada' : '⚠ tidak ada'}${pr.hasVO ? ' (VO ✓)' : ' (tanpa VO)'}</span></div>` : ''}</div>
+      <div><div class="card"><h3>Storyboard</h3>${d.storyboard ? `<img class="sb" src="/files/${d.slug}/out/storyboard.png${sb}">` : '<p class="mut">Klik 🖼 Storyboard untuk melihat 1 gambar per shot.</p>'}</div>
+        ${d.thumbs.length ? `<div class="card" style="margin-top:14px"><h3>Frame kunci dari render terakhir</h3><div class="thumbs">${d.thumbs.map((t) => `<img src="/files/${d.slug}/out/thumbs/${t}${v}">`).join('')}</div></div>` : ''}
+        <div class="card" style="margin-top:14px"><h3>Riwayat render</h3>${hist}</div>
+        <div class="card" style="margin-top:14px"><h3>Log render</h3><pre id="logbox">${esc(d.log || '(kosong)')}</pre></div></div></div>`;
+    const lb = $('#logbox'); if (lb) lb.scrollTop = lb.scrollHeight;
+  } else if (tab === 'editor') {
+    el.innerHTML = `<div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card"><h3>shots.json (shot, kamera, karakter, VFX, SFX)</h3><textarea id="spec" rows="28" spellcheck="false">${esc(d.specText)}</textarea>
+        <div class="row" style="margin-top:10px"><button class="pri" onclick="saveSpec()">💾 Simpan</button><button onclick="saveSpec(true)">💾 Simpan & Render</button><span id="msg" class="mut"></span></div></div>
+      <div class="card"><h3>Naskah Voice Over</h3><textarea id="script" rows="9" placeholder="[narrator] Kalimat narator...&#10;[raka] Dialog tokoh...">${esc(d.script)}</textarea>
+        <div class="row" style="margin:10px 0"><select id="vlang"><option value="id">Indonesia</option><option value="en">English</option></select>
+        <select id="vpreset"><option>story</option><option>comedy</option><option selected>horror</option><option>thriller</option><option>female</option><option>gothic</option><option>whisper</option></select>
+        <label class="mut">Tempo <input type="number" id="vtempo" value="1.0" step="0.05" min="0.8" max="1.3" style="width:70px"></label>
+        <button class="pri" onclick="makeVO()">🎙 Buat Voice Over (gratis)</button></div>
+        <p class="mut">Pakai tag <code>[narrator]</code> / <code>[nama_tokoh]</code> per baris. Target porsi: narator ±60%, tokoh ±40%. Menghasilkan <code>vo.wav</code> + <code>timeline.json</code> (${d.hasTimeline ? 'timeline tersedia' : 'timeline belum ada'}).</p>
+        <pre>${esc(d.vlog || '(log VO kosong)')}</pre></div></div>
+      ${wmCard(d)}
+      <div class="card" style="margin-top:20px"><h3>🕘 Riwayat versi (tersimpan di SQLite)</h3><div id="vers" class="mut">Memuat...</div></div>`;
+    loadVersions();
+    const e = $('#vlang'); if (e) e.value = d.lang;
+    wmPreview();
+  } else if (tab === 'publikasi') {
+    await drawPublish(el);
+  } else {
+    const c = await api('/api/catalog');
+    el.innerHTML = `<div class="card" style="margin-top:0">${c.sheets.map((s) => `<h3>${s}</h3><img class="sheet" src="/sheets/${s}">`).join('') || '<p class="mut">Belum ada lembar kontak.</p>'}</div>`;
+  }
+}
+
+// ================= RIWAYAT VERSI =================
+async function loadVersions() {
+  const vs = await api(`/api/projects/${sel}/versions`);
+  const el = $('#vers'); if (!el) return;
+  const F2 = { 'shots.json': '🎬 shots.json', 'script.txt': '📝 Naskah', 'publish.json': '▶ Publikasi' };
+  el.innerHTML = vs.length ? `<table><tr><th>Waktu</th><th>File</th><th>Keterangan</th><th>Ukuran</th><th></th></tr>${vs.slice(0, 40).map((v) => `<tr><td>${new Date(v.created_at).toLocaleString('id-ID')}</td><td>${F2[v.file] || v.file}</td><td class="mut">${esc(v.note || '')}</td><td class="mut">${(v.size / 1024).toFixed(1)} KB</td><td><button onclick="restoreVersion(${v.id},'${v.file}')">↺ Pulihkan</button></td></tr>`).join('')}</table>` : 'Belum ada versi.';
+}
+async function restoreVersion(id, file) {
+  if (!confirm(`Pulihkan ${file} ke versi ini? Versi sekarang tetap disimpan dulu di riwayat.`)) return;
+  const r = await post(`/api/projects/${sel}/restoreversion`, { id });
+  if (!r.ok) return alert(r.error);
+  pub = null; await refresh(true); setTab('editor');
+}
+
+// ================= DATA & BACKUP =================
+async function drawData() {
+  const d = await api('/api/data'), st = d.stats;
+  $('#main').innerHTML = `<h2>🗄 Data & Backup</h2><span class="mut">Semua data tersimpan permanen di SQLite: <code>${esc(d.dbFile)}</code></span>
+  <div class="stats" style="grid-template-columns:repeat(6,1fr)">${[['Proyek aktif', st.projects], ['Di tempat sampah', st.deleted], ['Versi file', st.versions], ['Riwayat render', st.renders], ['Upload sukses', st.uploads], ['Channel', st.channels]].map(([l, n]) => `<div class="stat"><b>${n}</b><span class="mut">${l}</span></div>`).join('')}</div>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card"><h3>💾 Backup database (${st.dbKB} KB)</h3>
+      <p class="mut" style="margin-top:0">Backup otomatis dibuat tiap hari (14 terakhir disimpan) di <code>dashboard/data/backups/</code>. Salin file ke Google Drive/flashdisk agar aman bila komputer rusak.</p>
+      <div class="row"><button class="pri" onclick="backupNow()">💾 Backup sekarang</button><span id="bkmsg" class="mut"></span></div>
+      <table style="margin-top:10px"><tr><th>File</th><th>Ukuran</th><th></th></tr>${d.backups.map((b) => `<tr><td>${esc(b.name)}</td><td class="mut">${b.sizeKB} KB</td><td><a href="/api/data/backups/${b.name}"><button>⬇ Unduh</button></a></td></tr>`).join('') || '<tr><td class="mut" colspan="3">Belum ada backup.</td></tr>'}</table></div>
+    <div class="card"><h3>🗑 Tempat sampah proyek</h3>
+      <p class="mut" style="margin-top:0">Proyek yang dihapus tidak hilang permanen, tapi dipindah ke <code>projects/.trash/</code>.</p>
+      ${d.deleted.map((x) => `<div class="chan"><div style="flex:1"><b>${esc(x.title)}</b><br><small class="mut">dihapus ${new Date(x.deleted_at).toLocaleString('id-ID')}</small></div>${x.exists ? `<button onclick="restoreProject('${x.slug}')">↺ Pulihkan</button>` : '<span class="mut">folder tidak ada</span>'}</div>`).join('') || '<p class="mut">Kosong.</p>'}</div></div>
+  <div class="card" style="margin-top:16px"><h3>▶ Riwayat upload YouTube</h3>
+    <table><tr><th>Waktu</th><th>Proyek</th><th>Judul</th><th>Channel</th><th>Status</th><th>Link</th></tr>
+    ${d.uploads.map((u) => `<tr><td class="mut">${new Date(u.started_at).toLocaleString('id-ID')}</td><td>${esc(u.slug)}</td><td>${esc(u.title)}</td><td>${esc(u.channel_title)}</td><td>${upChip({ channelTitle: '', state: u.state, percent: u.percent, error: u.error }).replace('>: ', '>')}</td><td>${u.url ? `<a style="color:var(--acc)" href="${esc(u.url)}" target="_blank">${esc(u.url)}</a>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="mut">Belum ada upload.</td></tr>'}</table></div>`;
+}
+async function backupNow() { $('#bkmsg').textContent = 'Membuat backup...'; const r = await post('/api/data/backup'); $('#bkmsg').textContent = r.ok ? '✓ ' + r.name : '✗ ' + r.error; drawData(); }
+async function restoreProject(slug) { const r = await post('/api/data/restore/' + slug); if (!r.ok) return alert(r.error); await loadList(); drawData(); }
+
+// ================= WATERMARK NAMA CHANNEL (opsional) =================
+let WM = null; import('/world/watermark.js').then((m) => { WM = m; wmPreview(); });
+function wmCard(d) {
+  const last = JSON.parse(localStorage.wmLast || 'null');
+  const w = d.watermark || { text: '', position: last?.position || 'top-left', size: last?.size || 'md', opacity: last?.opacity ?? 0.8, style: last?.style || 'pill' };
+  const P = { 'top-left': 'Kiri atas', 'top-center': 'Tengah atas', 'top-right': 'Kanan atas', 'bottom-left': 'Kiri bawah', 'bottom-center': 'Tengah bawah', center: 'Tengah (transparan)' };
+  const names = (ytcfg?.channels || []).flatMap((c) => [c.handle, c.title]).filter(Boolean);
+  return `<div class="card" style="margin-top:20px"><h3>🏷 Watermark nama channel <span class="mut" style="font-weight:400">(opsional; kosongkan bila tidak perlu)</span></h3>
+  <div class="row" style="align-items:flex-start;gap:24px">
+    <div style="flex:1;min-width:280px">
+      <label class="f">Teks watermark</label><input type="text" id="wm-text" maxlength="40" list="wm-list" placeholder="mis. @stimanhoror" value="${esc(w.text)}" oninput="wmPreview()">
+      <datalist id="wm-list">${names.map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
+      ${last?.text && !w.text ? `<button style="margin-top:6px" onclick="$('#wm-text').value='${esc(last.text)}';wmPreview()">↺ Pakai terakhir: ${esc(last.text)}</button>` : ''}
+      <div class="row" style="margin-top:4px">
+        <div style="flex:1"><label class="f">Posisi</label><select id="wm-pos" style="width:100%" onchange="wmPreview()">${Object.entries(P).map(([k, n]) => `<option value="${k}" ${w.position === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+        <div style="flex:1"><label class="f">Ukuran</label><select id="wm-size" style="width:100%" onchange="wmPreview()">${[['sm', 'Kecil'], ['md', 'Sedang'], ['lg', 'Besar']].map(([k, n]) => `<option value="${k}" ${w.size === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+        <div style="flex:1"><label class="f">Gaya</label><select id="wm-style" style="width:100%" onchange="wmPreview()"><option value="pill" ${w.style !== 'text' ? 'selected' : ''}>Label gelap</option><option value="text" ${w.style === 'text' ? 'selected' : ''}>Teks saja</option></select></div></div>
+      <label class="f">Transparansi <span class="cnt" id="wm-opv">${Math.round(w.opacity * 100)}%</span></label><input type="range" id="wm-op" min="10" max="100" value="${Math.round(w.opacity * 100)}" style="width:100%" oninput="$('#wm-opv').textContent=this.value+'%';wmPreview()">
+      <div class="row" style="margin-top:14px"><button class="pri" onclick="saveWM()">💾 Simpan</button><button onclick="saveWM(true)">💾 Simpan & Render</button><button class="dng" onclick="$('#wm-text').value='';saveWM()">Hapus watermark</button><span id="wm-msg" class="mut"></span></div>
+      <p class="mut" style="font-size:12px">Watermark ikut terbakar ke video, jadi perlu <b>render ulang</b> setelah diubah. Posisi bawah otomatis diletakkan di atas area tombol Shorts/Reels.</p>
+    </div>
+    <canvas id="wm-cv" style="width:${d.ratio === '9:16' ? 220 : 380}px;border-radius:10px;border:1px solid var(--line);background:#000"></canvas>
+  </div></div>`;
+}
+let wmBg = null, wmBgSrc = '';
+function wmPreview() {
+  const cv = $('#wm-cv'); if (!cv || !data) return;
+  const vertical = data.ratio === '9:16';
+  cv.width = vertical ? 540 : 960; cv.height = vertical ? 960 : 540;
+  const g = cv.getContext('2d');
+  const src = data.poster || (data.thumbs?.length ? `/files/${data.slug}/out/thumbs/${data.thumbs[Math.floor(data.thumbs.length / 2)]}` : '');
+  const draw = () => {
+    g.fillStyle = '#10151d'; g.fillRect(0, 0, cv.width, cv.height);
+    if (wmBg) g.drawImage(wmBg, 0, 0, cv.width, cv.height);
+    if (WM) WM.drawWatermark(g, cv.width, cv.height, wmRead());
+  };
+  if (src && src !== wmBgSrc) { wmBgSrc = src; const im = new Image(); im.onload = () => { wmBg = im; draw(); }; im.src = src; }
+  draw();
+}
+const wmRead = () => ({ text: $('#wm-text')?.value || '', position: $('#wm-pos')?.value, size: $('#wm-size')?.value, style: $('#wm-style')?.value, opacity: Number($('#wm-op')?.value || 80) / 100 });
+async function saveWM(andRender) {
+  const w = wmRead();
+  const r = await post(`/api/projects/${sel}/watermark`, w);
+  $('#wm-msg').textContent = r.ok ? (r.watermark ? '✓ Tersimpan (render ulang agar terlihat di video)' : '✓ Watermark dihapus') : '✗ ' + r.error;
+  if (r.ok) { if (w.text) localStorage.wmLast = JSON.stringify(w); const sp = $('#spec'); if (sp) sp.value = r.specText; data.watermark = r.watermark; }
+  if (r.ok && andRender) await doRender('video');
+}
+
+// ================= PUBLIKASI YOUTUBE =================
+async function drawPublish(el) {
+  const d = data;
+  if (!pub) pub = await api(`/api/projects/${d.slug}/publish`);
+  ytcfg = await api('/api/yt/config');
+  const m = pub.meta, v = d.video ? '?v=' + Math.round(d.video) : '';
+  const cats = Object.entries(ytcfg.categories).map(([k, n]) => `<option value="${k}" ${String(m.categoryId) === k ? 'selected' : ''}>${n}</option>`).join('');
+  const sources = d.thumbs.map((t) => `/files/${d.slug}/out/thumbs/${t}${v}`);
+  if (!thumbSrc && sources.length) thumbSrc = sources[Math.min(sources.length - 1, Math.floor(sources.length / 2) + 1)];
+  el.innerHTML = `<div class="grid" style="grid-template-columns:1.15fr 1fr">
+    <div class="card"><h3>Detail video ${pub.isSaved ? '<span class="chip s-done">tersimpan</span>' : '<span class="chip s-idle">saran otomatis, belum disimpan</span>'}</h3>
+      <label class="f">Judul <span class="cnt" id="c-title"></span></label><input type="text" id="p-title" value="${esc(m.title)}" oninput="pubPreview()">
+      <label class="f">Deskripsi <span class="cnt" id="c-desc"></span></label><textarea class="prose" id="p-desc" rows="8" oninput="pubPreview()">${esc(m.description)}</textarea>
+      <label class="f">Hashtag (pisahkan spasi; 3 pertama tampil di atas judul)</label><input type="text" id="p-hash" value="${esc((m.hashtags || []).join(' '))}" oninput="pubPreview()">
+      <label class="f">Tag / kata kunci (pisahkan koma) <span class="cnt" id="c-tags"></span></label><input type="text" id="p-tags" value="${esc((m.tags || []).join(', '))}" oninput="pubPreview()">
+      <div class="row" style="margin-top:4px"><div style="flex:1"><label class="f">Tipe cerita</label><select id="p-genre" style="width:100%">${Object.entries(ytcfg.genres).map(([k, n]) => `<option value="${k}" ${(m.genre || data.genre) === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+        <div style="flex:1"><label class="f">Kategori YouTube</label><select id="p-cat" style="width:100%">${cats}</select></div>
+        <div style="flex:1"><label class="f">Privasi</label><select id="p-priv" style="width:100%">${['private', 'unlisted', 'public'].map((x) => `<option value="${x}" ${m.privacy === x ? 'selected' : ''}>${{ private: 'Privat', unlisted: 'Tidak publik', public: 'Publik' }[x]}</option>`).join('')}</select></div></div>
+      <label class="f">Jadwal tayang (opsional; video otomatis Privat sampai waktunya)</label><input type="datetime-local" id="p-at" value="${esc(m.publishAt || '')}">
+      <div class="row" style="margin-top:12px"><label class="chk"><input type="checkbox" id="p-kids" ${m.madeForKids ? 'checked' : ''}> Konten untuk anak-anak</label>
+        <label class="chk" title="Wajib dicentang bila video memakai suara/visual buatan AI yang tampak realistis"><input type="checkbox" id="p-syn" ${m.synthetic ? 'checked' : ''}> Konten diubah/sintetis (suara AI)</label></div>
+      <div class="row" style="margin-top:14px"><button class="pri" onclick="savePub()">💾 Simpan</button><button onclick="fillSuggest()">✨ Isi ulang otomatis</button><span id="pmsg" class="mut"></span></div>
+    </div>
+    <div>
+      <div class="card"><h3>Pratinjau di YouTube</h3><div class="yt-preview" id="ytprev"></div></div>
+      <div class="card" style="margin-top:14px"><h3>Thumbnail</h3>
+        ${sources.length ? `<div class="thumbs" style="margin-bottom:8px">${sources.map((s) => `<img src="${s}" class="${s === thumbSrc ? 'on' : ''}" onclick="thumbSrc='${s}';drawThumb();document.querySelectorAll('.thumbs img').forEach(i=>i.classList.toggle('on',i.src.endsWith(this.getAttribute('src'))))">`).join('')}</div>` : '<p class="mut">Render video dulu agar frame kunci bisa dipilih, atau unggah gambar sendiri.</p>'}
+        <div class="row"><input type="file" accept="image/*" onchange="thumbFile(this)"></div>
+        <label class="f">Teks baris 1</label><input type="text" id="t1" value="${esc((d.title || '').toUpperCase().split(' ').slice(0, 3).join(' '))}" oninput="drawThumb()">
+        <label class="f">Teks baris 2 (sorotan merah)</label><input type="text" id="t2" value="${esc((d.title || '').toUpperCase().split(' ').slice(3).join(' '))}" oninput="drawThumb()">
+        <div class="row" style="margin:10px 0"><label class="mut">Posisi teks <select id="tpos" onchange="drawThumb()"><option value="top">Atas</option><option value="mid">Tengah</option><option value="bot">Bawah</option></select></label></div>
+        <div class="row" style="align-items:flex-start"><canvas id="thumbcv"></canvas>
+          <div><button class="pri" onclick="saveThumb()">💾 Simpan Thumbnail</button><p class="mut" id="tmsg" style="font-size:12px"></p>
+          ${d.hasThumb ? `<p class="mut" style="font-size:12px">Tersimpan:</p><img src="/files/${d.slug}/thumbnail.jpg?v=${Math.round(d.hasThumb)}" style="width:110px;border-radius:8px;border:1px solid var(--line)">` : ''}</div></div>
+        <p class="mut" style="font-size:12px">Thumbnail custom butuh channel yang sudah <b>terverifikasi nomor HP</b>. Untuk Shorts, YouTube biasanya memakai frame video sebagai sampul.</p>
+      </div>
+    </div></div>
+  <div class="card" style="margin-top:16px"><h3>Upload ke channel</h3>
+    ${ytcfg.channels.length ? `<div class="row">${ytcfg.channels.map((ch) => `<label class="chk"><input type="checkbox" class="p-ch" value="${ch.id}" ${(m.channels || []).includes(ch.id) ? 'checked' : ''}> ${ch.thumb ? `<img src="${esc(ch.thumb)}" style="width:22px;height:22px;border-radius:50%">` : ''} ${esc(ch.title)}</label>`).join('')}</div>
+      <div class="row" style="margin-top:12px"><button class="yt" ${d.video ? '' : 'disabled'} onclick="doUpload()">⬆ Simpan & Upload ke Channel Terpilih</button>${d.video ? '' : '<span class="mut">Render video dulu.</span>'}</div>`
+    : `<p class="mut">Belum ada channel terhubung. <a style="color:var(--acc)" href="#" onclick="go('channels');return false">Hubungkan channel →</a></p>`}
+    <div id="upstatus" style="margin-top:12px">${upStatus()}</div></div>`;
+  pubPreview();
+  drawThumb();
+}
+function upStatus() {
+  const jobs = Object.values(data.upload?.jobs || {});
+  if (!jobs.length) return '';
+  return jobs.map((j) => `<div style="margin-bottom:10px"><div class="row" style="justify-content:space-between">${upChip(j)}${j.url ? `<a style="color:var(--acc)" href="${esc(j.url)}" target="_blank">${esc(j.url)}</a>` : ''}</div>
+    <div class="bar sm yt" style="margin-top:6px"><div style="width:${j.percent || 0}%"></div></div>
+    ${j.error ? `<small style="color:var(--err)">${esc(j.error)}</small>` : ''}${j.thumbError ? `<small style="color:var(--warn)">Video OK, tapi thumbnail gagal: ${esc(j.thumbError)}</small>` : ''}</div>`).join('');
+}
+function readPub() {
+  const hashtags = $('#p-hash').value.split(/\s+/).map((h) => h.trim()).filter(Boolean).map((h) => (h.startsWith('#') ? h : '#' + h));
+  return {
+    title: $('#p-title').value.trim(), description: $('#p-desc').value, hashtags,
+    tags: $('#p-tags').value.split(',').map((t) => t.trim()).filter(Boolean),
+    categoryId: $('#p-cat').value, privacy: $('#p-priv').value, publishAt: $('#p-at').value,
+    madeForKids: $('#p-kids').checked, synthetic: $('#p-syn').checked, lang: data.lang, genre: $('#p-genre').value,
+    channels: [...document.querySelectorAll('.p-ch:checked')].map((x) => x.value),
+  };
+}
+function pubPreview() {
+  const m = readPub();
+  const cnt = (id, n, max) => { const e = $(id); e.textContent = n + '/' + max; e.classList.toggle('over', n > max); };
+  cnt('#c-title', m.title.length, 100); cnt('#c-desc', (m.description + '\n\n' + m.hashtags.join(' ')).length, 5000);
+  cnt('#c-tags', m.tags.concat(m.hashtags).join(',').length, 500);
+  $('#ytprev').innerHTML = `<div class="h" style="font-size:12px">${esc(m.hashtags.slice(0, 3).join(' '))}</div><div class="t">${esc(m.title || '(judul kosong)')}</div><div class="d">${esc(m.description)}\n\n<span class="h">${esc(m.hashtags.join(' '))}</span></div>`;
+}
+async function savePub(silent) {
+  const m = readPub();
+  if (!m.title) { $('#pmsg').textContent = '✗ Judul wajib diisi'; return false; }
+  if (m.title.length > 100) { $('#pmsg').textContent = '✗ Judul maksimal 100 karakter'; return false; }
+  const r = await post(`/api/projects/${sel}/publish`, m);
+  pub = { ...pub, meta: m, isSaved: true };
+  if (!silent) $('#pmsg').textContent = r.ok ? '✓ Tersimpan' : '✗ ' + r.error;
+  return r.ok;
+}
+function fillSuggest() { if (!confirm('Ganti isian dengan saran otomatis?')) return; pub = { ...pub, meta: { ...pub.suggested, channels: readPub().channels } }; drawPublish($('#tabbody')); }
+async function doUpload() {
+  const m = readPub();
+  if (!m.channels.length) return alert('Centang minimal satu channel.');
+  if (!(await savePub(true))) return;
+  const names = ytcfg.channels.filter((c) => m.channels.includes(c.id)).map((c) => c.title).join(', ');
+  if (!confirm(`Upload "${m.title}" ke: ${names}\nPrivasi: ${m.publishAt ? 'Terjadwal ' + m.publishAt : m.privacy}\n\nLanjutkan?`)) return;
+  const r = await post(`/api/projects/${sel}/upload`, { channels: m.channels });
+  if (!r.ok) return alert(r.error);
+  setTimeout(() => refresh(), 600);
+}
+
+// ----- Pembuat thumbnail (canvas di browser) -----
+let uploadedImg = null;
+function thumbFile(inp) { const f = inp.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { uploadedImg = rd.result; thumbSrc = rd.result; drawThumb(); }; rd.readAsDataURL(f); }
+function drawThumb() {
+  const cv = $('#thumbcv'); if (!cv) return;
+  const vertical = data.ratio === '9:16';
+  cv.width = vertical ? 720 : 1280; cv.height = vertical ? 1280 : 720;
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  g.fillStyle = '#0b0e14'; g.fillRect(0, 0, W, H);
+  const finish = () => {
+    const pos = $('#tpos').value, l1 = $('#t1').value.trim(), l2 = $('#t2').value.trim();
+    const yBase = pos === 'top' ? H * 0.14 : pos === 'mid' ? H * 0.42 : H * 0.66;
+    const grd = g.createLinearGradient(0, yBase - H * 0.1, 0, yBase + H * 0.3);
+    grd.addColorStop(0, 'rgba(0,0,0,0)'); grd.addColorStop(0.35, 'rgba(0,0,0,.55)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grd; g.fillRect(0, yBase - H * 0.1, W, H * 0.4);
+    const fs1 = Math.round(W * (vertical ? 0.1 : 0.075));
+    g.textAlign = 'center'; g.textBaseline = 'top'; g.lineJoin = 'round';
+    const line = (txt, y, size, fill, box) => {
+      if (!txt) return 0;
+      g.font = `900 ${size}px "Segoe UI Black","Arial Black",system-ui,sans-serif`;
+      let s = size; while (g.measureText(txt).width > W * 0.9 && s > 20) { s -= 2; g.font = `900 ${s}px "Segoe UI Black","Arial Black",system-ui,sans-serif`; }
+      if (box) { const w = g.measureText(txt).width + s * 0.6; g.fillStyle = box; g.beginPath(); g.roundRect((W - w) / 2, y - s * 0.12, w, s * 1.22, s * 0.18); g.fill(); }
+      g.lineWidth = s * 0.16; g.strokeStyle = '#000'; if (!box) g.strokeText(txt, W / 2, y);
+      g.fillStyle = fill; g.fillText(txt, W / 2, y); return s * 1.35;
+    };
+    const h1 = line(l1, yBase, fs1, '#ffffff');
+    line(l2, yBase + h1 + 6, fs1 * 0.95, '#ffffff', '#d62828');
+  };
+  if (!thumbSrc) return finish();
+  const im = new Image(); im.onload = () => { const s = Math.max(W / im.width, H / im.height); const w = im.width * s, h = im.height * s; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); finish(); }; im.src = thumbSrc;
+}
+async function saveThumb() {
+  const cv = $('#thumbcv'); let q = 0.9, url = cv.toDataURL('image/jpeg', q);
+  while (url.length * 0.75 > 1.9 * 1024 * 1024 && q > 0.5) { q -= 0.1; url = cv.toDataURL('image/jpeg', q); }
+  const r = await post(`/api/projects/${sel}/thumbnail`, { dataUrl: url });
+  $('#tmsg').textContent = r.ok ? `✓ Tersimpan (${r.sizeKB} KB)` : '✗ ' + r.error;
+  if (r.ok) { const nd = await api('/api/projects/' + sel); data = nd; }
+}
+
+// ================= AKSI =================
+async function doRender(mode) { const r = await post(`/api/projects/${sel}/render`, { mode, gpu: localStorage.gpu === '1' }); if (!r.ok) alert(r.error); editing = false; tab = 'hasil'; setTimeout(() => refresh(true), 500); }
+async function stopJob() { await post(`/api/projects/${sel}/stop`); refresh(true); }
+async function delProject() { if (!confirm('Pindahkan proyek ini ke tempat sampah? (bisa dipulihkan di menu Data & Backup)')) return; await fetch('/api/projects/' + sel, { method: 'DELETE' }); sel = null; $('#main').innerHTML = ''; loadList(); }
+async function newProject() {
+  const title = prompt('Judul proyek:'); if (!title) return;
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'proyek';
+  const r = await post('/api/projects', { slug, title }); if (r.error) return alert(r.error);
+  tab = 'editor'; await loadList(); pick(slug);
+}
+async function saveSpec(andRender) {
+  const r = await post(`/api/projects/${sel}/save`, { specText: $('#spec').value, script: $('#script').value });
+  $('#msg').textContent = r.ok ? '✓ Tersimpan' : '✗ ' + r.error; $('#msg').style.color = r.ok ? 'var(--ok)' : 'var(--err)';
+  if (r.ok && andRender) await doRender('video');
+}
+async function makeVO() {
+  const r = await post(`/api/projects/${sel}/vo`, { text: $('#script').value, lang: $('#vlang').value, preset: $('#vpreset').value, tempo: Number($('#vtempo').value) || 1 });
+  alert(r.ok ? 'Pembuatan VO dimulai. Log muncul di bawah dalam beberapa detik.' : r.error);
+  setTimeout(() => refresh(true), 6000);
+}
+
+(async () => {
+  await loadList();
+  const h = location.hash.slice(1);
+  go(['channels', 'monitor', 'gallery', 'data'].includes(h) ? h : 'gallery');
+})();
+setInterval(async () => { await loadList(); if (view === 'gallery' || view === 'monitor') updateResults(); else if (view === 'project') refresh(); }, 1500);
+</script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+{
+  "title": "Ketukan Jam Dua di Kamar Kos",
+  "lang": "id",
+  "ratio": "9:16",
+  "fps": 30,
+  "duration": 7.9,
+  "music": {
+    "id": "horor_indo_tegang",
+    "volume": 0.16
+  },
+  "shots": [
+    {
+      "start": 0,
+      "end": 2.64,
+      "location": "kamar_kos",
+      "mood": "horor",
+      "transition": "fade",
+      "camera": {
+        "from": {
+          "pos": [
+            0.05,
+            2,
+            3.4
+          ],
+          "target": [
+            0.1,
+            1.07,
+            -2.6
+          ]
+        },
+        "to": {
+          "pos": [
+            0.2,
+            1.9,
+            2.5
+          ],
+          "target": [
+            0.3,
+            1.07,
+            -2.7
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "jam_bandul",
+          "pos": [
+            -1.5,
+            0,
+            -3.5
+          ],
+          "rotationY": 0.2,
+          "scale": 0.95
+        },
+        {
+          "id": "pintu_berderit",
+          "pos": [
+            0.95,
+            0,
+            -2.6
+          ],
+          "rotationY": -0.35,
+          "scale": 1
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.4,
+            0,
+            -1.1
+          ],
+          "facing": 1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "idle",
+              "expr": "netral"
+            },
+            {
+              "at": 1.05,
+              "clip": "peek",
+              "expr": "cemas"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "kabut_tanah",
+          "at": 0,
+          "pos": [
+            0,
+            0.05,
+            -2
+          ],
+          "scale": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "id": "ketukan_pintu_3x",
+          "at": 0.95,
+          "vol": 0.8,
+          "pan": 0.45
+        }
+      ]
+    },
+    {
+      "start": 2.64,
+      "end": 3.35,
+      "location": "kamar_kos",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.35,
+            1.75,
+            0.9
+          ],
+          "target": [
+            -0.45,
+            1.25,
+            -0.9
+          ]
+        },
+        "to": {
+          "pos": [
+            -0.38,
+            1.72,
+            0.7
+          ],
+          "target": [
+            -0.45,
+            1.25,
+            -0.9
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.45,
+            0,
+            -0.9
+          ],
+          "facing": 1,
+          "clip": "talk",
+          "expr": "cemas"
+        }
+      ],
+      "vfx": [
+        {
+          "id": "ikon",
+          "at": 0.05,
+          "pos": [
+            -0.45,
+            2.38,
+            -0.9
+          ],
+          "scale": 0.5,
+          "opts": {
+            "kind": "question"
+          }
+        }
+      ]
+    },
+    {
+      "start": 3.35,
+      "end": 5.3,
+      "location": "kamar_kos",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.05,
+            1.85,
+            2.3
+          ],
+          "target": [
+            0.3,
+            1.1,
+            -2.2
+          ]
+        },
+        "to": {
+          "pos": [
+            0.05,
+            1.8,
+            1.8
+          ],
+          "target": [
+            0.45,
+            1.12,
+            -2.3
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "pintu_berderit",
+          "pos": [
+            0.95,
+            0,
+            -2.6
+          ],
+          "rotationY": -0.35,
+          "scale": 1
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.5,
+            0,
+            -0.9
+          ],
+          "facing": 1,
+          "clip": "sneak",
+          "expr": "cemas"
+        },
+        {
+          "id": "kuntilanak",
+          "speaker": "kuntilanak",
+          "pos": [
+            0.55,
+            0,
+            -2.45
+          ],
+          "facing": -1,
+          "clip": "peek",
+          "expr": "seram",
+          "rim": "rgba(180,235,255,0.5)"
+        }
+      ]
+    },
+    {
+      "start": 5.3,
+      "end": 7.9,
+      "location": "kamar_kos",
+      "mood": "horor",
+      "transition": "whip",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.05,
+            1.9,
+            2.85
+          ],
+          "target": [
+            0.08,
+            1.07,
+            -1.9
+          ]
+        },
+        "to": {
+          "pos": [
+            0.05,
+            1.8,
+            2.1
+          ],
+          "target": [
+            0.12,
+            1.1,
+            -2
+          ]
+        },
+        "shake": {
+          "at": 0.02,
+          "amp": 0.2,
+          "decay": 7
+        }
+      },
+      "props": [
+        {
+          "id": "pintu_berderit",
+          "pos": [
+            0.95,
+            0,
+            -2.6
+          ],
+          "rotationY": -0.35,
+          "scale": 1
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.55,
+            0,
+            -0.75
+          ],
+          "facing": 1,
+          "clip": "scared",
+          "expr": "teror"
+        },
+        {
+          "id": "kuntilanak",
+          "speaker": "kuntilanak",
+          "pos": [
+            0.75,
+            0,
+            -2.2
+          ],
+          "to": [
+            0.5,
+            0,
+            -1.7
+          ],
+          "moveStart": 0,
+          "moveEnd": 2,
+          "facing": -1,
+          "rim": "rgba(180,235,255,0.75)",
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "float",
+              "expr": "menyeringai"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "aura_gelap",
+          "at": 0,
+          "pos": [
+            0.6,
+            0.9,
+            -1.9
+          ],
+          "scale": 1
+        },
+        {
+          "id": "ikon",
+          "at": 0.05,
+          "pos": [
+            -0.55,
+            2.38,
+            -0.75
+          ],
+          "scale": 0.55,
+          "opts": {
+            "kind": "exclaim"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "id": "jumpscare",
+          "at": 0,
+          "vol": 0.75,
+          "pan": 0.25
+        }
+      ]
+    }
+  ]
+}

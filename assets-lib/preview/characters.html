@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Character Sheets (Indonesia & Luar Negeri)</title>
+<style>body{margin:0;background:#20232b}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { drawCharacter } from '../characters/rig.js';
+import { CLIPS } from '../characters/anim.js';
+import { CHARACTERS, CHARACTERS_INDO, CHARACTERS_LUAR, PACKS, PACKS_INDO, PACKS_LUAR } from '../characters/characters.js';
+
+const cvs = document.getElementById('c'), ctx = cvs.getContext('2d');
+const CW = 290, CH = 410;
+
+function renderGroupSheet(charMap, packMap, bannerTitle, bannerColor = '#ffcf5a') {
+  const MAX_COLS = 9;
+  const groups = Object.keys(packMap).map((p) => Object.entries(charMap).filter(([, d]) => d.pack === p));
+  const cols = Math.min(MAX_COLS, Math.max(...groups.map((g) => g.length)));
+  let totalH = bannerTitle ? 62 : 20;
+  const layout = groups.map((g) => {
+    const rows = Math.ceil(g.length / MAX_COLS);
+    const info = { g, y0: totalH, rows };
+    totalH += 52 + rows * CH;
+    return info;
+  });
+  cvs.width = cols * CW; cvs.height = totalH;
+  ctx.fillStyle = '#1b1e26'; ctx.fillRect(0, 0, cvs.width, cvs.height);
+  if (bannerTitle) {
+    ctx.fillStyle = bannerColor; ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(bannerTitle, 18, 42);
+  }
+  layout.forEach(({ g, y0 }, gi) => {
+    ctx.fillStyle = '#ffcf5a'; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(packMap[g[0][1].pack], 18, y0 + 36);
+    g.forEach(([id, d], i) => {
+      const r = Math.floor(i / MAX_COLS), c = i % MAX_COLS;
+      const cx = c * CW, cy = y0 + 50 + r * CH;
+      ctx.save();
+      ctx.fillStyle = (gi + r) % 2 ? '#2b2f3a' : '#252933';
+      ctx.fillRect(cx + 4, cy, CW - 8, CH - 8);
+      ctx.beginPath(); ctx.ellipse(cx + CW / 2, cy + CH - 58, 64, 11, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
+      const sc = d.scale && d.scale > 1.2 ? 0.5 : 0.56;
+      const yOff = d.idle === 'crawl' ? -30 : 0;
+      ctx.translate(cx + CW / 2, cy + CH - 58 + yOff); ctx.scale(sc, sc);
+      const pose = CLIPS[d.idle](0.8, { seed: i + 1 });
+      drawCharacter(ctx, d, pose);
+      ctx.restore();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(d.name, cx + CW / 2, cy + CH - 18);
+    });
+  });
+  return cvs.toDataURL('image/png');
+}
+
+window.sheetCharactersIndo = () => renderGroupSheet(CHARACTERS_INDO, PACKS_INDO, `KARAKTER INDONESIA (${Object.keys(CHARACTERS_INDO).length} Tokoh: Stiman, Lokal & Horor Indo)`, '#69f0ae');
+window.sheetCharactersLuar = () => renderGroupSheet(CHARACTERS_LUAR, PACKS_LUAR, `KARAKTER LUAR NEGERI (${Object.keys(CHARACTERS_LUAR).length} Tokoh: Umum, Horor Luar & Thriller)`, '#80e5ff');
+window.sheetCharacters = () => renderGroupSheet(CHARACTERS, PACKS, `SEMUA KARAKTER (${Object.keys(CHARACTERS).length} Tokoh: Indonesia + Luar Negeri)`, '#ffcf5a');
+
+window.sheetExpressions = (id) => {
+  const d = CHARACTERS[id];
+  const ex = ['netral', 'smug', 'kaget', 'ngakak', 'marah', 'cemas', 'senang', 'seram', 'menyeringai', 'teror'];
+  const mo = ['closed', 'small_open', 'mid_open', 'wide_open', 'round_o', 'smile_e'];
+  const S = 230; cvs.width = ex.length * S; cvs.height = 2 * S + 60;
+  ctx.fillStyle = '#20232b'; ctx.fillRect(0, 0, cvs.width, cvs.height);
+  const cell = (i, row, pose, label) => {
+    ctx.save(); ctx.translate(i * S + S / 2, row * (S + 30) + S + 120); ctx.scale(0.7, 0.7);
+    drawCharacter(ctx, d, pose); ctx.restore();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(label, i * S + S / 2, row * (S + 30) + S + 20);
+  };
+  ex.forEach((e, i) => cell(i, 0, { ...CLIPS.idle(0.2), expr: e, blink: 0 }, e));
+  mo.forEach((m, i) => cell(i, 1, { ...CLIPS.idle(0.2), mouth: m, blink: 0 }, m));
+  return cvs.toDataURL('image/png');
+};
+
+window.sheetMotion = (id, clip, n = 8, dur = 1) => {
+  const d = CHARACTERS[id]; const S = 220;
+  cvs.width = n * S; cvs.height = 380;
+  ctx.fillStyle = '#20232b'; ctx.fillRect(0, 0, cvs.width, cvs.height);
+  for (let i = 0; i < n; i++) {
+    ctx.save(); ctx.translate(i * S + S / 2, 340); ctx.scale(0.55, 0.55);
+    drawCharacter(ctx, d, CLIPS[clip]((i / n) * dur, { seed: 1 })); ctx.restore();
+  }
+  ctx.fillStyle = '#ffcf5a'; ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(`${d.name} — ${clip}`, 12, 30);
+  return cvs.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>

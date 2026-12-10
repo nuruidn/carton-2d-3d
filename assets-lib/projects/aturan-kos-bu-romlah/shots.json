@@ -1,0 +1,1023 @@
+{
+  "title": "Aturan Kos Bu Romlah",
+  "genre": "horor",
+  "lang": "id",
+  "ratio": "9:16",
+  "fps": 30,
+  "duration": 57.2,
+  "music": {
+    "id": "horor_indo_tegang",
+    "volume": 0.14
+  },
+  "shots": [
+    {
+      "start": 0,
+      "end": 4.9,
+      "location": "kosan_malam",
+      "mood": "malam",
+      "transition": "fade",
+      "camera": {
+        "from": {
+          "pos": [
+            0,
+            1.35,
+            1.5
+          ],
+          "target": [
+            0,
+            1.22,
+            -2
+          ]
+        },
+        "to": {
+          "pos": [
+            0,
+            1.3,
+            0.95
+          ],
+          "target": [
+            0,
+            1.26,
+            -2
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "papan_nama",
+          "pos": [
+            0,
+            0,
+            -2
+          ],
+          "scale": 1,
+          "opts": {
+            "text": "ATURAN KOS\nNo.4: JANGAN MANDI\nLEWAT JAM 12!",
+            "bg": "#F3E9C6",
+            "fg": "#8E0F16"
+          }
+        }
+      ],
+      "characters": [
+        {
+          "id": "penjual_warung",
+          "speaker": "wanita",
+          "pos": [
+            0.8,
+            0,
+            -2.8
+          ],
+          "facing": -1,
+          "clip": "handsHips",
+          "expr": "smug"
+        }
+      ]
+    },
+    {
+      "start": 4.9,
+      "end": 11.0,
+      "location": "kamar_kos",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            0.05,
+            1.85,
+            2.4
+          ],
+          "target": [
+            0.05,
+            1.1,
+            -1.6
+          ]
+        },
+        "to": {
+          "pos": [
+            0.25,
+            1.65,
+            0.9
+          ],
+          "target": [
+            0.4,
+            1.25,
+            -1.7
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "kasur_kos",
+          "pos": [
+            -1.4,
+            0,
+            -2.6
+          ],
+          "rotationY": 0.3
+        }
+      ],
+      "characters": [
+        {
+          "id": "penjual_warung",
+          "speaker": "wanita",
+          "pos": [
+            0.5,
+            0,
+            -1.7
+          ],
+          "facing": -1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "point",
+              "expr": "netral"
+            },
+            {
+              "at": 3.2,
+              "clip": "talk",
+              "expr": "seram"
+            }
+          ]
+        },
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.5,
+            0,
+            -1.4
+          ],
+          "facing": 1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "idle",
+              "expr": "senang"
+            },
+            {
+              "at": 3.6,
+              "clip": "idle",
+              "expr": "cemas"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "ikon",
+          "at": 3.8,
+          "pos": [
+            -0.5,
+            2.38,
+            -1.4
+          ],
+          "scale": 0.5,
+          "opts": {
+            "kind": "question"
+          }
+        }
+      ]
+    },
+    {
+      "start": 11.0,
+      "end": 15.5,
+      "location": "kamar_kos",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.6,
+            1.6,
+            -1.6
+          ],
+          "target": [
+            -1.5,
+            1.4,
+            -3.5
+          ]
+        },
+        "to": {
+          "pos": [
+            0.05,
+            1.8,
+            1.6
+          ],
+          "target": [
+            -0.2,
+            1.0,
+            -1.6
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "jam_bandul",
+          "pos": [
+            -1.5,
+            0,
+            -3.5
+          ],
+          "rotationY": 0.2,
+          "scale": 0.95
+        },
+        {
+          "id": "kasur_kos",
+          "pos": [
+            -1.4,
+            0,
+            -2.6
+          ],
+          "rotationY": 0.3
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.2,
+            0,
+            -1.5
+          ],
+          "facing": 1,
+          "clip": "twitch",
+          "expr": "cemas"
+        }
+      ]
+    },
+    {
+      "start": 15.5,
+      "end": 18.6,
+      "location": "kamar_kos",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.25,
+            1.7,
+            0.6
+          ],
+          "target": [
+            -0.25,
+            1.25,
+            -1.4
+          ]
+        },
+        "to": {
+          "pos": [
+            -0.25,
+            1.75,
+            1.3
+          ],
+          "target": [
+            -0.05,
+            1.15,
+            -1.6
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.25,
+            0,
+            -1.4
+          ],
+          "to": [
+            1.6,
+            0,
+            -1.6
+          ],
+          "moveStart": 2.0,
+          "moveEnd": 3.1,
+          "facing": 1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "talk",
+              "expr": "marah"
+            },
+            {
+              "at": 1.9,
+              "clip": "run",
+              "expr": "marah"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "ikon",
+          "at": 0.1,
+          "until": 1.9,
+          "pos": [
+            -0.25,
+            2.38,
+            -1.4
+          ],
+          "scale": 0.5,
+          "opts": {
+            "kind": "exclaim"
+          }
+        }
+      ]
+    },
+    {
+      "start": 18.6,
+      "end": 22.7,
+      "location": "kamar_mandi_tua",
+      "mood": "horor",
+      "transition": "whip",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.3,
+            1.9,
+            2.2
+          ],
+          "target": [
+            -0.5,
+            1.0,
+            -2.4
+          ]
+        },
+        "to": {
+          "pos": [
+            -0.1,
+            1.7,
+            0.8
+          ],
+          "target": [
+            0.6,
+            1.0,
+            -2.5
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "bak_mandi_tua",
+          "pos": [
+            -1.3,
+            0,
+            -2.7
+          ],
+          "rotationY": 0.4
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.6,
+            0,
+            -0.9
+          ],
+          "facing": 1,
+          "clip": "sneak",
+          "expr": "cemas"
+        },
+        {
+          "id": "nenek_gayung",
+          "speaker": "hantu_nenek",
+          "pos": [
+            0.95,
+            0,
+            -2.6
+          ],
+          "facing": -1,
+          "rim": "rgba(200,240,255,0.55)",
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "idle",
+              "expr": "netral"
+            },
+            {
+              "at": 2.1,
+              "clip": "peek",
+              "expr": "menyeringai"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "kabut_tanah",
+          "at": 0,
+          "pos": [
+            0,
+            0.05,
+            -2
+          ],
+          "scale": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "id": "lampu_kedip_buzz",
+          "at": 0.1,
+          "vol": 0.7,
+          "dur": 1.6
+        }
+      ]
+    },
+    {
+      "start": 22.7,
+      "end": 27.95,
+      "location": "kamar_mandi_tua",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            0.2,
+            1.55,
+            0.4
+          ],
+          "target": [
+            0.45,
+            1.15,
+            -1.9
+          ]
+        },
+        "to": {
+          "pos": [
+            0.25,
+            1.5,
+            0.0
+          ],
+          "target": [
+            0.4,
+            1.15,
+            -1.9
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "tikar_gayung",
+          "pos": [
+            0.55,
+            0,
+            -1.35
+          ],
+          "rotationY": -0.3,
+          "scale": 0.9
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.35,
+            0,
+            -1.25
+          ],
+          "facing": 1,
+          "clip": "scared",
+          "expr": "teror"
+        },
+        {
+          "id": "nenek_gayung",
+          "speaker": "hantu_nenek",
+          "pos": [
+            0.65,
+            0,
+            -1.9
+          ],
+          "facing": -1,
+          "rim": "rgba(200,240,255,0.55)",
+          "clip": "talk",
+          "expr": "senang"
+        }
+      ]
+    },
+    {
+      "start": 27.95,
+      "end": 31.1,
+      "location": "kamar_mandi_tua",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            0.1,
+            1.7,
+            1.4
+          ],
+          "target": [
+            0.15,
+            1.1,
+            -1.8
+          ]
+        },
+        "to": {
+          "pos": [
+            0.1,
+            1.72,
+            1.6
+          ],
+          "target": [
+            0.15,
+            1.1,
+            -1.8
+          ]
+        },
+        "shake": {
+          "at": 1.5,
+          "amp": 0.18,
+          "decay": 6
+        }
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.35,
+            0,
+            -1.25
+          ],
+          "to": [
+            -2.6,
+            0,
+            0.6
+          ],
+          "moveStart": 1.6,
+          "moveEnd": 3.1,
+          "facing": 1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "wave",
+              "expr": "kaget"
+            },
+            {
+              "at": 1.5,
+              "clip": "run",
+              "expr": "teror"
+            }
+          ]
+        },
+        {
+          "id": "nenek_gayung",
+          "speaker": "hantu_nenek",
+          "pos": [
+            0.65,
+            0,
+            -1.9
+          ],
+          "facing": -1,
+          "rim": "rgba(200,240,255,0.55)",
+          "clip": "wave",
+          "expr": "senang"
+        }
+      ]
+    },
+    {
+      "start": 31.1,
+      "end": 35.2,
+      "location": "kosan_malam",
+      "mood": "horor",
+      "transition": "whip",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.4,
+            1.8,
+            2.6
+          ],
+          "target": [
+            0.4,
+            1.0,
+            -2.2
+          ]
+        },
+        "to": {
+          "pos": [
+            0.15,
+            1.6,
+            0.6
+          ],
+          "target": [
+            0.65,
+            1.2,
+            -2.4
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "pintu_berderit",
+          "pos": [
+            0.75,
+            0,
+            -2.6
+          ],
+          "rotationY": -0.2,
+          "scale": 1
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -1.2,
+            0,
+            1.4
+          ],
+          "to": [
+            -0.2,
+            0,
+            -1.6
+          ],
+          "moveEnd": 2.0,
+          "facing": 1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "run",
+              "expr": "teror"
+            },
+            {
+              "at": 2.0,
+              "clip": "scared",
+              "expr": "kaget"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "id": "pintu_berderit",
+          "at": 2.1,
+          "vol": 0.8,
+          "pan": 0.35
+        }
+      ]
+    },
+    {
+      "start": 35.2,
+      "end": 41.05,
+      "location": "kamar_kos",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            0.1,
+            1.2,
+            2.2
+          ],
+          "target": [
+            0.45,
+            1.5,
+            -2.2
+          ]
+        },
+        "to": {
+          "pos": [
+            0.25,
+            1.35,
+            1.1
+          ],
+          "target": [
+            0.5,
+            1.5,
+            -2.2
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "lemari_antik",
+          "pos": [
+            1.5,
+            0,
+            -3.2
+          ],
+          "rotationY": -0.4
+        },
+        {
+          "id": "kemenyan",
+          "pos": [
+            -0.1,
+            0,
+            -2.4
+          ],
+          "scale": 0.9
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.75,
+            0,
+            -1.0
+          ],
+          "facing": 1,
+          "clip": "scared",
+          "expr": "teror"
+        },
+        {
+          "id": "kuntilanak",
+          "speaker": "kuntilanak",
+          "pos": [
+            0.5,
+            0.25,
+            -2.2
+          ],
+          "facing": -1,
+          "rim": "rgba(180,235,255,0.75)",
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "float",
+              "expr": "seram"
+            },
+            {
+              "at": 2.6,
+              "clip": "laugh",
+              "expr": "smug"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "asap",
+          "at": 0,
+          "pos": [
+            -0.1,
+            0.3,
+            -2.4
+          ],
+          "scale": 0.7
+        },
+        {
+          "id": "aura_gelap",
+          "at": 0.2,
+          "pos": [
+            0.5,
+            1.0,
+            -2.2
+          ],
+          "scale": 1
+        }
+      ],
+      "sfx": [
+        {
+          "id": "cekikikan_kunti",
+          "at": 0.15,
+          "vol": 0.7,
+          "pan": 0.3
+        }
+      ]
+    },
+    {
+      "start": 41.05,
+      "end": 46.4,
+      "location": "kosan_malam",
+      "mood": "horor",
+      "transition": "fade",
+      "camera": {
+        "from": {
+          "pos": [
+            0,
+            1.3,
+            1.25
+          ],
+          "target": [
+            0,
+            1.26,
+            -2
+          ]
+        },
+        "to": {
+          "pos": [
+            0,
+            1.28,
+            0.95
+          ],
+          "target": [
+            0,
+            1.27,
+            -2
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "papan_nama",
+          "pos": [
+            0,
+            0,
+            -2
+          ],
+          "scale": 1,
+          "opts": {
+            "text": "ATURAN KOS\nBu Romlah\n— 1987 —",
+            "bg": "#CDB77A",
+            "fg": "#4A2A10"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "id": "sub_drop_tegang",
+          "at": 3.4,
+          "vol": 0.75
+        }
+      ]
+    },
+    {
+      "start": 46.4,
+      "end": 51.35,
+      "location": "kosan_malam",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            0,
+            1.35,
+            1.0
+          ],
+          "target": [
+            0.1,
+            1.2,
+            -2
+          ]
+        },
+        "to": {
+          "pos": [
+            0,
+            1.4,
+            1.4
+          ],
+          "target": [
+            0.1,
+            1.2,
+            -2
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "papan_nama",
+          "pos": [
+            0,
+            0,
+            -2
+          ],
+          "scale": 1,
+          "opts": {
+            "text": "ATURAN KOS\nBu Romlah\n— 1987 —",
+            "bg": "#CDB77A",
+            "fg": "#4A2A10"
+          }
+        }
+      ],
+      "characters": [
+        {
+          "id": "kuntilanak",
+          "speaker": "kuntilanak",
+          "pos": [
+            0.7,
+            0.1,
+            -2.7
+          ],
+          "facing": -1,
+          "rim": "rgba(180,235,255,0.35)",
+          "clip": "peek",
+          "expr": "menyeringai"
+        }
+      ],
+      "vfx": [
+        {
+          "id": "ikon",
+          "at": 0.2,
+          "pos": [
+            -0.75,
+            1.9,
+            -1.6
+          ],
+          "scale": 0.55,
+          "opts": {
+            "kind": "question"
+          }
+        }
+      ]
+    },
+    {
+      "start": 51.35,
+      "end": 57.2,
+      "location": "kosan_malam",
+      "mood": "malam",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            0.35,
+            1.8,
+            3.2
+          ],
+          "target": [
+            0.2,
+            1.1,
+            -2.1
+          ]
+        },
+        "to": {
+          "pos": [
+            0,
+            1.35,
+            1.5
+          ],
+          "target": [
+            0,
+            1.22,
+            -2
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "papan_nama",
+          "pos": [
+            0,
+            0,
+            -2
+          ],
+          "scale": 1,
+          "opts": {
+            "text": "ATURAN KOS\nNo.4: JANGAN MANDI\nLEWAT JAM 12!",
+            "bg": "#F3E9C6",
+            "fg": "#8E0F16"
+          }
+        }
+      ],
+      "characters": [
+        {
+          "id": "stiman_polos",
+          "pos": [
+            -1.0,
+            0,
+            1.2
+          ],
+          "to": [
+            -0.7,
+            0,
+            -1.4
+          ],
+          "moveEnd": 2.6,
+          "facing": 1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "walk",
+              "expr": "senang"
+            },
+            {
+              "at": 2.6,
+              "clip": "idle",
+              "expr": "netral"
+            }
+          ]
+        },
+        {
+          "id": "penjual_warung",
+          "speaker": "wanita",
+          "pos": [
+            0.8,
+            0,
+            -2.8
+          ],
+          "facing": -1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "wave",
+              "expr": "senang"
+            },
+            {
+              "at": 3.2,
+              "clip": "idle",
+              "expr": "smug"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

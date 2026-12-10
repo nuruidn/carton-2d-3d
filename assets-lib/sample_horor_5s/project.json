@@ -1,0 +1,55 @@
+{
+  "castMode": "horor",
+  "ambient": "dark_drone",
+  "brand": { "handle": "@stickmu" },
+  "cover": {
+    "line1": "KETUKAN JAM DUA",
+    "line2": "DI KAMAR KOS",
+    "world": "horor_kosan",
+    "atmosphere": "fog,flicker",
+    "lead": "wanita_horor",
+    "support": "bayangan",
+    "pose": "peek",
+    "expression": "scared",
+    "supportPose": "hover_spooky"
+  },
+  "scenes": [
+    {
+      "id": "h1",
+      "start": 0.0,
+      "end": 2.8,
+      "chapter": "Kamar Kos • Jam 02.00",
+      "world": "horor_kosan",
+      "atmosphere": "fog,flicker",
+      "cameraEffect": "zoom_in",
+      "lead": "wanita_horor",
+      "support": "none",
+      "pose": "peek",
+      "expression": "scared",
+      "prop": "door_creepy_3d",
+      "sfx": "knock",
+      "broll": {
+        "type": "timestamp_cam",
+        "camName": "CAM-02 • LORONG KOS",
+        "timecode": "02:00:13",
+        "note": "Ketukan Terdeteksi"
+      }
+    },
+    {
+      "id": "h2",
+      "start": 2.8,
+      "end": 5.42,
+      "chapter": "Tinggal Sendirian",
+      "world": "horor_kosan",
+      "atmosphere": "fog,glitch",
+      "cameraEffect": "camera_shake,lightning",
+      "lead": "wanita_horor",
+      "support": "bayangan",
+      "pose": "shiver",
+      "expression": "shocked",
+      "supportPose": "jump_scare",
+      "sfx": "stinger",
+      "broll": { "type": "none" }
+    }
+  ]
+}

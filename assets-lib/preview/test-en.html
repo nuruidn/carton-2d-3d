@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>English QA Frame — 9:16</title>
+  <style>body{margin:0;background:#000}</style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920" style="display:none"></canvas>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { createRenderer, createComposer, applyMood } from '../world/lighting.js';
+import { createLocation } from '../world/locations/locations.js';
+import { createProp } from '../world/props/props.js';
+import { CharacterBillboard } from '../world/billboard.js';
+import { drawCaption } from '../world/caption.js';
+
+const W = 1080, H = 1920;
+const gl = document.getElementById('gl'), out = document.getElementById('out');
+const ctx = out.getContext('2d');
+const renderer = createRenderer(gl, W, H);
+const scene = new THREE.Scene();
+const loc = createLocation('jalanan_hutan_malam', { lang: 'en' });
+scene.add(loc.group);
+const env = applyMood(scene, 'horor', { shadowSize: 2048 });
+renderer.toneMappingExposure = env.exposure;
+
+const board = createProp('papan_bukti', { position: [1.35, 0, -2.6], rotationY: -0.35, scale: 1.05, lang: 'en' });
+scene.add(board);
+
+const det = new CharacterBillboard('detektif', { height: 2.25, facing: 1, tint: 0xC6D8E4, rimLight: 'rgba(150,210,255,0.55)' });
+det.setPosition(-1.05, 0, -0.4);
+const smile = new CharacterBillboard('sosok_senyum', { height: 2.55, facing: -1, tint: 0xD2D8E0, rimLight: 'rgba(255,90,90,0.5)' });
+smile.setPosition(0.75, 0, -3.4);
+scene.add(det.group, smile.group);
+
+const camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 180);
+camera.position.set(0.1, 2.15, 6.2);
+camera.lookAt(0, 1.5, -2.5);
+
+loc.animate(0.8);
+det.update(0.8, camera, { clip: 'scared', expr: 'teror' });
+smile.update(0.8, camera, { clip: 'peek' });
+
+const { composer } = createComposer(renderer, scene, camera, { strength: 0.45, radius: 0.45, threshold: 0.96 });
+composer.render();
+
+ctx.drawImage(gl, 0, 0, W, H);
+drawCaption(ctx, W, H, [{ start: 0, end: 2, text: "Don't look back!" }], 0.4);
+
+window.enFrame = () => out.toDataURL('image/png');
+window.ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,1594 @@
+{
+  "title": "3 Aturan Kosan Angker (Jam 02.17)",
+  "lang": "id",
+  "ratio": "9:16",
+  "fps": 30,
+  "duration": 56.363,
+  "music": {
+    "id": "horor_indo_tegang",
+    "volume": 0.22
+  },
+  "shots": [
+    {
+      "start": 0,
+      "end": 2.7,
+      "location": "kamar_mandi_tua",
+      "mood": "horor",
+      "transition": "whip",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.3,
+            1.9,
+            2.2
+          ],
+          "target": [
+            -1.2,
+            1,
+            -2.4
+          ]
+        },
+        "to": {
+          "pos": [
+            -0.85,
+            1.65,
+            0.4
+          ],
+          "target": [
+            -1.55,
+            0.85,
+            -2.5
+          ]
+        }
+      },
+      "vfx": [
+        {
+          "id": "kabut_tanah",
+          "at": 0,
+          "pos": [
+            0,
+            0.05,
+            -2
+          ],
+          "scale": 1.15
+        }
+      ],
+      "sfx": [
+        {
+          "id": "air_menetes",
+          "at": 0.05,
+          "vol": 0.85,
+          "pan": -0.35
+        },
+        {
+          "id": "sub_drop_tegang",
+          "at": 0.1,
+          "vol": 0.72
+        }
+      ]
+    },
+    {
+      "start": 2.7,
+      "end": 4.6,
+      "location": "kamar_mandi_tua",
+      "mood": "horor",
+      "transition": "fade",
+      "camera": {
+        "from": {
+          "pos": [
+            0.3,
+            1.8,
+            1.2
+          ],
+          "target": [
+            1.3,
+            1.22,
+            -2.9
+          ]
+        },
+        "to": {
+          "pos": [
+            0.85,
+            1.75,
+            -0.2
+          ],
+          "target": [
+            1.4,
+            1.2,
+            -2.9
+          ]
+        },
+        "shake": {
+          "at": 0.9,
+          "amp": 0.08,
+          "decay": 6
+        }
+      },
+      "characters": [
+        {
+          "id": "kuntilanak_merah",
+          "pos": [
+            1.15,
+            0.15,
+            -2.5
+          ],
+          "facing": -1,
+          "rim": "rgba(255,95,95,0.7)",
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "peek",
+              "expr": "seram"
+            },
+            {
+              "at": 1,
+              "clip": "twitch",
+              "expr": "menyeringai"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "aura_gelap",
+          "at": 0.2,
+          "pos": [
+            1.15,
+            0.9,
+            -2.5
+          ],
+          "scale": 0.95
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "at": 0,
+          "vol": 0.65
+        },
+        {
+          "id": "riser_horor",
+          "at": 0.05,
+          "vol": 0.65
+        },
+        {
+          "id": "cekikikan_kunti",
+          "at": 0.75,
+          "vol": 0.78,
+          "pan": 0.45
+        }
+      ]
+    },
+    {
+      "start": 4.6,
+      "end": 8.5,
+      "location": "kosan_malam",
+      "mood": "malam",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            0.35,
+            1.9,
+            3.6
+          ],
+          "target": [
+            -0.05,
+            1.07,
+            -2.5
+          ]
+        },
+        "to": {
+          "pos": [
+            0.1,
+            1.8,
+            2.2
+          ],
+          "target": [
+            0,
+            1.07,
+            -2.5
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "papan_nama",
+          "pos": [
+            1.4,
+            0,
+            -2.2
+          ],
+          "rotationY": -0.45,
+          "scale": 0.85,
+          "opts": {
+            "text": "KOS PUTRA\nKAMAR 07",
+            "bg": "#1F2A38",
+            "fg": "#FFD54F"
+          }
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.65,
+            0,
+            1
+          ],
+          "to": [
+            -0.45,
+            0,
+            -1.6
+          ],
+          "moveEnd": 3.4,
+          "facing": 1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "walk",
+              "expr": "senang"
+            },
+            {
+              "at": 3.2,
+              "clip": "idle",
+              "expr": "netral"
+            }
+          ]
+        },
+        {
+          "id": "satpam_komplek",
+          "speaker": "satpam",
+          "pos": [
+            0.55,
+            0,
+            -2.3
+          ],
+          "facing": -1,
+          "clip": "flashlightScan",
+          "expr": "netral"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "at": 0,
+          "vol": 0.55
+        },
+        {
+          "id": "langkah",
+          "at": 0.15,
+          "repeat": 6,
+          "every": 0.42,
+          "vol": 0.55,
+          "pan": -0.25
+        },
+        {
+          "id": "jangkrik",
+          "at": 0.2,
+          "vol": 0.45,
+          "pan": 0.4
+        },
+        {
+          "id": "angin_malam",
+          "at": 1,
+          "vol": 0.45
+        }
+      ]
+    },
+    {
+      "start": 8.5,
+      "end": 11.4,
+      "location": "kosan_malam",
+      "mood": "malam",
+      "transition": "whip",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.1,
+            1.85,
+            2
+          ],
+          "target": [
+            0,
+            1.07,
+            -1.9
+          ]
+        },
+        "to": {
+          "pos": [
+            0.05,
+            1.78,
+            1.4
+          ],
+          "target": [
+            0.05,
+            1.07,
+            -1.9
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.52,
+            0,
+            -1.55
+          ],
+          "facing": 1,
+          "clip": "idle",
+          "expr": "cemas"
+        },
+        {
+          "id": "satpam_komplek",
+          "speaker": "satpam",
+          "pos": [
+            0.52,
+            0,
+            -2.15
+          ],
+          "facing": -1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "point",
+              "expr": "marah"
+            },
+            {
+              "at": 1.6,
+              "clip": "talk",
+              "expr": "seram"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "at": 0,
+          "vol": 0.6
+        },
+        {
+          "id": "kentongan_malam",
+          "at": 0.15,
+          "vol": 0.62,
+          "pan": 0.4
+        }
+      ]
+    },
+    {
+      "start": 11.4,
+      "end": 14,
+      "location": "kosan_malam",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            0.2,
+            1.75,
+            0.55
+          ],
+          "target": [
+            0.52,
+            1.14,
+            -2.15
+          ]
+        },
+        "to": {
+          "pos": [
+            0.35,
+            1.7,
+            -0.05
+          ],
+          "target": [
+            0.52,
+            1.18,
+            -2.15
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.75,
+            0,
+            -1.4
+          ],
+          "facing": 1,
+          "clip": "idle",
+          "expr": "cemas"
+        },
+        {
+          "id": "satpam_komplek",
+          "speaker": "satpam",
+          "pos": [
+            0.52,
+            0,
+            -2.15
+          ],
+          "facing": -1,
+          "clip": "talk",
+          "expr": "seram",
+          "rim": "rgba(255,215,140,0.45)"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "bisikan",
+          "at": 0.3,
+          "vol": 0.82,
+          "pan": 0.35
+        },
+        {
+          "id": "riser_horor",
+          "at": 0.6,
+          "vol": 0.55
+        }
+      ]
+    },
+    {
+      "start": 14,
+      "end": 18.55,
+      "location": "kosan_malam",
+      "mood": "malam",
+      "transition": "fade",
+      "camera": {
+        "from": {
+          "pos": [
+            0.15,
+            1.85,
+            2
+          ],
+          "target": [
+            0,
+            1.1,
+            -1.9
+          ]
+        },
+        "to": {
+          "pos": [
+            -0.1,
+            1.78,
+            1.35
+          ],
+          "target": [
+            0,
+            1.1,
+            -1.9
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.52,
+            0,
+            -1.55
+          ],
+          "facing": 1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "talk",
+              "expr": "cemas"
+            },
+            {
+              "at": 1.9,
+              "clip": "scared",
+              "expr": "kaget"
+            }
+          ]
+        },
+        {
+          "id": "satpam_komplek",
+          "speaker": "satpam",
+          "pos": [
+            0.52,
+            0,
+            -2.15
+          ],
+          "facing": -1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "handsHips",
+              "expr": "marah"
+            },
+            {
+              "at": 1.9,
+              "clip": "menace",
+              "expr": "marah"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "ikon",
+          "at": 0.1,
+          "until": 1.8,
+          "pos": [
+            -0.52,
+            2.38,
+            -1.55
+          ],
+          "scale": 0.52,
+          "opts": {
+            "kind": "question"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "id": "pop",
+          "at": 0.1,
+          "vol": 0.68,
+          "pan": -0.35
+        },
+        {
+          "id": "sub_drop_tegang",
+          "at": 1.9,
+          "vol": 0.78
+        },
+        {
+          "id": "whoosh",
+          "at": 4.35,
+          "vol": 0.65
+        }
+      ]
+    },
+    {
+      "start": 18.55,
+      "end": 21.65,
+      "location": "kamar_kos",
+      "mood": "horor",
+      "transition": "whip",
+      "camera": {
+        "from": {
+          "pos": [
+            0.05,
+            2,
+            3.4
+          ],
+          "target": [
+            0.1,
+            1.07,
+            -2.6
+          ]
+        },
+        "to": {
+          "pos": [
+            0.25,
+            1.9,
+            2.6
+          ],
+          "target": [
+            0.25,
+            1.07,
+            -2.8
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "jam_bandul",
+          "pos": [
+            -1.5,
+            0,
+            -3.5
+          ],
+          "rotationY": 0.2,
+          "scale": 0.95
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.35,
+            0,
+            -1.1
+          ],
+          "facing": 1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "sneak",
+              "expr": "cemas"
+            },
+            {
+              "at": 1.8,
+              "clip": "scared",
+              "expr": "kaget"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "id": "suara_kipas_kos",
+          "at": 0.05,
+          "dur": 1.4,
+          "vol": 0.58,
+          "pan": -0.4
+        },
+        {
+          "id": "jam_berdetak",
+          "at": 0.3,
+          "repeat": 4,
+          "every": 0.65,
+          "vol": 0.75,
+          "pan": -0.45
+        }
+      ]
+    },
+    {
+      "start": 21.65,
+      "end": 25.3,
+      "location": "kamar_kos",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.05,
+            1.9,
+            2.85
+          ],
+          "target": [
+            0.08,
+            1.07,
+            -1.9
+          ]
+        },
+        "to": {
+          "pos": [
+            0.05,
+            1.8,
+            2.15
+          ],
+          "target": [
+            0.12,
+            1.1,
+            -2
+          ]
+        },
+        "shake": {
+          "at": 1.5,
+          "amp": 0.2,
+          "decay": 7
+        }
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.55,
+            0,
+            -0.75
+          ],
+          "facing": 1,
+          "clip": "scared",
+          "expr": "teror"
+        },
+        {
+          "id": "pocong",
+          "speaker": "pocong",
+          "pos": [
+            0.9,
+            0,
+            -2.6
+          ],
+          "to": [
+            0.6,
+            0,
+            -1.9
+          ],
+          "moveStart": 1.2,
+          "moveEnd": 3.5,
+          "facing": -1,
+          "rim": "rgba(180,235,255,0.75)",
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "peek",
+              "expr": "seram"
+            },
+            {
+              "at": 1.4,
+              "clip": "twitch",
+              "expr": "seram"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "aura_gelap",
+          "at": 1.1,
+          "pos": [
+            0.75,
+            0.9,
+            -2.1
+          ],
+          "scale": 1
+        },
+        {
+          "id": "ikon",
+          "at": 1.5,
+          "pos": [
+            -0.55,
+            2.38,
+            -0.75
+          ],
+          "scale": 0.55,
+          "opts": {
+            "kind": "exclaim"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "id": "pintu_berderit",
+          "at": 0.05,
+          "vol": 0.88,
+          "pan": 0.45
+        },
+        {
+          "id": "jumpscare",
+          "at": 1.48,
+          "vol": 0.9,
+          "pan": 0.25
+        },
+        {
+          "id": "stinger_gamelan",
+          "at": 1.55,
+          "vol": 0.78
+        }
+      ]
+    },
+    {
+      "start": 25.3,
+      "end": 28.15,
+      "location": "kamar_kos",
+      "mood": "horor",
+      "transition": "whip",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.05,
+            1.8,
+            2.55
+          ],
+          "target": [
+            0.05,
+            1.07,
+            -1.4
+          ]
+        },
+        "to": {
+          "pos": [
+            0.05,
+            1.74,
+            1.95
+          ],
+          "target": [
+            0.08,
+            1.1,
+            -1.5
+          ]
+        },
+        "roll": 0.045
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.5,
+            0,
+            -0.7
+          ],
+          "facing": 1,
+          "clip": "scared",
+          "expr": "teror"
+        },
+        {
+          "id": "pocong",
+          "speaker": "pocong",
+          "pos": [
+            0.58,
+            0,
+            -1.75
+          ],
+          "to": [
+            0.45,
+            0,
+            -1.4
+          ],
+          "facing": -1,
+          "rim": "rgba(180,235,255,0.8)",
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "menace",
+              "expr": "seram"
+            },
+            {
+              "at": 1.4,
+              "clip": "hop",
+              "expr": "menyeringai"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "at": 0,
+          "vol": 0.62
+        },
+        {
+          "id": "lompatan_pocong",
+          "at": 1.1,
+          "vol": 0.88,
+          "pan": 0.4
+        },
+        {
+          "id": "napas_dibelakang",
+          "at": 1.65,
+          "vol": 0.82,
+          "pan": 0.3
+        }
+      ]
+    },
+    {
+      "start": 28.15,
+      "end": 32.75,
+      "location": "kamar_mandi_tua",
+      "mood": "horor",
+      "transition": "flash",
+      "camera": {
+        "from": {
+          "pos": [
+            0.25,
+            1.85,
+            2.9
+          ],
+          "target": [
+            -0.15,
+            1.02,
+            -1.6
+          ]
+        },
+        "to": {
+          "pos": [
+            -0.1,
+            1.78,
+            1.8
+          ],
+          "target": [
+            -0.1,
+            1.04,
+            -1.8
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.5,
+            0,
+            0.7
+          ],
+          "to": [
+            -0.15,
+            0,
+            -1.2
+          ],
+          "moveEnd": 2.4,
+          "facing": 1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "run",
+              "expr": "cemas"
+            },
+            {
+              "at": 2.4,
+              "clip": "scared",
+              "expr": "kaget"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "kabut_tanah",
+          "at": 0,
+          "pos": [
+            0,
+            0.05,
+            -1.8
+          ],
+          "scale": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "at": 0,
+          "vol": 0.7
+        },
+        {
+          "id": "langkah",
+          "at": 0.1,
+          "repeat": 6,
+          "every": 0.28,
+          "vol": 0.68,
+          "pan": -0.15
+        },
+        {
+          "id": "air_ciprat",
+          "at": 1.5,
+          "vol": 0.82,
+          "pan": -0.35
+        },
+        {
+          "id": "detak_jantung",
+          "at": 2.3,
+          "repeat": 3,
+          "every": 0.62,
+          "vol": 0.82
+        }
+      ]
+    },
+    {
+      "start": 32.75,
+      "end": 35.85,
+      "location": "kamar_mandi_tua",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            0,
+            1.82,
+            2.05
+          ],
+          "target": [
+            0.1,
+            1.1,
+            -1.6
+          ]
+        },
+        "to": {
+          "pos": [
+            0.12,
+            1.74,
+            1.35
+          ],
+          "target": [
+            0.15,
+            1.14,
+            -1.7
+          ]
+        },
+        "shake": {
+          "at": 1.5,
+          "amp": 0.2,
+          "decay": 7
+        }
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.42,
+            0,
+            -0.95
+          ],
+          "facing": 1,
+          "clip": "scared",
+          "expr": "teror"
+        },
+        {
+          "id": "kuntilanak_merah",
+          "speaker": "kuntilanak",
+          "pos": [
+            0.68,
+            0.15,
+            -2.15
+          ],
+          "to": [
+            0.48,
+            0.15,
+            -1.7
+          ],
+          "moveStart": 1,
+          "facing": -1,
+          "rim": "rgba(255,90,90,0.85)",
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "float",
+              "expr": "seram"
+            },
+            {
+              "at": 1.4,
+              "clip": "twitch",
+              "expr": "menyeringai"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "aura_gelap",
+          "at": 0.8,
+          "pos": [
+            0.55,
+            0.9,
+            -1.9
+          ],
+          "scale": 1.05
+        },
+        {
+          "id": "ikon",
+          "at": 1.45,
+          "pos": [
+            -0.42,
+            2.32,
+            -0.95
+          ],
+          "scale": 0.55,
+          "opts": {
+            "kind": "exclaim"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "id": "riser_horor",
+          "at": 0.1,
+          "vol": 0.72
+        },
+        {
+          "id": "jumpscare",
+          "at": 1.42,
+          "vol": 0.92,
+          "pan": 0.35
+        },
+        {
+          "id": "cekikikan_kunti",
+          "at": 1.7,
+          "vol": 0.85,
+          "pan": 0.45
+        }
+      ]
+    },
+    {
+      "start": 35.85,
+      "end": 39.65,
+      "location": "kamar_mandi_tua",
+      "mood": "horor",
+      "transition": "whip",
+      "camera": {
+        "from": {
+          "pos": [
+            -0.05,
+            1.76,
+            1.85
+          ],
+          "target": [
+            0.08,
+            1.12,
+            -1.45
+          ]
+        },
+        "to": {
+          "pos": [
+            0.08,
+            1.7,
+            1.35
+          ],
+          "target": [
+            0.1,
+            1.14,
+            -1.45
+          ]
+        },
+        "roll": -0.04
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.4,
+            0,
+            -0.95
+          ],
+          "facing": 1,
+          "clip": "scared",
+          "expr": "teror"
+        },
+        {
+          "id": "kuntilanak_merah",
+          "speaker": "kuntilanak",
+          "pos": [
+            0.52,
+            0.16,
+            -1.75
+          ],
+          "to": [
+            0.38,
+            0.16,
+            -1.45
+          ],
+          "facing": -1,
+          "rim": "rgba(255,95,95,0.9)",
+          "clip": "menace",
+          "expr": "menyeringai"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "kaca_pecah",
+          "at": 0.35,
+          "vol": 0.7,
+          "pan": 0.2
+        },
+        {
+          "id": "lampu_kedip_buzz",
+          "at": 1.3,
+          "vol": 0.58
+        },
+        {
+          "id": "whoosh",
+          "at": 3.55,
+          "vol": 0.68
+        }
+      ]
+    },
+    {
+      "start": 39.65,
+      "end": 44.15,
+      "location": "kosan_malam",
+      "mood": "horor",
+      "transition": "whip",
+      "camera": {
+        "from": {
+          "pos": [
+            0.15,
+            1.85,
+            3.2
+          ],
+          "target": [
+            -0.05,
+            1.07,
+            -2.2
+          ]
+        },
+        "to": {
+          "pos": [
+            0,
+            1.75,
+            1.7
+          ],
+          "target": [
+            -0.05,
+            1.07,
+            -2.4
+          ]
+        },
+        "shake": {
+          "at": 2.2,
+          "amp": 0.16,
+          "decay": 7
+        }
+      },
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            0.38,
+            0,
+            0.85
+          ],
+          "to": [
+            0.25,
+            0,
+            -1.1
+          ],
+          "moveEnd": 2.2,
+          "facing": -1,
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "run",
+              "expr": "teror"
+            },
+            {
+              "at": 2.2,
+              "clip": "scared",
+              "expr": "teror"
+            }
+          ]
+        },
+        {
+          "id": "pocong",
+          "speaker": "pocong",
+          "pos": [
+            -0.45,
+            0,
+            -4.6
+          ],
+          "to": [
+            -0.34,
+            0,
+            -2.15
+          ],
+          "moveStart": 0.6,
+          "moveEnd": 3.8,
+          "facing": 1,
+          "rim": "rgba(180,235,255,0.8)",
+          "clip": "hop",
+          "expr": "seram"
+        }
+      ],
+      "vfx": [
+        {
+          "id": "kabut_tanah",
+          "at": 0,
+          "pos": [
+            0,
+            0.05,
+            -2.5
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "id": "langkah",
+          "at": 0.1,
+          "repeat": 6,
+          "every": 0.27,
+          "vol": 0.72,
+          "pan": 0.2
+        },
+        {
+          "id": "lompatan_pocong",
+          "at": 1.5,
+          "vol": 0.92,
+          "pan": -0.3
+        },
+        {
+          "id": "sub_drop_tegang",
+          "at": 2.6,
+          "vol": 0.82
+        }
+      ]
+    },
+    {
+      "start": 44.15,
+      "end": 48.55,
+      "location": "pos_ronda",
+      "mood": "horor",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "pos": [
+            0.25,
+            2.05,
+            4.7
+          ],
+          "target": [
+            0.05,
+            1.2,
+            -1.4
+          ]
+        },
+        "to": {
+          "pos": [
+            0,
+            1.88,
+            3.5
+          ],
+          "target": [
+            0.05,
+            1.17,
+            -1.3
+          ]
+        }
+      },
+      "props": [
+        {
+          "id": "sesajen",
+          "pos": [
+            0.2,
+            0.65,
+            -3.1
+          ],
+          "scale": 1
+        },
+        {
+          "id": "pohon_kamboja",
+          "pos": [
+            -3.4,
+            0,
+            -2
+          ],
+          "scale": 1.15
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.65,
+            0,
+            -0.25
+          ],
+          "facing": 1,
+          "clip": "scared",
+          "expr": "teror"
+        },
+        {
+          "id": "pocong",
+          "speaker": "pocong",
+          "pos": [
+            0.85,
+            0,
+            -0.8
+          ],
+          "to": [
+            0.68,
+            0,
+            -0.45
+          ],
+          "facing": -1,
+          "rim": "rgba(180,235,255,0.75)",
+          "clip": "hop",
+          "expr": "seram"
+        },
+        {
+          "id": "kuntilanak_merah",
+          "speaker": "kuntilanak",
+          "pos": [
+            0,
+            0.65,
+            -2.2
+          ],
+          "to": [
+            0,
+            0.18,
+            -1.2
+          ],
+          "moveStart": 1.2,
+          "moveEnd": 4.2,
+          "facing": -1,
+          "rim": "rgba(255,90,90,0.85)",
+          "clip": "float",
+          "expr": "menyeringai"
+        }
+      ],
+      "vfx": [
+        {
+          "id": "aura_gelap",
+          "at": 1.2,
+          "pos": [
+            0,
+            1,
+            -1.5
+          ],
+          "scale": 1.05
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "at": 0,
+          "vol": 0.68
+        },
+        {
+          "id": "gong_mistis",
+          "at": 0.25,
+          "vol": 0.82
+        },
+        {
+          "id": "angin_malam",
+          "at": 1.4,
+          "vol": 0.52
+        },
+        {
+          "id": "lompatan_pocong",
+          "at": 2,
+          "vol": 0.76,
+          "pan": 0.5
+        }
+      ]
+    },
+    {
+      "start": 48.55,
+      "end": 56.363,
+      "location": "pos_ronda",
+      "mood": "horor",
+      "transition": "fade",
+      "camera": {
+        "from": {
+          "pos": [
+            0,
+            1.88,
+            3.7
+          ],
+          "target": [
+            0.05,
+            1.17,
+            -1.2
+          ]
+        },
+        "to": {
+          "pos": [
+            0.02,
+            1.76,
+            2.65
+          ],
+          "target": [
+            0.05,
+            1.17,
+            -1.1
+          ]
+        },
+        "roll": 0.03,
+        "shake": {
+          "at": 6.4,
+          "amp": 0.15,
+          "decay": 6
+        }
+      },
+      "props": [
+        {
+          "id": "sesajen",
+          "pos": [
+            0.2,
+            0.65,
+            -3.1
+          ],
+          "scale": 1
+        }
+      ],
+      "characters": [
+        {
+          "id": "anak_kos",
+          "speaker": "raka",
+          "pos": [
+            -0.65,
+            0,
+            -0.25
+          ],
+          "facing": 1,
+          "clip": "scared",
+          "expr": "teror"
+        },
+        {
+          "id": "pocong",
+          "speaker": "pocong",
+          "pos": [
+            0.68,
+            0,
+            -0.45
+          ],
+          "facing": -1,
+          "rim": "rgba(180,235,255,0.75)",
+          "clip": "menace",
+          "expr": "seram"
+        },
+        {
+          "id": "kuntilanak_merah",
+          "speaker": "kuntilanak",
+          "pos": [
+            0,
+            0.18,
+            -1.2
+          ],
+          "to": [
+            0,
+            0.18,
+            -0.65
+          ],
+          "moveStart": 2.5,
+          "moveEnd": 7,
+          "facing": -1,
+          "rim": "rgba(255,90,90,0.9)",
+          "timeline": [
+            {
+              "at": 0,
+              "clip": "float",
+              "expr": "menyeringai"
+            },
+            {
+              "at": 3.5,
+              "clip": "menace",
+              "expr": "menyeringai"
+            },
+            {
+              "at": 6.4,
+              "clip": "twitch",
+              "expr": "seram"
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "id": "aura_gelap",
+          "at": 0,
+          "pos": [
+            0,
+            1,
+            -0.9
+          ],
+          "scale": 1.1
+        },
+        {
+          "id": "kabut_tanah",
+          "at": 0,
+          "pos": [
+            0,
+            0.05,
+            -1
+          ],
+          "scale": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "id": "bisikan_banyak",
+          "at": 0.25,
+          "vol": 0.78,
+          "pan": -0.25
+        },
+        {
+          "id": "napas_dibelakang",
+          "at": 3,
+          "vol": 0.82,
+          "pan": 0.15
+        },
+        {
+          "id": "detak_jantung",
+          "at": 4.1,
+          "repeat": 3,
+          "every": 0.65,
+          "vol": 0.75
+        },
+        {
+          "id": "stinger_gamelan",
+          "at": 6.35,
+          "vol": 0.9
+        },
+        {
+          "id": "sub_drop_tegang",
+          "at": 6.55,
+          "vol": 0.88
+        }
+      ]
+    }
+  ]
+}

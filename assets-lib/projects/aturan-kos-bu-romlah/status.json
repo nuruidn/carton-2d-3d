@@ -1,0 +1,52 @@
+{
+  "state": "done",
+  "mode": "video",
+  "percent": 100,
+  "frame": 1716,
+  "total": 1716,
+  "startedAt": 1796447629514,
+  "finishedAt": 1796448026227,
+  "error": null,
+  "message": "Video selesai",
+  "pid": null,
+  "history": [
+    {
+      "mode": "storyboard",
+      "at": 1796447489242,
+      "seconds": 28
+    },
+    {
+      "mode": "storyboard",
+      "at": 1796447530922,
+      "seconds": 24
+    },
+    {
+      "mode": "storyboard",
+      "at": 1796447578608,
+      "seconds": 29
+    },
+    {
+      "mode": "storyboard",
+      "at": 1796447618166,
+      "seconds": 32
+    },
+    {
+      "mode": "video",
+      "at": 1796448026227,
+      "seconds": 397,
+      "sizeMB": 25.97
+    }
+  ],
+  "etaSeconds": 0,
+  "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "vcodec": "h264",
+    "acodec": "aac",
+    "duration": 57.140204,
+    "sizeMB": 25.97,
+    "hasAudio": true,
+    "hasVO": true
+  }
+}

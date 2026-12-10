@@ -1,0 +1,192 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>World, Props & VFX Contact Sheets (Indonesia & Luar Negeri)</title>
+  <style>body{margin:0;background:#161920}</style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<canvas id="gl" width="512" height="360"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { createRenderer, createComposer, applyMood } from '../world/lighting.js';
+import { createLocation, LOCATION_DEFS, LOCATION_IDS, LOCATION_IDS_INDO, LOCATION_IDS_LUAR } from '../world/locations/locations.js';
+import { createProp, PROP_DEFS, PROP_IDS, PROP_IDS_INDO, PROP_IDS_LUAR } from '../world/props/props.js';
+import { createVFX, VFX_DEFS, VFX_IDS } from '../world/vfx/vfx.js';
+
+const glCanvas = document.getElementById('gl');
+
+function disposeScene(scene) {
+  scene.traverse((o) => {
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) {
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      mats.forEach((m) => { if (m.map) m.map.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); });
+    }
+  });
+}
+
+function renderLocationList(ids, title, titleColor = '#FFCF5A') {
+  const TW = 440, TH = 275, cols = 4, rows = Math.ceil(ids.length / cols);
+  glCanvas.width = TW; glCanvas.height = TH;
+  const renderer = createRenderer(glCanvas, TW, TH);
+
+  const out = document.createElement('canvas');
+  out.width = cols * TW; out.height = rows * (TH + 44) + 52;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = '#181C24'; ctx.fillRect(0, 0, out.width, out.height);
+  ctx.fillStyle = titleColor; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(title, 18, 36);
+
+  ids.forEach((id, idx) => {
+    const r = Math.floor(idx / cols), c = idx % cols;
+    const x0 = c * TW, y0 = 52 + r * (TH + 44);
+    const scene = new THREE.Scene();
+    const loc = createLocation(id);
+    scene.add(loc.group);
+    const env = applyMood(scene, loc.mood, { shadowSize: 1024 });
+    renderer.toneMappingExposure = env.exposure;
+
+    const cam = new THREE.PerspectiveCamera(48, TW / TH, 0.1, 180);
+    cam.position.set(...loc.camera.pos);
+    cam.lookAt(...loc.camera.target);
+    loc.animate(0.9);
+    env.animate(0.9);
+
+    const { composer } = createComposer(renderer, scene, cam, { strength: env.bloom, threshold: 0.85, radius: 0.4 });
+    composer.render();
+
+    ctx.drawImage(glCanvas, x0 + 4, y0 + 4, TW - 8, TH - 8);
+    ctx.fillStyle = '#242934'; ctx.fillRect(x0 + 4, y0 + TH - 4, TW - 8, 40);
+    const def = LOCATION_DEFS[id];
+    ctx.fillStyle = def.pack === 'umum' ? '#7CE0FF' : '#FF8A80';
+    ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(`${idx + 1}. ${def.name}`, x0 + 12, y0 + TH + 22);
+    ctx.fillStyle = '#9BA7B8'; ctx.font = '12px monospace'; ctx.textAlign = 'right';
+    ctx.fillText(`${id} [${loc.mood}]`, x0 + TW - 12, y0 + TH + 22);
+
+    composer.dispose();
+    disposeScene(scene);
+  });
+  renderer.dispose();
+  return out.toDataURL('image/png');
+}
+
+function renderPropList(ids, title, titleColor = '#FFCF5A', cols = 6) {
+  const TW = 260, TH = 230, rows = Math.ceil(ids.length / cols);
+  glCanvas.width = TW; glCanvas.height = TH;
+  const renderer = createRenderer(glCanvas, TW, TH);
+
+  const out = document.createElement('canvas');
+  out.width = cols * TW; out.height = rows * (TH + 38) + 52;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = '#181C24'; ctx.fillRect(0, 0, out.width, out.height);
+  ctx.fillStyle = titleColor; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(title, 18, 36);
+
+  ids.forEach((id, idx) => {
+    const r = Math.floor(idx / cols), c = idx % cols;
+    const x0 = c * TW, y0 = 52 + r * (TH + 38);
+    const def = PROP_DEFS[id];
+    const isHoror = def.pack === 'horor';
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(isHoror ? '#1B1E28' : '#293241');
+
+    const floor = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.6, 2.7, 0.12, 24),
+      new THREE.MeshStandardMaterial({ color: isHoror ? 0x262B36 : 0x3D495C, roughness: 0.88 })
+    );
+    floor.position.y = -0.06; floor.receiveShadow = true; scene.add(floor);
+
+    scene.add(new THREE.HemisphereLight(isHoror ? 0xA8C2E8 : 0xD8EBFF, 0x262C36, isHoror ? 1.15 : 1.2));
+    const key = new THREE.DirectionalLight(0xFFF6E8, isHoror ? 1.9 : 2.1);
+    key.position.set(4, 7, 5); key.castShadow = true;
+    key.shadow.mapSize.set(512, 512);
+    key.shadow.camera.left = -4; key.shadow.camera.right = 4;
+    key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
+    scene.add(key);
+
+    const prop = createProp(id);
+    if (prop.userData.animate) prop.userData.animate(0.75);
+    scene.add(prop);
+
+    const box = new THREE.Box3().setFromObject(prop);
+    const sz = box.getSize(new THREE.Vector3());
+    const ctr = box.getCenter(new THREE.Vector3());
+    const rad = Math.max(sz.x, sz.y, sz.z, 0.9);
+    const cam = new THREE.PerspectiveCamera(40, TW / TH, 0.05, 50);
+    cam.position.set(ctr.x + rad * 1.15, ctr.y + rad * 0.65, ctr.z + rad * 1.75);
+    cam.lookAt(ctr.x, ctr.y * 0.92, ctr.z);
+
+    const { composer } = createComposer(renderer, scene, cam, { strength: 0.35, threshold: 0.88, radius: 0.35 });
+    composer.render();
+
+    ctx.drawImage(glCanvas, x0 + 4, y0 + 4, TW - 8, TH - 8);
+    ctx.fillStyle = '#222732'; ctx.fillRect(x0 + 4, y0 + TH - 4, TW - 8, 34);
+    ctx.fillStyle = isHoror ? '#FF9E80' : '#80E5FF';
+    ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`${idx + 1}. ${def.name}`, x0 + TW / 2, y0 + TH + 19);
+
+    composer.dispose();
+    disposeScene(scene);
+  });
+  renderer.dispose();
+  return out.toDataURL('image/png');
+}
+
+window.sheetLocationsIndo = () => renderLocationList(LOCATION_IDS_INDO, `LOKASI TKP INDONESIA (${LOCATION_IDS_INDO.length} Lokasi)`, '#69F0AE');
+window.sheetLocationsLuar = () => renderLocationList(LOCATION_IDS_LUAR, `LOKASI TKP LUAR NEGERI (${LOCATION_IDS_LUAR.length} Lokasi)`, '#80E5FF');
+window.sheetLocations = () => renderLocationList(LOCATION_IDS, `SEMUA LOKASI 3D (${LOCATION_IDS.length} Lokasi: Indonesia + Luar Negeri)`, '#FFCF5A');
+
+window.sheetPropsIndo = () => renderPropList(PROP_IDS_INDO, `PROPERTI TKP INDONESIA (${PROP_IDS_INDO.length} Properti)`, '#69F0AE', 6);
+window.sheetPropsLuar = () => renderPropList(PROP_IDS_LUAR, `PROPERTI TKP LUAR NEGERI (${PROP_IDS_LUAR.length} Properti)`, '#80E5FF', 7);
+window.sheetProps = () => renderPropList(PROP_IDS, `SEMUA PROPERTI 3D (${PROP_IDS.length} Properti)`, '#FFCF5A', 7);
+
+window.sheetVFX = () => {
+  const TW = 360, TH = 290, cols = 5, rows = Math.ceil(VFX_IDS.length / cols);
+  glCanvas.width = TW; glCanvas.height = TH;
+  const renderer = createRenderer(glCanvas, TW, TH);
+  const out = document.createElement('canvas');
+  out.width = cols * TW; out.height = rows * (TH + 40) + 52;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = '#12151C'; ctx.fillRect(0, 0, out.width, out.height);
+  ctx.fillStyle = '#FFCF5A'; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(`${VFX_IDS.length} EFEK VFX 3D DETERMINISTIK (Bloom Aktif)`, 18, 36);
+
+  VFX_IDS.forEach((id, idx) => {
+    const r = Math.floor(idx / cols), c = idx % cols;
+    const x0 = c * TW, y0 = 52 + r * (TH + 40);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#131722');
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshStandardMaterial({ color: 0x202634, roughness: 0.85 }));
+    floor.rotation.x = -Math.PI / 2; scene.add(floor);
+    scene.add(new THREE.HemisphereLight(0x88AAEE, 0x151822, 0.9));
+    const dl = new THREE.DirectionalLight(0xFFFFFF, 1.4); dl.position.set(4, 6, 4); scene.add(dl);
+    const fx = createVFX(id); scene.add(fx.group);
+    fx.update(id === 'ledakan' ? 0.36 : 0.65);
+    const cam = new THREE.PerspectiveCamera(46, TW / TH, 0.1, 50);
+    cam.position.set(0, 1.85, 4.4); cam.lookAt(0, 1.05, 0);
+    const { composer } = createComposer(renderer, scene, cam, { strength: 0.65, threshold: 0.65, radius: 0.5 });
+    composer.render();
+    ctx.drawImage(glCanvas, x0 + 4, y0 + 4, TW - 8, TH - 8);
+    ctx.fillStyle = '#1E2330'; ctx.fillRect(x0 + 4, y0 + TH - 4, TW - 8, 36);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`${idx + 1}. ${VFX_DEFS[id].name} (${id})`, x0 + TW / 2, y0 + TH + 21);
+    composer.dispose(); disposeScene(scene);
+  });
+  renderer.dispose();
+  return out.toDataURL('image/png');
+};
+
+window.ready = true;
+</script>
+</body>
+</html>

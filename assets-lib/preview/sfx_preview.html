@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Pratinjau 84 SFX & 14 Loop Musik — Indonesia & Luar Negeri</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #141821; color: #eef2f7; margin: 0; padding: 28px; }
+    h1 { margin: 0 0 8px; color: #ffcf5a; font-size: 24px; }
+    h2 { margin: 28px 0 12px; font-size: 17px; color: #80e5ff; border-bottom: 1px solid #2b3344; padding-bottom: 6px; }
+    h2.indo { color: #ff5252; }
+    h2.lokal { color: #69f0ae; }
+    h2.luar { color: #ce93d8; }
+    .sub { color: #9aa6ba; margin-bottom: 18px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .card { background: #1e2432; border: 1px solid #2d364a; border-radius: 10px; padding: 12px 14px; }
+    .title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .id { font-family: monospace; font-size: 12px; color: #8c9ab2; margin-bottom: 8px; }
+    audio { width: 100%; height: 34px; }
+  </style>
+</head>
+<body>
+  <h1>Pratinjau Audio — 84 SFX & 14 Loop Musik (Terpisah Indonesia & Luar Negeri)</h1>
+  <div class="sub">Semua audio disintesis mandiri (WAV 44.1kHz 16-bit, 100% bebas lisensi, bebas clipping).</div>
+  <div id="app"></div>
+  <script>
+    const SECTIONS = [
+      {
+        title: '🇮🇩 SFX Lokal Indonesia — Ojol, Kurir, Warkop, Kos, Kampung (8)', cls: 'lokal', base: '../audio/sfx/', loop: false,
+        items: [
+          ['klakson_motor', 'Klakson Motor (Tin-Tin!)'], ['mesin_motor', 'Deru Motor Matic Malam'],
+          ['notif_order_ojol', 'Notif Orderan Ojol Masuk'], ['lakban_paket', 'Sobek Lakban Paket'],
+          ['mangkuk_bakso', 'Denting Mangkuk Bakso'], ['peluit_parkir', 'Peluit Tukang Parkir'],
+          ['suara_kipas_kos', 'Dengung Kipas Kamar Kos'], ['bedug_desa', 'Bedug Desa dari Jauh'],
+        ],
+      },
+      {
+        title: '🇮🇩 SFX Horor Indonesia Tegang (21)', cls: 'indo', base: '../audio/sfx/', loop: false,
+        items: [
+          ['ketukan_pintu_3x', 'Ketukan Pintu 3x Malam'], ['cekikikan_kunti', 'Cekikikan Halus dari Jauh'],
+          ['tokek_malam', 'Suara Tokek Malam'], ['burung_hantu', 'Burung Hantu / Kedasih'],
+          ['sub_drop_tegang', 'Sub-Bass Drop Tegang'], ['riser_horor', 'Riser Ketegangan Horor'],
+          ['suara_seret', 'Suara Seretan di Lantai'], ['lompatan_pocong', 'Hentakan Lompatan Mendekat'],
+          ['suara_kemenyan', 'Desis Bara Kemenyan'], ['suara_panggil_bisik', 'Bisikan Memanggil Dekat'],
+          ['lonceng_mistis', 'Genta / Lonceng Ritual'], ['kayu_berderak', 'Lantai Kayu Berderak'],
+          ['lampu_kedip_buzz', 'Dengung Lampu Berkedip'], ['angin_pohon_pisang', 'Gemerisik Daun Pisang'],
+          ['air_menetes', 'Tetesan Air Ruang Sunyi'], ['jam_bandul_berat', 'Jam Bandul + Lonceng 12'],
+          ['stinger_gamelan', 'Stinger Gamelan Kaget'], ['napas_dibelakang', 'Napas Dingin di Belakang'],
+          ['kentongan_malam', 'Kentongan Pos Ronda'], ['gamelan_hit', 'Dentingan Gamelan Mistis'], ['gong_mistis', 'Gong Ageng Mistis'],
+        ],
+      },
+      {
+        title: '🌍 SFX Horor & Thriller Luar Negeri Menyeramkan (29)', cls: 'luar', base: '../audio/sfx/', loop: false,
+        items: [
+          ['dengung_backrooms', 'Dengung Neon Backrooms'], ['sirine_anomali', 'Sirine Bahaya Anomali'],
+          ['balon_meletus', 'Balon Meletus Kaget'], ['tawa_badut', 'Tawa Badut Horor'],
+          ['derak_gergaji', 'Deru Mesin Gergaji'], ['lonceng_kapal_kabut', 'Lonceng Kapal Hantu'],
+          ['panggilan_911_beep', 'Sinyal Telepon Putus'], ['bisikan_banyak', 'Banyak Bisikan Mengelilingi'],
+          ['jumpscare', 'Jumpscare Stinger'], ['drone', 'Drone Mencekam'], ['detak_jantung', 'Detak Jantung'],
+          ['pintu_berderit', 'Pintu Berderit'], ['angin_malam', 'Angin Malam'], ['jangkrik', 'Jangkrik Malam'],
+          ['guntur', 'Guntur Menggelegar'], ['bisikan', 'Bisikan Misterius'], ['tawa_seram', 'Tawa Seram'],
+          ['sirene_polisi', 'Sirene Polisi'], ['jam_berdetak', 'Jam Berdetak'], ['langkah_berat', 'Langkah Berat'],
+          ['anjing_melolong', 'Lolongan Malam'], ['gagak', 'Burung Gagak'], ['tv_static', 'Statis TV / VHS'],
+          ['radio_walkie', 'Walkie-Talkie Bip'], ['rantai_beradu', 'Rantai Besi'], ['napas_berat', 'Napas Berat Panik'],
+          ['kunci_pintu', 'Kunci Pintu'], ['hujan_deras', 'Hujan Deras'], ['api_berderak', 'Api Berderak'],
+        ],
+      },
+      {
+        title: 'SFX Umum & Komedi (26)', cls: '', base: '../audio/sfx/', loop: false,
+        items: [
+          ['whoosh', 'Whoosh (Transisi)'], ['pop', 'Pop (Ekspresi)'], ['klik', 'Klik Tombol'],
+          ['ledakan', 'Ledakan'], ['palu', 'Palu Kartun'], ['boing', 'Boing (Lompat)'],
+          ['ding', 'Ding (Ide / Berhasil)'], ['sorakan', 'Sorakan Kerumunan'], ['langkah', 'Langkah Kaki'],
+          ['tuas', 'Tuas Ditarik'], ['alarm', 'Alarm Peringatan'], ['glitch', 'Glitch Digital'],
+          ['rise', 'Rise (Naik Tegang)'], ['thud', 'Thud (Benturan)'],
+          ['kamera_shutter', 'Rana Kamera'], ['ketik_keyboard', 'Ketikan Keyboard'], ['telepon_dering', 'Dering Telepon Jadul'],
+          ['kaca_pecah', 'Kaca Pecah'], ['air_ciprat', 'Cipratan Air'], ['mesin_mobil', 'Deru Mesin Mobil'],
+          ['sirine_kapal', 'Klakson Kapal'], ['lonceng_sekolah', 'Bel Sekolah'], ['terompet_gagal', 'Terompet Gagal (Komedi)'],
+          ['coin_sparkle', 'Koin / Hadiah'], ['laser', 'Tembakan Laser'], ['tepuk_tangan', 'Tepuk Tangan'],
+        ],
+      },
+      {
+        title: 'Loop Musik Latar (14 — otomatis ulang)', cls: '', base: '../audio/music/', loop: true,
+        items: [
+          ['santai_lokal', '🇮🇩 Santai Lokal (Ojol / Kos / Harian)'],
+          ['horor_indo_tegang', '🇮🇩 Suspense Horor Desa (Tegang)'],
+          ['ritual_mistis', '🇮🇩 Ritual Mistis Jawa (Kendang + Gong)'],
+          ['horor_nusantara', '🇮🇩 Horor Nusantara (Gamelan Gelap)'],
+          ['horor_anomali_luar', '🌍 Horor Anomali / Backrooms (Dread)'],
+          ['horor_barat', '🌍 Horor Barat (Kotak Musik)'],
+          ['thriller', '🌍 Thriller (Pulsa Tegang)'],
+          ['misteri_detektif', '🌍 Misteri Detektif (Noir)'],
+          ['tegang_kejar', '🌍 Aksi Kejar-kejaran Tegang'],
+          ['lucu', 'Musik Lucu / Santai'], ['petualangan', 'Musik Petualangan'], ['dramatis', 'Musik Dramatis'],
+          ['sci_fi', 'Sci-Fi / Luar Angkasa'], ['sedih_haru', 'Sedih / Haru'],
+        ],
+      },
+    ];
+    const app = document.getElementById('app');
+    SECTIONS.forEach((sec) => {
+      const h = document.createElement('h2'); h.className = sec.cls; h.textContent = sec.title; app.appendChild(h);
+      const grid = document.createElement('div'); grid.className = 'grid';
+      sec.items.forEach(([id, name]) => {
+        const card = document.createElement('div'); card.className = 'card';
+        card.innerHTML = `<div class="title">${name}</div><div class="id">${id}.wav</div><audio controls ${sec.loop ? 'loop' : ''} src="${sec.base}${id}.wav"></audio>`;
+        grid.appendChild(card);
+      });
+      app.appendChild(grid);
+    });
+  </script>
+</body>
+</html>

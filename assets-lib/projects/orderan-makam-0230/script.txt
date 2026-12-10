@@ -1,0 +1,17 @@
+# voice: ojol=Puck
+# voice: tukang_bakso=Orus
+# voice: mbah=Orus
+# voice: pocong=Fenrir
+# voice: kuntilanak=Aoede
+[narrator] Jam setengah tiga pagi, aplikasi ojol Dimas berbunyi dengan ongkir tunai dua ratus ribu rupiah.
+[ojol] Gila, dua ratus ribu? Catatannya cuma: taruh di nisan paling ujung?!
+[narrator] Di warkop sepi, tukang bakso langsung pucat melihat alamat tujuan di layar ponsel itu.
+[tukang_bakso] Mas, jangan diantar! Pemesan nama itu sudah meninggal tiga tahun lalu!
+[ojol] Ah, paling cuma orang iseng, Pak. Saya butuh uangnya!
+[narrator] Namun di jalan desa yang gelap, motor Dimas tiba-tiba berat—lalu pocong melompat mengejar di belakangnya!
+[pocong] Cepat... mana pesananku...
+[narrator] Dimas tancap gas menembus jembatan angker hingga gerbang kuburan. Tiba-tiba penjaga makam menghentikannya.
+[mbah] Nak, balik! Di dalam sudah menunggu!
+[narrator] Terlambat. Bau melati menyengat, dan kuntilanak merah sudah melayang tepat di samping motornya.
+[kuntilanak] Baksonya dingin, Mas... Terima kasih sudah mengantar nyawamu kemari.
+[narrator] Ponsel Dimas berbunyi—"Pesanan Sudah Diambil"—lalu layarnya mati selamanya.
