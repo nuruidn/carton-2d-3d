@@ -1,4 +1,4 @@
-// characters/characters.js — Gabungan + pemisahan rapi karakter Indonesia (46) & Luar Negeri (68) = 114 tokoh (+ alias EN)
+// characters/characters.js — Gabungan + pemisahan rapi karakter Indonesia (46) & Luar Negeri (72) = 118 tokoh (+ alias EN)
 import { CHARACTERS_INDO, PACKS_INDO } from './indonesia.js';
 import { CHARACTERS_LUAR, PACKS_LUAR } from './luar_negeri.js';
 
@@ -53,6 +53,8 @@ export const CHARACTER_ALIASES_EN = {
   man: BASE_CHARS.warga,
   woman: BASE_CHARS.saksi,
   ghost: BASE_CHARS.hantu_sprei,
+  counselor: BASE_CHARS.camp_counselor,
+  nurse: BASE_CHARS.night_nurse,
 };
 
 export const CHARACTERS = {
@@ -67,5 +69,5 @@ export const PACKS = {
 
 export const REGIONS = {
   indonesia: { name: 'Karakter Indonesia (46)', characters: CHARACTERS_INDO, packs: PACKS_INDO },
-  luar_negeri: { name: 'Karakter Luar Negeri (68)', characters: CHARACTERS_LUAR, packs: PACKS_LUAR },
+  luar_negeri: { name: 'Karakter Luar Negeri (72)', characters: CHARACTERS_LUAR, packs: PACKS_LUAR },
 };

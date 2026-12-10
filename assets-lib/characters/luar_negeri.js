@@ -76,10 +76,14 @@ export const CHARACTERS_LUAR = {
   paramedic:          { region: 'luar_negeri', pack: 'umum', name: 'Paramedic', body: 'capsule', color: '#1E88E5', outfit: ['badge', 'belt'], front: ['guardCap', 'surgMask'], idle: 'walk', signature: 'talk', holdR: 'flashlight' },
   motel_clerk:        { region: 'luar_negeri', pack: 'thriller', name: 'Motel Clerk', body: 'capsule', color: '#6D4C41', outfit: ['tie', 'buttons'], front: ['brownHair'], idle: 'idle', signature: 'scared', holdR: 'clipboard' },
   shadow_man:         { region: 'luar_negeri', pack: 'horor_luar', name: 'Shadow Man', body: 'robe', color: '#0A0A0D', outfit: ['suit'], front: ['cowboyHat', 'hoodShadow'], face: 'none', scale: 1.15, idle: 'menace', signature: 'peek' },
+  fbi_director:       { region: 'luar_negeri', pack: 'thriller', name: 'FBI Director', body: 'capsule', color: '#263238', outfit: ['suit', 'tie'], front: ['mustache', 'hackerGlasses'], idle: 'handsHips', signature: 'point', holdR: 'clipboard' },
+  camp_counselor:     { region: 'luar_negeri', pack: 'thriller', name: 'Camp Counselor', body: 'capsule', color: '#D84315', outfit: ['flannel'], front: ['pressCap'], idle: 'wave', signature: 'scared', holdR: 'flashlight' },
+  night_nurse:        { region: 'luar_negeri', pack: 'thriller', name: 'Night Nurse', body: 'capsule', color: '#ECEFF1', outfit: ['labcoat', 'badge'], front: ['bandHair', 'surgMask'], idle: 'walk', signature: 'scared', holdR: 'clipboard' },
+  mothman:            { region: 'luar_negeri', pack: 'horor_luar', name: 'Mothman', body: 'robe', color: '#121318', outfit: ['cape'], front: ['redEyes'], face: 'none', scale: 1.2, idle: 'float', signature: 'menace' },
 };
 
 export const PACKS_LUAR = {
   umum: 'Umum & Profesi Internasional (17)',
-  horor_luar: 'Horor Luar Negeri (27)',
-  thriller: 'Thriller Menyeramkan Luar Negeri (24)',
+  horor_luar: 'Horor Luar Negeri (28)',
+  thriller: 'Thriller Menyeramkan Luar Negeri (27)',
 };

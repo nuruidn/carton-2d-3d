@@ -207,6 +207,13 @@ export const SFX_META = {
   lonceng_kapal_kabut: { pack: 'horor_luar', name: 'Lonceng Kapal Hantu' },
   panggilan_911_beep:  { pack: 'horor_luar', name: 'Sinyal Telepon Putus' },
   bisikan_banyak:      { pack: 'horor_luar', name: 'Banyak Bisikan Mengelilingi' },
+  // +6 SFX Mode Bahasa Inggris (US/UK Thriller & Story)
+  dispatch_radio:      { pack: 'horor_luar', name: 'Dispatch Radio Squelch & Static' },
+  amber_alert:         { pack: 'horor_luar', name: 'Emergency Alert Tone (EAS)' },
+  motion_sensor:       { pack: 'horor_luar', name: 'Motion Sensor Alert Beep' },
+  cabin_door_slam:     { pack: 'horor_luar', name: 'Heavy Cabin Door Slam' },
+  elevator_ding:       { pack: 'horor_luar', name: 'Old Elevator Ding' },
+  police_radio_chatter:{ pack: 'horor_luar', name: 'Police Radio Burst' },
 };
 
 const SFX_GEN = {
@@ -1215,6 +1222,58 @@ const SFX_GEN = {
     for (let i = 0; i < b.length; i++) b[i] = f1[i] * 0.8 + f2[i] * 1.0 + f3[i] * 0.75;
     return normalize(fadeEdges(addReverb(b, 0.62), 0.04, 0.16), 0.78);
   },
+  dispatch_radio() {
+    const b = makeBuf(1.1), rng = mkRng(81);
+    for (let i = 0; i < b.length; i++) {
+      const t = i / SR;
+      const env = (t < 0.14 || t > 0.92) ? 0.9 : 0.25;
+      b[i] = rng() * env;
+    }
+    const bp = biquad(b, 'bp', 1750, 2.2);
+    addTone(bp, 0.02, 0.08, (t) => Math.sin(TAU * 1320 * t) * Math.exp(-t * 18) * 0.4);
+    addTone(bp, 0.94, 0.09, (t) => Math.sin(TAU * 980 * t) * Math.exp(-t * 16) * 0.42);
+    return normalize(fadeEdges(bp, 0.01, 0.04), 0.78);
+  },
+  amber_alert() {
+    const b = makeBuf(1.6);
+    [0.0, 0.55, 1.1].forEach((st) => {
+      addTone(b, st, 0.4, (t) => (Math.sin(TAU * 853 * t) + Math.sin(TAU * 960 * t)) * 0.45);
+    });
+    return normalize(fadeEdges(b, 0.01, 0.04), 0.72);
+  },
+  motion_sensor() {
+    const b = makeBuf(0.95);
+    [0.0, 0.26, 0.52].forEach((st) => {
+      addTone(b, st, 0.14, (t) => Math.sin(TAU * 2450 * t) * Math.exp(-t * 16) * 0.65);
+    });
+    return normalize(fadeEdges(addReverb(b, 0.18), 0.006, 0.03), 0.76);
+  },
+  cabin_door_slam() {
+    const b = makeBuf(0.95), rng = mkRng(84);
+    for (let i = 0; i < b.length; i++) {
+      const t = i / SR;
+      const thump = Math.sin(TAU * (92 * Math.exp(-t * 14) + 36) * t) * Math.exp(-t * 9) * 0.9;
+      const crack = rng() * Math.exp(-t * 28) * 0.65;
+      b[i] = thump + crack;
+    }
+    return normalize(fadeEdges(addReverb(biquad(b, 'lp', 2200, 0.9), 0.32), 0.004, 0.06), 0.84);
+  },
+  elevator_ding() {
+    const b = makeBuf(1.2);
+    addTone(b, 0.02, 1.05, (t) => (Math.sin(TAU * 1046.5 * t) * 0.6 + Math.sin(TAU * 2093 * t) * 0.28) * Math.exp(-t * 3.8));
+    return normalize(fadeEdges(addReverb(b, 0.3), 0.005, 0.08), 0.78);
+  },
+  police_radio_chatter() {
+    const b = makeBuf(1.4), rng = mkRng(86);
+    for (let i = 0; i < b.length; i++) {
+      const t = i / SR;
+      const mod = 0.5 + 0.5 * Math.sin(TAU * 14 * t) * Math.cos(TAU * 6 * t);
+      b[i] = rng() * mod * 0.65;
+    }
+    const bp = biquad(b, 'bp', 1450, 2.5);
+    addTone(bp, 0.01, 0.06, (t) => Math.sin(TAU * 1600 * t) * Math.exp(-t * 20) * 0.35);
+    return normalize(fadeEdges(bp, 0.01, 0.05), 0.75);
+  },
 };
 
 // =================== 6 LOOP MUSIK (STEREO) ===================
@@ -1233,6 +1292,8 @@ export const MUSIC_META = {
   ritual_mistis:    { pack: 'horor_indo', name: 'Ritual Mistis Jawa (Kendang + Gong)' },
   santai_lokal:     { pack: 'lokal_indo', name: 'Santai Lokal (Ojol / Kos / Harian)' },
   horor_anomali_luar:{ pack: 'horor_luar', name: 'Horor Anomali / Backrooms (Dread)' },
+  true_crime_en:    { pack: 'horor_luar', name: 'True Crime / Cold Case Tension (EN)' },
+  cabin_dread_en:   { pack: 'horor_luar', name: 'Midnight Cabin Dread (Analog Synth EN)' },
 };
 
 function makeStereo(sec, fn) {
@@ -1554,6 +1615,43 @@ const MUSIC_GEN = {
         const ping = (t) => (Math.sin(TAU * f * t) + Math.sin(TAU * f * 1.414 * t) * 0.4) * Math.exp(-t * 1.5) * 0.36;
         addTone(idx % 2 ? L : R, st, 2.4, ping);
         addTone(idx % 2 ? R : L, st + 0.02, 2.4, (t) => ping(t) * 0.55);
+      });
+    });
+  },
+
+  true_crime_en() {
+    // Pulsa bass gelap + piano minimalis minor untuk video True Crime / Cold Case EN
+    return makeStereo(8.0, (L, R) => {
+      const notes = [57, 60, 64, 60, 55, 59, 62, 59];
+      for (let step = 0; step < 16; step++) {
+        const st = step * 0.5;
+        const bassF = midi(step < 8 ? 33 : 31);
+        const pulse = (t) => Math.sin(TAU * bassF * t) * Math.exp(-t * 4.5) * 0.48;
+        addTone(L, st, 0.48, pulse);
+        addTone(R, st, 0.48, pulse);
+      }
+      notes.forEach((n, i) => {
+        const f = midi(n);
+        const fn = (t) => (Math.sin(TAU * f * t) * 0.55 + Math.sin(TAU * f * 2 * t) * 0.14) * Math.exp(-t * 3.2) * 0.35;
+        addTone(i % 2 ? L : R, i * 1.0, 0.95, fn);
+        addTone(i % 2 ? R : L, i * 1.0 + 0.015, 0.95, (t) => fn(t) * 0.72);
+      });
+    });
+  },
+
+  cabin_dread_en() {
+    // Analog synth pad lambat + detak halus untuk cerita horor hutan/kabin EN
+    return makeStereo(10.0, (L, R) => {
+      for (let i = 0; i < L.length; i++) {
+        const t = i / SR;
+        const pad = Math.sin(TAU * 65.41 * t) * 0.32 + Math.sin(TAU * 98.0 * t) * 0.22 + Math.sin(TAU * 155.56 * t) * 0.12;
+        const lfo = 0.65 + 0.35 * Math.sin(TAU * 0.25 * t);
+        L[i] += pad * lfo;
+        R[i] += pad * (1.2 - lfo * 0.5);
+      }
+      [0.5, 2.5, 5.0, 7.5].forEach((st, idx) => {
+        const bell = (t) => Math.sin(TAU * 523.25 * t) * Math.exp(-t * 2.2) * 0.22;
+        addTone(idx % 2 ? L : R, st, 1.8, bell);
       });
     });
   },

@@ -91,6 +91,12 @@ SPEAKER_STYLE = {
         "clown":        ("en-US-AndrewMultilingualNeural", "-6%", "+5Hz", True),
         "vampire":      ("en-GB-RyanNeural", "-8%", "-8Hz", True),
         "wendigo":      ("en-US-BrianMultilingualNeural", "-14%", "-15Hz", True),
+        "fbi_director": ("en-GB-RyanNeural", "-4%", "-6Hz", False),
+        "camp_counselor":("en-US-EmmaMultilingualNeural", "+5%", "+4Hz", False),
+        "counselor":    ("en-US-EmmaMultilingualNeural", "+5%", "+4Hz", False),
+        "night_nurse":  ("en-US-AvaMultilingualNeural", "+2%", "+2Hz", False),
+        "nurse":        ("en-US-AvaMultilingualNeural", "+2%", "+2Hz", False),
+        "mothman":      ("en-GB-RyanNeural", "-15%", "-16Hz", True),
     },
 }
 
@@ -99,13 +105,14 @@ FEMALE_KEYWORDS = (
     "suster", "wewe", "sundel", "nyai", "nyi", "ratu", "biarawati", "penyihir",
     "pengantin", "gadis", "putri", "drakula_putri", "woman", "girl", "female",
     "lady", "mom", "mother", "sister", "nun", "witch", "bride", "queen", "ava", "emma",
+    "nurse", "counselor",
 )
 GHOST_KEYWORDS = (
     "kunti", "pocong", "hantu", "ghost", "bisik", "setan", "iblis", "arwah",
     "genderuwo", "tuyul", "wewe", "suster", "sundel", "leak", "banaspati",
     "kuyang", "buto", "palasik", "jenglot", "nenek_gayung", "pengantin_gaib",
     "vampir", "zombie", "slender", "wendigo", "reaper", "biarawati", "drakula",
-    "poltergeist", "anomali", "monster",
+    "poltergeist", "anomali", "monster", "mothman",
 )
 
 
